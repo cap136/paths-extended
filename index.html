@@ -218,19 +218,17 @@ function head(l,g){return `<span class="chip">Lesson ${l.n} · ${esc(l.t)}</span
 function play(l,g){
  crumbs(l,g);
  const items=g.ty==="quiz"?shuf(g.items).map(d=>({s:d.s,o:shuf(d.o.map((t,n)=>({t,ok:n===0}))),x:d.x})):shuf(g.items).map(d=>({s:d[0],a:d[1],x:d[2]||""}));
- if(AD.two&&g.ty==="quiz")items.forEach(d=>{const r=d.o.find(o=>o.ok),w=shuf(d.o.filter(o=>!o.ok))[0];d.o=shuf([r,w])});
- if(AD.two&&g.ty==="sort"&&g.bins.length>2)items.forEach(d=>{const o=shuf(g.bins.map((_,k)=>k).filter(k=>k!==d.a))[0];d.show=shuf([d.a,o])});
  cur={l,g,items,i:0,score:0,done:false};
  step();
 }
 function step(){
  const {l,g,items,i,score}=cur,d=items[i];cur.done=false;
  const body=g.ty==="quiz"
-  ?`<div class="opts">${d.o.map((o,n)=>`<button class="opt" data-pick="${n}" data-k="${esc(o.t)}">${pic(o.t)}<span>${esc(o.t)}</span></button>`).join("")}</div>`
+  ?`<div class="opts">${field(d,d.o.map((_,k)=>k),d.o.findIndex(o=>o.ok)).map(n=>{const o=d.o[n];return `<button class="opt" data-pick="${n}" data-k="${esc(o.t)}">${pic(o.t)}<span>${esc(o.t)}</span></button>`}).join("")}</div>`
   :`<div class="bins">${binsFor(d,g).map(n=>{const b=g.bins[n];return `<button class="opt" data-pick="${n}" data-k="${esc(b[0])}" style="background:${b[1]}">${pic(b[0],b[2])}<span>${esc(b[0])}</span></button>`}).join("")}</div>`;
- const read=g.ty==="quiz"?d.s+" "+d.o.map(o=>o.t).join(". Or, "):d.s;
+ const read=g.ty==="quiz"?d.s+" "+field(d,d.o.map((_,k)=>k),d.o.findIndex(o=>o.ok)).map(n=>d.o[n].t).join(". Or, "):d.s;
  V().innerHTML=`<section class="card" aria-live="polite">${head(l,g)}
- <div class="meta"><span>${i+1} / ${items.length}</span><span id="sc">Score: ${score}</span></div>
+ <div class="meta"><span>${i+1} / ${items.length}${AD.fo!=="all"?` · ${AD.fo==="1"?"ISO":"FO"+AD.fo}`:""}</span><span id="sc">Score: ${score}</span></div>
  <div class="bar"><i style="width:${i/items.length*100}%"></i></div>
  ${editBar()}${dirs(g.ty)}<p class="sit" data-k="${esc(d.s)}">${bigPic(d.s)}${esc(d.s)}</p><div class="row" style="margin:-4px 0 14px">${sayBtn(read)}</div>${body}<div id="fb"></div></section>`;
  redraw=step;if(AD.auto)speak(read);
@@ -439,7 +437,8 @@ function drawSheet(){
 
 /* ---------- Adapt: settings, picture supports, own pictures ---------- */
 let redraw=null;
-const AD=Object.assign({pics:true,big:false,two:false,auto:false,font:false,steps:false,edit:false},store.get("adapt",{}));
+const AD=Object.assign({pics:true,big:false,fo:"all",auto:false,font:false,steps:false,edit:false},store.get("adapt",{}));
+if(AD.two&&AD.fo==="all")AD.fo="2";delete AD.two;if(!["1","2","3","4","all"].includes(AD.fo))AD.fo="all";
 let PICS=store.get("pics",{});
 function applyAD(){const c=document.documentElement.classList;c.toggle("ad-big",AD.big);c.toggle("ad-font",AD.font);c.toggle("ad-edit",AD.edit)}
 applyAD();
@@ -482,17 +481,27 @@ const picFor=t=>PICS[t];
 function pic(t,fallback){const p=picFor(t);if(p)return `<span class="ico"><img src="${p}" alt=""></span>`;if(!AD.pics)return fallback?`<span class="ico">${fallback}</span>`:"";const a=fallback||autoIcon(t);return a?`<span class="ico">${a}</span>`:""}
 function bigPic(t){const p=picFor(t);return p?`<img class="sitpic" src="${p}" alt="">`:""}
 function wsPic(t,big){const p=picFor(t);if(p)return `<img src="${p}" alt="" style="height:${big?60:22}px;vertical-align:middle;margin-right:6px;border-radius:4px">`;if(!AD.pics||big)return "";const a=autoIcon(t);return a?`<span style="display:inline-block;width:20px;height:20px;vertical-align:middle;margin-right:4px">${a}</span>`:""}
-function binsFor(d,g){return d.show||g.bins.map((_,k)=>k)}
+function binsFor(d,g){return field(d,g.bins.map((_,k)=>k),d.a)}
+/* Field size: ISO (errorless, right answer only), FO2, FO3, FO4 or all. Distractors are picked once per item and size, so redraws stay steady. */
+function field(d,all,right){
+ const n=AD.fo==="all"?all.length:Math.min(+AD.fo,all.length);
+ if(n>=all.length)return all;
+ d.fx=d.fx||{};
+ if(!d.fx[n])d.fx[n]=shuf([right].concat(shuf(all.filter(k=>k!==right)).slice(0,n-1)));
+ return d.fx[n];
+}
+const FOS=[["1","ISO","Isolation (errorless): only the right answer shows."],["2","FO2","Field of 2: the right answer and 1 distractor."],["3","FO3","Field of 3: the right answer and 2 distractors."],["4","FO4","Field of 4: the right answer and 3 distractors."],["all","All","Every choice the question has (default)."]];
 const DI={read:'<svg viewBox="0 0 40 40"><path d="M4 20 Q20 4 36 20 Q20 36 4 20Z" fill="#fff" stroke="#13201f" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#13201f"/></svg>',think:'<svg viewBox="0 0 40 40"><path d="M8 20a10 9 0 0 1 12-12a9 8 0 0 1 14 6a8 8 0 0 1-4 14H12a7 7 0 0 1-4-8z" fill="#fff" stroke="#13201f" stroke-width="3"/><circle cx="10" cy="34" r="3" fill="#13201f"/></svg>',tap:'<svg viewBox="0 0 40 40"><path d="M16 36 L10 24 Q8 20 12 20 L16 24 V8 Q16 4 20 4 Q24 4 24 8 V18 L32 20 Q36 21 35 26 L33 36Z" fill="#fff" stroke="#13201f" stroke-width="3" stroke-linejoin="round"/></svg>',move:PERSON(0),check:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#a3cb38" stroke="#13201f" stroke-width="3"/><path d="M12 20 L18 26 L29 14" stroke="#13201f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'};
 function dirs(ty){if(!AD.steps)return "";const s=ty==="move"?[["read","Read it"],["think","Think"],["move","Stand or sit"],["check","Check"]]:[["read","Read or listen"],["think","Think"],["tap",ty==="sort"?"Tap the group":"Tap your answer"]];return `<div class="dirs" aria-label="Directions">${s.map((x,i)=>`<span><i>${i+1}</i>${DI[x[0]]}${x[1]}</span>`).join("")}</div>`}
 function editBar(){return AD.edit?`<div class="editbar">Picture mode is on. Tap the situation or any choice to add your own picture. Turn it off in Adapt to play.</div>`:""}
-const ADOPT=[["pics","Picture supports","Show feeling faces, thumbs and traffic lights next to choices."],["big","Bigger text and buttons","Larger words and touch targets."],["two","Fewer choices","Show only 2 choices at a time."],["auto","Read aloud automatically","Reads each question when it appears (after the first tap)."],["font","Easy-to-read font","Switch to Atkinson Hyperlegible, a font made for low vision readers."],["steps","Visual directions","Show picture steps: read, think, tap."],["edit","Picture mode: add my own pictures","Tap any question or choice to add a photo or picture symbol. Turn off to play."]];
+const ADOPT=[["pics","Picture supports","Show feeling faces, thumbs and traffic lights next to choices."],["big","Bigger text and buttons","Larger words and touch targets."],["auto","Read aloud automatically","Reads each question when it appears (after the first tap)."],["font","Easy-to-read font","Switch to Atkinson Hyperlegible, a font made for low vision readers."],["steps","Visual directions","Show picture steps: read, think, tap."],["edit","Picture mode: add my own pictures","Tap any question or choice to add a photo or picture symbol. Turn off to play."]];
 function adOpen(){
- $("#adbody").innerHTML=ADOPT.map(o=>`<label class="tg"><input type="checkbox" data-ad="${o[0]}" ${AD[o[0]]?"checked":""}><span><b>${o[1]}</b><small>${o[2]}</small></span></label>`).join("")+
+ $("#adbody").innerHTML=`<div class="tg" style="display:block"><b>Field of choices</b><small style="display:block;margin-bottom:8px">How many answer choices show. Changes the question on screen right away. A question with fewer choices shows all it has.</small><div class="pills" role="radiogroup" aria-label="Field of choices">${FOS.map(f=>`<button class="pill" role="radio" data-fo="${f[0]}" aria-pressed="${AD.fo===f[0]}" aria-checked="${AD.fo===f[0]}">${f[1]}</button>`).join("")}</div><small style="display:block;margin-top:6px" id="fonote">${FOS.find(f=>f[0]===AD.fo)[2]}</small></div>`+ADOPT.map(o=>`<label class="tg"><input type="checkbox" data-ad="${o[0]}" ${AD[o[0]]?"checked":""}><span><b>${o[1]}</b><small>${o[2]}</small></span></label>`).join("")+
  `<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer;min-height:44px">Back up or move my pictures (${Object.keys(PICS).length} saved)</summary><p class="note">Copy this backup and paste it into PATHS Extended on another device to bring your pictures along.</p><div class="row" style="margin-top:6px"><button class="btn alt" data-act="pcopy">Copy backup</button></div><textarea id="pin" placeholder="Paste a backup here"></textarea><div class="row" style="margin-top:6px"><button class="btn" data-act="prestore">Restore from backup</button></div><p class="note" id="pnote"></p></details>`;
  $("#adm").classList.add("on");$("#adm input").focus();
 }
-function adClose(){$("#adm").classList.remove("on");crumbsRefresh();(redraw||route)()}
+function adClose(){$("#adm").classList.remove("on");crumbsRefresh();if(redraw===step&&cur.done)return;(redraw||route)()}
+function setFO(v){AD.fo=v;store.set("adapt",AD);document.querySelectorAll("[data-fo]").forEach(b=>{const on=b.dataset.fo===v;b.setAttribute("aria-pressed",on);b.setAttribute("aria-checked",on)});$("#fonote").textContent=FOS.find(f=>f[0]===v)[2];if(redraw===step&&!cur.done)step()}
 function crumbsRefresh(){const b=document.querySelector(".crumbs .adapt");if(b)b.textContent="Adapt"+(AD.edit?": picture mode on":"")}
 let PK="";
 function openPic(k){PK=k;$("#pik").textContent=k;$("#pimsg").textContent="Use a photo, a drawing, or a picture symbol you have saved. Pictures stay on this device.";drawPrev();$("#pim").classList.add("on")}
@@ -537,6 +546,7 @@ document.addEventListener("click",e=>{
  if(e.target.classList&&e.target.classList.contains("modal")){e.target.classList.remove("on");if(e.target.id==="adm")adClose();else (redraw||route)();return}
  if(AD.edit&&!e.target.closest(".modal")&&!e.target.closest(".crumbs")){const k=e.target.closest("[data-k]");if(k){e.preventDefault();openPic(k.dataset.k);return}}
  const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.fo){setFO(t.dataset.fo);return}
  if(t.dataset.csz){cur.sz=t.dataset.csz;drawCardsPage();return}
  if(t.dataset.go!==undefined){const h=t.dataset.go;if(t.dataset.again&&location.hash.slice(1)===h)route();else location.hash=h;return}
  if(t.dataset.say!==undefined){speak(t.dataset.say);return}
