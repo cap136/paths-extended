@@ -121,6 +121,7 @@ input[type=text],input[type=number]{border:3px solid var(--line);border-radius:1
 .ss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .side{border:4px solid var(--line);border-radius:16px;padding:16px;text-align:center;color:#13201f;transition:opacity .2s,transform .2s}
 .side h3{font-size:clamp(34px,7vw,56px)}.side p{margin:6px 0 0;font-weight:900;font-size:clamp(18px,3vw,24px)}
+.side h3{display:flex;align-items:center;justify-content:center;gap:10px}.ssi{display:inline-flex;width:clamp(64px,12vw,104px);height:clamp(64px,12vw,104px);background:#fff;border:3px solid #13201f;border-radius:14px;padding:4px;flex:none}.ssi svg{width:100%;height:100%}
 .side.dim{opacity:.3}.side.win{transform:scale(1.03);box-shadow:6px 6px 0 var(--line)}
 .ws{background:#fff;color:#111;border:2px solid var(--line);border-radius:8px;padding:28px;font-size:15px}
 .ws h2{font-size:30px;margin:0}.ws h3{font-size:19px;margin:18px 0 6px;border-bottom:2px solid #111;padding-bottom:3px}
@@ -430,7 +431,7 @@ function mstep(){
  V().innerHTML=`<section class="card" aria-live="polite">${head(l,g)}
  <div class="meta"><span>${i+1} / ${items.length}</span><span>Everyone choose, then reveal!</span></div>
  ${editBar()}${dirs("move")}<p class="stage" data-k="${esc(d.s)}">${bigPic(d.s)}${rt(d.s)}${sayIcon()}</p>
- <div class="ss"><div class="side" id="s0" style="background:#ffd60a"><h3>Stand</h3><p data-k="${esc(d.stand)}">${pic(d.stand)} ${rt(d.stand,"Stand if")}</p></div><div class="side" id="s1" style="background:#3dc1d3"><h3>Sit</h3><p data-k="${esc(d.sit)}">${pic(d.sit)} ${rt(d.sit,"Sit if")}</p></div></div>
+ <div class="ss"><div class="side" id="s0" style="background:#ffd60a"><h3><span class="ssi">${PERSON(0)}</span>Stand</h3><p data-k="${esc(d.stand)}">${pic(d.stand)} ${rt(d.stand,"Stand if")}</p></div><div class="side" id="s1" style="background:#3dc1d3"><h3><span class="ssi">${PERSON(1)}</span>Sit</h3><p data-k="${esc(d.sit)}">${pic(d.sit)} ${rt(d.sit,"Sit if")}</p></div></div>
  <div id="fb"></div>
  <div class="row"><button class="btn" data-act="reveal">Reveal</button></div></section>`;
  redraw=mstep;if(AD.auto)readAll();
@@ -505,7 +506,7 @@ function face(t,c){
  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="${c}" stroke="#13201f" stroke-width="4"/>${eyes}${m}${x}</svg>`;
 }
 const LIGHT=c=>`<svg viewBox="0 0 60 100" aria-hidden="true"><rect x="8" y="4" width="44" height="92" rx="12" fill="#13201f"/><circle cx="30" cy="22" r="11" fill="${c==="r"?"#ff3b30":"#5a3030"}"/><circle cx="30" cy="50" r="11" fill="${c==="y"?"#ffd60a":"#5a5230"}"/><circle cx="30" cy="78" r="11" fill="${c==="g"?"#34c759":"#2d4a33"}"/></svg>`;
-const PERSON=s=>s?`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="40" cy="20" r="10" fill="#13201f"/><path d="M40 32 V60 H64 V88 M40 44 L60 52 M24 60 H70 M28 60 V90" stroke="#13201f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="16" r="10" fill="#13201f"/><path d="M50 28 V62 M50 62 L38 92 M50 62 L62 92 M50 38 L30 56 M50 38 L70 56" stroke="#13201f" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`;
+const PERSON=s=>s?`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 34 V92 M24 64 H60 M56 64 V92" stroke="#7a8a88" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="18" r="10" fill="#13201f"/><path d="M38 31 L36 60 L70 60 L70 90 L82 90 M38 40 L56 52" stroke="#13201f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="14" r="10" fill="#13201f"/><path d="M50 26 V60 M50 60 L40 92 M50 60 L60 92 M50 36 L34 56 M50 36 L66 56 M34 92 H42 M58 92 H66" stroke="#13201f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function autoIcon(t){
  const s=String(t).toLowerCase().replace(/[“”".!?,:]/g,"").trim(),w=s.split(/\s+/);
  if(/^red light/.test(s))return LIGHT("r");if(/^yellow light/.test(s))return LIGHT("y");if(/^green light/.test(s))return LIGHT("g");
