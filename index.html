@@ -100,6 +100,9 @@ input[type=text],input[type=number]{border:3px solid var(--line);border-radius:1
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:800}
 .pill[aria-pressed=true]{background:var(--yel);color:#13201f}
+.pill:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.xlist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.xlist li{display:flex;gap:8px;align-items:center;justify-content:space-between;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:800}
+.xlist button{border:2px solid var(--line);background:var(--card);border-radius:8px;min-height:40px;min-width:40px;font-weight:900;color:inherit}
 .bag{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .bag li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800}
 .bag li button{border:2px solid var(--line);background:var(--card);border-radius:8px;min-height:36px;min-width:36px;font-weight:900}
@@ -254,7 +257,7 @@ function head(l,g){return `<span class="chip">Lesson ${l.n} · ${esc(l.t)}</span
 /* --- quiz & sort engine --- */
 function play(l,g){
  crumbs(l,g);
- const items=g.ty==="quiz"?shuf(g.items).map(d=>({s:d.s,o:shuf(d.o.map((t,n)=>({t,ok:n===0}))),x:d.x})):shuf(g.items).map(d=>({s:d[0],a:d[1],x:d[2]||""}));
+ const items=g.ty==="quiz"?shuf(g.items).map(d=>({s:d.s,o:shuf(d.o.map((t,n)=>({t,ok:n===0})).concat((EXA[xKey(l,g,d.s)]||[]).map(t=>({t,ok:false,mine:true})))),x:d.x})):shuf(g.items).map(d=>({s:d[0],a:d[1],x:d[2]||""}));
  cur={l,g,items,i:0,score:0,done:false};
  step();
 }
@@ -532,13 +535,43 @@ function dirs(ty){if(!AD.steps)return "";const s=ty==="move"?[["read","Read it"]
 function editBar(){return AD.edit?`<div class="editbar">Picture mode is on. Tap the situation or any choice to add your own picture. Turn it off in Adapt to play.</div>`:""}
 const ADOPT=[["pics","Picture supports","Show feeling faces, thumbs and traffic lights next to choices."],["big","Bigger text and buttons","Larger words and touch targets."],["auto","Read aloud automatically","Reads each question when it appears (after the first tap)."],["font","Easy-to-read font","Switch to Atkinson Hyperlegible, a font made for low vision readers."],["steps","Visual directions","Show picture steps: read, think, tap."],["edit","Picture mode: add my own pictures","Tap any question or choice to add a photo or picture symbol. Turn off to play."]];
 function adOpen(){
- $("#adbody").innerHTML=`<div class="tg" style="display:block"><b>Field of choices</b><small style="display:block;margin-bottom:8px">How many answer choices show. Changes the question on screen right away. A question with fewer choices shows all it has.</small><div class="pills" role="radiogroup" aria-label="Field of choices">${FOS.map(f=>`<button class="pill" role="radio" data-fo="${f[0]}" aria-pressed="${AD.fo===f[0]}" aria-checked="${AD.fo===f[0]}">${f[1]}</button>`).join("")}</div><small style="display:block;margin-top:6px" id="fonote">${FOS.find(f=>f[0]===AD.fo)[2]}</small></div>`+(canSpeak?`<div class="tg" style="display:block"><b>Reading speed</b><small style="display:block;margin-bottom:8px">How fast "Read it to me" talks. Words light up as they're read.</small><div class="pills" role="radiogroup" aria-label="Reading speed">${RATES.map(r=>`<button class="pill" role="radio" data-rate="${r[0]}" aria-pressed="${String(rate())===r[0]}" aria-checked="${String(rate())===r[0]}">${r[1]}</button>`).join("")}<button class="pill" data-act="trysp">Try it</button></div></div>`:"")+ADOPT.map(o=>`<label class="tg"><input type="checkbox" data-ad="${o[0]}" ${AD[o[0]]?"checked":""}><span><b>${o[1]}</b><small>${o[2]}</small></span></label>`).join("")+
+ $("#adbody").innerHTML=`<div class="tg" style="display:block" id="fobox"></div>`+(canSpeak?`<div class="tg" style="display:block"><b>Reading speed</b><small style="display:block;margin-bottom:8px">How fast "Read it to me" talks. Words light up as they're read.</small><div class="pills" role="radiogroup" aria-label="Reading speed">${RATES.map(r=>`<button class="pill" role="radio" data-rate="${r[0]}" aria-pressed="${String(rate())===r[0]}" aria-checked="${String(rate())===r[0]}">${r[1]}</button>`).join("")}<button class="pill" data-act="trysp">Try it</button></div></div>`:"")+ADOPT.map(o=>`<label class="tg"><input type="checkbox" data-ad="${o[0]}" ${AD[o[0]]?"checked":""}><span><b>${o[1]}</b><small>${o[2]}</small></span></label>`).join("")+
  `<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer;min-height:44px">Back up or move my pictures (${Object.keys(PICS).length} saved)</summary><p class="note">Copy this backup and paste it into PATHS Extended on another device to bring your pictures along.</p><div class="row" style="margin-top:6px"><button class="btn alt" data-act="pcopy">Copy backup</button></div><textarea id="pin" placeholder="Paste a backup here"></textarea><div class="row" style="margin-top:6px"><button class="btn" data-act="prestore">Restore from backup</button></div><p class="note" id="pnote"></p></details>`;
- $("#adm").classList.add("on");$("#adm input").focus();
+ drawFO();$("#adm").classList.add("on");$("#adm input").focus();
 }
 function adClose(){$("#adm").classList.remove("on");crumbsRefresh();if(redraw===step&&cur.done)return;(redraw||route)()}
 function setRate(v){AD.rate=+v;store.set("adapt",AD);document.querySelectorAll("[data-rate]").forEach(b=>{const on=b.dataset.rate===v;b.setAttribute("aria-pressed",on);b.setAttribute("aria-checked",on)});speak("This is how fast I will read.")}
-function setFO(v){AD.fo=v;store.set("adapt",AD);document.querySelectorAll("[data-fo]").forEach(b=>{const on=b.dataset.fo===v;b.setAttribute("aria-pressed",on);b.setAttribute("aria-checked",on)});$("#fonote").textContent=FOS.find(f=>f[0]===v)[2];if(redraw===step&&!cur.done)step()}
+/* teacher-added wrong answers, saved on this device per question */
+const EXA=store.get("extra",{});
+const xKey=(l,g,q)=>l.n+"-"+g.id+"|"+q;
+function gameNow(){return redraw===step&&cur&&cur.items?cur:null}
+function drawFO(){
+ const box=$("#fobox");if(!box)return;
+ const c=gameNow(),d=c&&c.items[c.i],isQ=c&&c.g.ty==="quiz";
+ const max=!c?99:isQ?d.o.length:c.g.bins.length;
+ const mine=isQ?(EXA[xKey(c.l,c.g,d.s)]||[]):[];
+ box.innerHTML=`<b>Field of choices</b><small style="display:block;margin-bottom:8px">How many answer choices show. Changes the question on screen right away.${c?` <strong>This question has ${max} choice${max===1?"":"s"}</strong>, so bigger fields are greyed out.`:" Open a game to see which sizes each question can use."}</small>
+ <div class="pills" role="radiogroup" aria-label="Field of choices">${FOS.map(f=>{const n=f[0]==="all"?0:+f[0],off=n>max;return `<button class="pill" role="radio" data-fo="${f[0]}" aria-pressed="${AD.fo===f[0]}" aria-checked="${AD.fo===f[0]}" ${off?`disabled title="Only ${max} choices here"`:""}>${f[1]}</button>`}).join("")}</div>
+ <small style="display:block;margin-top:6px" id="fonote">${FOS.find(f=>f[0]===AD.fo)[2]}${c&&AD.fo!=="all"&&+AD.fo>max?` This question only has ${max}, so all ${max} show.`:""}</small>
+ ${isQ?`<details style="margin-top:10px" ${mine.length?"open":""}><summary style="font-weight:900;cursor:pointer;min-height:44px">Add more wrong answers to this question (${mine.length} added)</summary>
+ <small style="display:block">Make a bigger field. Your added answers are always wrong answers, stay on this device, and come back every time this question is played.</small>
+ ${mine.length?`<ul class="xlist">${mine.map((t,k)=>`<li><span>${esc(t)}</span><button data-xdel="${k}" aria-label="Remove ${esc(t)}">x</button></li>`).join("")}</ul>`:""}
+ <div class="row" style="margin-top:6px;flex-wrap:nowrap"><input type="text" id="xin" placeholder="Type a wrong answer" maxlength="80" style="flex:1;min-width:0"><button class="btn" data-act="xadd">Add</button></div></details>`:c?`<small style="display:block;margin-top:6px">Sorting games use their groups as the choices, so you can't add answers here.</small>`:""}`;
+}
+function addExtra(){
+ const c=gameNow(),inp=$("#xin");if(!c||!inp)return;const t=inp.value.trim();if(!t)return;
+ const d=c.items[c.i],k=xKey(c.l,c.g,d.s);
+ if(d.o.some(o=>o.t.toLowerCase()===t.toLowerCase())){inp.value="";return}
+ (EXA[k]=EXA[k]||[]).push(t);store.set("extra",EXA);
+ d.o.splice(Math.floor(Math.random()*(d.o.length+1)),0,{t,ok:false,mine:true});d.fx={};
+ if(!c.done)step();drawFO();const n=$("#xin");if(n)n.focus();
+}
+function delExtra(k){
+ const c=gameNow();if(!c)return;const d=c.items[c.i],key=xKey(c.l,c.g,d.s),t=(EXA[key]||[])[k];if(t===undefined)return;
+ EXA[key].splice(k,1);if(!EXA[key].length)delete EXA[key];store.set("extra",EXA);
+ d.o=d.o.filter(o=>!(o.mine&&o.t===t));d.fx={};if(!c.done)step();drawFO();
+}
+function setFO(v){AD.fo=v;store.set("adapt",AD);document.querySelectorAll("[data-fo]").forEach(b=>{const on=b.dataset.fo===v;b.setAttribute("aria-pressed",on);b.setAttribute("aria-checked",on)});if(redraw===step&&!cur.done)step();drawFO()}
 function crumbsRefresh(){const b=document.querySelector(".crumbs .adapt");if(b)b.textContent="Adapt"+(AD.edit?": picture mode on":"")}
 let PK="";
 function openPic(k){PK=k;$("#pik").textContent=k;$("#pimsg").textContent="Use a photo, a drawing, or a picture symbol you have saved. Pictures stay on this device.";drawPrev();$("#pim").classList.add("on")}
@@ -587,6 +620,8 @@ document.addEventListener("click",e=>{
  if(t.dataset.act==="trysp"){speak("This is how fast I will read.");return}
  if(t.dataset.rate){setRate(t.dataset.rate);return}
  if(t.dataset.fo){setFO(t.dataset.fo);return}
+ if(t.dataset.act==="xadd"){addExtra();return}
+ if(t.dataset.xdel!==undefined){delExtra(+t.dataset.xdel);return}
  if(t.dataset.csz){cur.sz=t.dataset.csz;drawCardsPage();return}
  if(t.dataset.go!==undefined){const h=t.dataset.go;if(t.dataset.again&&location.hash.slice(1)===h)route();else location.hash=h;return}
  if(t.dataset.say!==undefined){speak(t.dataset.say);return}
@@ -635,7 +670,7 @@ document.addEventListener("change",e=>{
  if(e.target.dataset.ad){AD[e.target.dataset.ad]=e.target.checked;store.set("adapt",AD);applyAD();return}
  if(e.target.id==="pifile"&&e.target.files[0]){loadPic(e.target.files[0]);e.target.value="";return}
  if(e.target.dataset.cd){cur[e.target.dataset.cd]=e.target.checked;drawCardsPage();return}if(e.target.id==="fall")saveDisc();else if(e.target.dataset.part!==undefined){cur.on[+e.target.dataset.part]=e.target.checked;drawSheet()}else if(e.target.id==="keyon"){cur.key=e.target.checked;drawSheet()}});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"){if(e.target.id==="nc")document.querySelector('[data-act="addc"]').click();if(e.target.id==="pn")document.querySelector('[data-act="addpet"]').click();if(e.target.id==="end")document.querySelector('[data-act="addbag"]').click()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"){if(e.target.id==="xin"){e.preventDefault();addExtra();return}if(e.target.id==="nc")document.querySelector('[data-act="addc"]').click();if(e.target.id==="pn")document.querySelector('[data-act="addpet"]').click();if(e.target.id==="end")document.querySelector('[data-act="addbag"]').click()}});
 window.addEventListener("hashchange",()=>{stopRead();redraw=null;route()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#adm").classList.contains("on"))adClose();else if($("#pim").classList.contains("on")){$("#pim").classList.remove("on");(redraw||route)()}}});
 route();
