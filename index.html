@@ -133,6 +133,8 @@ input[type=text],input[type=number]{border:3px solid var(--line);border-radius:1
 .ws .kh{display:none}.ws.key .kh{display:inline;color:#0d8f8a;font-weight:900}
 .opts-ws{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0}
 .opts-ws label{display:flex;gap:8px;align-items:center;font-weight:800;min-height:44px}.opts-ws input{width:22px;height:22px}
+.reslist{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.reslist li{display:flex;gap:10px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:12px;padding:8px 12px;flex-wrap:wrap}.reslist li small{display:block;color:var(--mute);font-weight:700}.reslist .none{font-weight:700}
+a.say,a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .pmenu{position:relative;margin-left:auto}.pmenu summary{list-style:none;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;min-height:44px;display:flex;align-items:center;cursor:pointer}.pmenu summary::-webkit-details-marker{display:none}.pmenu summary::after{content:"▾";margin-left:6px}
 .pmenu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:3px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;min-width:250px;box-shadow:4px 4px 0 var(--line)}.pmenu>div button{text-align:left}
 .pmenu+.adapt{margin-left:0!important}
@@ -185,6 +187,7 @@ var GOODB=[["Good plan","#a3cb38",UP],["Not a good plan","#ff5a5f",DN]];
 <script src="data/unit08.js"></script>
 <script src="data/unit09.js"></script>
 <script src="data/unit10.js"></script>
+<script src="data/resources.js"></script>
 <script>
 {
 const C=["#ff8a3d","#ffd23f","#ff5a5f","#3dc1d3","#a3cb38","#9b6bff","#4b8bff","#f78fb3","#26de81","#ffa94d"];
@@ -193,7 +196,7 @@ const LN=n=>L.find(x=>x.n===n);
 const UC=u=>C[(u.n-1)%C.length];
 
 /* ---------- lesson data ---------- */
-const EXTRA=[{id:"move",ty:"move",t:"Stand or Sit",d:"Whole-class game for the big screen: stand for one answer, sit for the other."},{id:"sheet",ty:"sheet",t:"Printable Worksheet",d:"Turn this lesson's games into a worksheet, with an answer key."},{id:"cards",ty:"cards",t:"Cue and Response Cards",d:"Print big picture cards for the answer choices and the situations, ready to laminate."}];
+const EXTRA=[{id:"res",ty:"res",t:"Lesson Resources",d:"Read-aloud books, videos and links from your lesson slides, plus a link to the slides."},{id:"move",ty:"move",t:"Stand or Sit",d:"Whole-class game for the big screen: stand for one answer, sit for the other."},{id:"sheet",ty:"sheet",t:"Printable Worksheet",d:"Turn this lesson's games into a worksheet, with an answer key."},{id:"cards",ty:"cards",t:"Cue and Response Cards",d:"Print big picture cards for the answer choices and the situations, ready to laminate."}];
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -239,7 +242,7 @@ let cur=null; // current game state
 
 /* ---------- views ---------- */
 function crumbs(l,g){
- const u=l&&(l.u||l);$("#crumbs").innerHTML=(!l?"":`<button data-go="">All units</button>${l.u?`<button data-go="u${u.n}">Unit ${u.n}</button>`:""}${g?`<button data-go="l${l.n}">Lesson ${l.n}: ${esc(l.t)}</button>`:""}`)+(g&&g.ty!=="sheet"&&g.ty!=="cards"?`<details class="pmenu"><summary>Print</summary><div><button data-go="l${l.n}-cards-${g.id}">Answer cards for this activity</button><button data-go="l${l.n}-sheet-${g.id}">Make it a worksheet</button></div></details>`:"")+`<button class="adapt" data-act="adopen">Adapt${AD.edit?": picture mode on":""}</button>`;
+ const u=l&&(l.u||l);$("#crumbs").innerHTML=(!l?"":`<button data-go="">All units</button>${l.u?`<button data-go="u${u.n}">Unit ${u.n}</button>`:""}${g?`<button data-go="l${l.n}">Lesson ${l.n}: ${esc(l.t)}</button>`:""}`)+(g&&g.ty!=="sheet"&&g.ty!=="cards"&&g.ty!=="res"?`<details class="pmenu"><summary>Print</summary><div><button data-go="l${l.n}-cards-${g.id}">Answer cards for this activity</button><button data-go="l${l.n}-sheet-${g.id}">Make it a worksheet</button></div></details>`:"")+`<button class="adapt" data-act="adopen">Adapt${AD.edit?": picture mode on":""}</button>`;
 }
 function home(){
  crumbs();
@@ -254,7 +257,7 @@ function lesson(l){
  crumbs(l);
  const col=UC(l.u);
  V().innerHTML=`<section class="card"><span class="chip">Unit ${l.u.n} · Lesson ${l.n}</span><h2>${esc(l.t)}</h2><p class="lede">${esc(l.q)}</p>
- <div class="grid" style="margin-bottom:0">${l.g.concat(EXTRA).map(g=>`<button class="tile" data-go="l${l.n}-${g.id}"><span class="num" style="background:${col}">${g.ty==="quiz"||g.ty==="sort"?"?":g.ty==="move"?"!":g.ty==="sheet"?"P":g.ty==="cards"?"C":"+"}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><span class="stars">${best[l.n+'-'+g.id]!==undefined?`<span class="chip">Best: ${esc(best[l.n+'-'+g.id])}</span>`:`<span class="chip">${g.ty==="quiz"||g.ty==="sort"?"Game":g.ty==="move"?"Whole class":g.ty==="sheet"||g.ty==="cards"?"Print":"Activity"}</span>`}</span></button>`).join("")}</div></section>`;
+ <div class="grid" style="margin-bottom:0">${l.g.concat(EXTRA).map(g=>`<button class="tile" data-go="l${l.n}-${g.id}"><span class="num" style="background:${col}">${g.ty==="quiz"||g.ty==="sort"?"?":g.ty==="move"?"!":g.ty==="sheet"?"P":g.ty==="cards"?"C":g.ty==="res"?"R":"+"}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><span class="stars">${best[l.n+'-'+g.id]!==undefined?`<span class="chip">Best: ${esc(best[l.n+'-'+g.id])}</span>`:`<span class="chip">${g.ty==="quiz"||g.ty==="sort"?"Game":g.ty==="move"?"Whole class":g.ty==="sheet"||g.ty==="cards"?"Print":g.ty==="res"?((RES[l.n]&&RES[l.n].books||[]).length?RES[l.n].books.length+" book"+(RES[l.n].books.length>1?"s":""):"Slides"):"Activity"}</span>`}</span></button>`).join("")}</div></section>`;
 }
 function head(l,g){return `<span class="chip">Lesson ${l.n} · ${esc(l.t)}</span><h2>${esc(g.t)}</h2><p class="lede">${esc(g.d)}</p>`}
 
@@ -621,6 +624,22 @@ function drawCardsPage(){
  <p class="note" id="pmsg">Print on card stock, cut on the dashed lines, then laminate. Want a different picture on a card? Turn on picture mode in Adapt and add it in a game; your picture shows up here too. Printing works on the GitHub link.</p></div>${out}</section>`;
 }
 
+/* --- Lesson resources (from the Canva decks) --- */
+function resView(l,g){
+ crumbs(l,g);redraw=null;
+ const r=RES[l.n]||{},sl=SLIDE[l.n],du=sl?sl[0]:l.u.n,books=r.books||[],links=r.links||[];
+ const ext=(u,t,cls)=>`<a class="${cls||"btn ghost"}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+ V().innerHTML=`<section class="card">${head(l,g)}
+ <div class="box"><h3>Lesson slides</h3><p style="margin:4px 0 10px;font-weight:700">${esc(DECKNAME[du]||"Unit "+du)}${sl?`: this lesson starts on <b>slide ${sl[1]}</b>.`:"."}</p>
+ <div class="row" style="margin-top:0">${ext(DECKS[du],"Open the slides in Canva","btn")}</div>
+ <p class="note">The link opens your Canva deck. Other teachers can only see it if the deck is shared in Canva ("Anyone with the link").</p></div>
+ ${books.length?`<div class="box"><h3>Books for this lesson <span class="chip">${books.length}</span></h3><ul class="reslist">${books.map(b=>`<li><span><b>${esc(b[0])}</b>${b[1]?`<small>by ${esc(b[1])}</small>`:""}</span>${b[2]?ext(YT(b[2]),"Read-aloud video","say"):`<small class="none">Read from your copy</small>`}</li>`).join("")}</ul>
+ <div class="row"><button class="btn ghost" data-act="copybooks">Copy the book list</button></div><p class="note" id="bmsg">Read-aloud videos are the YouTube links from your slides. Preview them before showing the class.</p></div>`:""}
+ ${links.length?`<div class="box"><h3>Videos and activities</h3><ul class="reslist">${links.map(k=>`<li><span><b>${esc(k[0])}</b></span>${ext(k[1],k[1].includes("youtube")?"Watch":"Open","say")}</li>`).join("")}</ul></div>`:""}
+ ${!books.length&&!links.length?`<p class="note">No books or links were in the slides for this lesson.</p>`:""}
+ </section>`;
+}
+
 /* ---------- routing ---------- */
 function route(){
  const h=(location.hash||"").slice(1),mu=h.match(/^u(\d+)$/);
@@ -630,7 +649,7 @@ function route(){
  if(!l){home();return}
  const g=m[2]&&l.g.concat(EXTRA).find(x=>x.id===m[2]);
  if(!g){lesson(l);window.scrollTo(0,0);return}
- ({quiz:play,sort:play,maker,bag:bagView,echo,disc,first,move,sheet,cards})[g.ty](l,g,m[3]&&l.g.concat(EXTRA).find(x=>x.id===m[3]));
+ ({quiz:play,sort:play,maker,bag:bagView,echo,disc,first,move,sheet,cards,res:resView})[g.ty](l,g,m[3]&&l.g.concat(EXTRA).find(x=>x.id===m[3]));
  window.scrollTo(0,0);
 }
 document.addEventListener("click",e=>{
@@ -665,6 +684,7 @@ document.addEventListener("click",e=>{
  if(a==="next"){cur.i++;cur.i<cur.items.length?step():finish()}
  else if(a==="addbag"){const txt=prev();if(cur.end&&cur.end.trim()){addBag(txt);$("#msg").textContent="Added! It's in the Student of the Week bag (Lesson 3).";cur.end="";$("#end").value="";prev()}else $("#msg").textContent="Finish the compliment first."}
  else if(a==="addc"){if(addBag($("#nc").value)){$("#nc").value="";drawBag()}}
+ else if(a==="copybooks"){const l=LN(+location.hash.match(/^#l(\d+)/)[1]);copy(`Lesson ${l.n}: ${l.t} - books\n`+(RES[l.n].books||[]).map(b=>"- "+b[0]+(b[1]?" by "+b[1]:"")+(b[2]?" ("+YT(b[2])+")":"")).join("\n"),t)}
  else if(a==="copybag"){copy((sotw?`Compliments for ${sotw}:\n`:"")+bag.map(x=>"- "+x).join("\n"),t)}
  else if(a==="clearbag"){if(t.dataset.sure){bag=[];store.set("bag",bag);drawBag();t.textContent="Empty the bag";delete t.dataset.sure}else{t.dataset.sure=1;t.textContent="Tap again to empty"}}
  else if(a==="reveal")reveal();
