@@ -79,7 +79,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .btn{border:3px solid #13201f;background:var(--teal);color:#fff;border-radius:12px;padding:10px 18px;min-height:46px;font-weight:900;box-shadow:3px 3px 0 #13201f}
 .btn.alt{background:var(--yel);color:#13201f}
 .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:none}
-.say{border:2px solid var(--line);background:none;border-radius:10px;padding:6px 12px;min-height:44px;font-weight:900}
+.say{border:2px solid var(--line);background:none;border-radius:10px;padding:6px 12px;min-height:44px;font-weight:900;display:inline-flex;align-items:center;gap:6px;color:inherit}
+.say svg{width:24px;height:24px;flex:none}
+.sayi{vertical-align:middle;margin-left:8px;padding:4px 8px;min-height:44px;min-width:44px;justify-content:center;background:var(--card);font-size:15px;font-family:inherit;line-height:1}
+.stage .sayi{font-size:16px}
+.sayi.on{background:var(--yel);color:#13201f;border-color:#13201f}
+.rt .w{border-radius:5px;transition:background .08s}
+.rt.reading{text-decoration:underline 3px var(--teal);text-underline-offset:5px}
+.rt .w.hl{background:var(--yel);color:#13201f;box-shadow:0 0 0 2px var(--yel)}
 .end{text-align:center}
 .end .big{font-size:clamp(56px,12vw,88px);color:var(--teal);text-shadow:3px 3px 0 var(--line)}
 .end p{font-weight:800;font-size:19px;margin:6px 0 0}
@@ -186,9 +193,39 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem("u1g-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("u1g-"+k,JSON.stringify(v))}catch(e){}}};
 let best=store.get("best",{}),bag=store.get("bag",[]),sotw=store.get("sotw","");
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+/* ---------- read aloud: speed + word highlighting ---------- */
+const RATES=[["0.6","Slower"],["0.75","Slow"],["0.9","Normal"],["1.1","Fast"]];
+const rate=()=>+((typeof AD!=="undefined"&&AD.rate)||0.9);
+function speak(t){stopRead();try{const u=new SpeechSynthesisUtterance(t);u.rate=rate();speechSynthesis.speak(u)}catch(e){}}
+// wrap text so each word can light up while it's read
+const rt=(t,pre)=>`<span class="rt"${pre?` data-pre="${esc(pre)}"`:""}>${String(t).split(/\s+/).filter(Boolean).map(w=>`<span class="w">${esc(w)}</span>`).join(" ")}</span>`;
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const sayIcon=()=>canSpeak?`<button class="say sayi" data-act="readall" aria-label="Read it to me" title="Read it to me">${SPK}</button>`:"";
+let RD=0;
+function clearHL(){document.querySelectorAll(".rt.reading,.w.hl").forEach(x=>x.classList.remove("reading","hl"));document.querySelectorAll(".sayi.on").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-label","Read it to me")})}
+function stopRead(){RD++;try{speechSynthesis.cancel()}catch(e){}clearHL()}
+function readAll(btn){
+ if(!canSpeak)return;
+ const scope=(btn&&btn.closest("section"))||document.querySelector("#view section")||document;
+ if(btn&&btn.classList.contains("on")){stopRead();return}
+ stopRead();const id=RD;
+ const els=[...scope.querySelectorAll(".rt")];if(!els.length)return;
+ const b=scope.querySelector(".sayi");if(b){b.classList.add("on");b.setAttribute("aria-label","Stop reading")}
+ els.forEach((el,n)=>{
+  const ws=[...el.querySelectorAll(".w")],words=ws.map(w=>w.textContent);
+  const pre=el.dataset.pre?el.dataset.pre+". ":"";
+  const text=pre+words.join(" ");
+  const starts=[];let c=pre.length;words.forEach(w=>{starts.push(c);c+=w.length+1});
+  const u=new SpeechSynthesisUtterance(text);u.rate=rate();
+  const lite=k=>{ws.forEach((w,j)=>w.classList.toggle("hl",j===k))};
+  u.onstart=()=>{if(id!==RD)return;document.querySelectorAll(".rt.reading").forEach(x=>x.classList.remove("reading"));el.classList.add("reading")};
+  u.onboundary=e=>{if(id!==RD||e.name&&e.name!=="word")return;let k=-1;starts.forEach((s0,j)=>{if(e.charIndex>=s0)k=j});if(k>=0)lite(k)};
+  u.onend=u.onerror=()=>{if(id!==RD)return;lite(-1);el.classList.remove("reading");if(n===els.length-1)clearHL()};
+  speechSynthesis.speak(u);
+ });
+}
 const canSpeak=(()=>{try{return "speechSynthesis" in window}catch(e){return false}})();
-const sayBtn=t=>canSpeak?`<button class="say" data-say="${esc(t)}">Read it to me</button>`:"";
+const sayBtn=t=>canSpeak?`<button class="say" data-say="${esc(t)}">${SPK}Read it to me</button>`:"";
 function copy(t,btn){try{navigator.clipboard.writeText(t).then(()=>{btn.textContent="Copied!"},()=>{btn.textContent="Copy didn't work"})}catch(e){btn.textContent="Copy didn't work"}}
 const V=()=>$("#view");
 let cur=null; // current game state
@@ -224,14 +261,13 @@ function play(l,g){
 function step(){
  const {l,g,items,i,score}=cur,d=items[i];cur.done=false;
  const body=g.ty==="quiz"
-  ?`<div class="opts">${field(d,d.o.map((_,k)=>k),d.o.findIndex(o=>o.ok)).map(n=>{const o=d.o[n];return `<button class="opt" data-pick="${n}" data-k="${esc(o.t)}">${pic(o.t)}<span>${esc(o.t)}</span></button>`}).join("")}</div>`
-  :`<div class="bins">${binsFor(d,g).map(n=>{const b=g.bins[n];return `<button class="opt" data-pick="${n}" data-k="${esc(b[0])}" style="background:${b[1]}">${pic(b[0],b[2])}<span>${esc(b[0])}</span></button>`}).join("")}</div>`;
- const read=g.ty==="quiz"?d.s+" "+field(d,d.o.map((_,k)=>k),d.o.findIndex(o=>o.ok)).map(n=>d.o[n].t).join(". Or, "):d.s;
+  ?`<div class="opts">${field(d,d.o.map((_,k)=>k),d.o.findIndex(o=>o.ok)).map(n=>{const o=d.o[n];return `<button class="opt" data-pick="${n}" data-k="${esc(o.t)}">${pic(o.t)}<span>${rt(o.t)}</span></button>`}).join("")}</div>`
+  :`<div class="bins">${binsFor(d,g).map(n=>{const b=g.bins[n];return `<button class="opt" data-pick="${n}" data-k="${esc(b[0])}" style="background:${b[1]}">${pic(b[0],b[2])}<span>${rt(b[0])}</span></button>`}).join("")}</div>`;
  V().innerHTML=`<section class="card" aria-live="polite">${head(l,g)}
  <div class="meta"><span>${i+1} / ${items.length}${AD.fo!=="all"?` · ${AD.fo==="1"?"ISO":"FO"+AD.fo}`:""}</span><span id="sc">Score: ${score}</span></div>
  <div class="bar"><i style="width:${i/items.length*100}%"></i></div>
- ${editBar()}${dirs(g.ty)}<p class="sit" data-k="${esc(d.s)}">${bigPic(d.s)}${esc(d.s)}</p><div class="row" style="margin:-4px 0 14px">${sayBtn(read)}</div>${body}<div id="fb"></div></section>`;
- redraw=step;if(AD.auto)speak(read);
+ ${editBar()}${dirs(g.ty)}<p class="sit" data-k="${esc(d.s)}">${bigPic(d.s)}${rt(d.s)}${sayIcon()}</p>${body}<div id="fb"></div></section>`;
+ redraw=step;if(AD.auto)readAll();
 }
 function pick(n){
  if(cur.done)return;cur.done=true;
@@ -390,11 +426,11 @@ function mstep(){
  const {l,g,items,i}=cur,d=items[i];
  V().innerHTML=`<section class="card" aria-live="polite">${head(l,g)}
  <div class="meta"><span>${i+1} / ${items.length}</span><span>Everyone choose, then reveal!</span></div>
- ${editBar()}${dirs("move")}<p class="stage" data-k="${esc(d.s)}">${bigPic(d.s)}${esc(d.s)}</p>
- <div class="ss"><div class="side" id="s0" style="background:#ffd60a"><h3>Stand</h3><p data-k="${esc(d.stand)}">${pic(d.stand)} ${esc(d.stand)}</p></div><div class="side" id="s1" style="background:#3dc1d3"><h3>Sit</h3><p data-k="${esc(d.sit)}">${pic(d.sit)} ${esc(d.sit)}</p></div></div>
+ ${editBar()}${dirs("move")}<p class="stage" data-k="${esc(d.s)}">${bigPic(d.s)}${rt(d.s)}${sayIcon()}</p>
+ <div class="ss"><div class="side" id="s0" style="background:#ffd60a"><h3>Stand</h3><p data-k="${esc(d.stand)}">${pic(d.stand)} ${rt(d.stand,"Stand if")}</p></div><div class="side" id="s1" style="background:#3dc1d3"><h3>Sit</h3><p data-k="${esc(d.sit)}">${pic(d.sit)} ${rt(d.sit,"Sit if")}</p></div></div>
  <div id="fb"></div>
- <div class="row">${sayBtn(d.s+". Stand if: "+d.stand+". Sit if: "+d.sit)}<button class="btn" data-act="reveal">Reveal</button></div></section>`;
- redraw=mstep;if(AD.auto)speak(d.s+". Stand if: "+d.stand+". Sit if: "+d.sit);
+ <div class="row"><button class="btn" data-act="reveal">Reveal</button></div></section>`;
+ redraw=mstep;if(AD.auto)readAll();
 }
 function reveal(){
  const d=cur.items[cur.i];
@@ -437,7 +473,7 @@ function drawSheet(){
 
 /* ---------- Adapt: settings, picture supports, own pictures ---------- */
 let redraw=null;
-const AD=Object.assign({pics:true,big:false,fo:"all",auto:false,font:false,steps:false,edit:false},store.get("adapt",{}));
+const AD=Object.assign({rate:0.9,pics:true,big:false,fo:"all",auto:false,font:false,steps:false,edit:false},store.get("adapt",{}));
 if(AD.two&&AD.fo==="all")AD.fo="2";delete AD.two;if(!["1","2","3","4","all"].includes(AD.fo))AD.fo="all";
 let PICS=store.get("pics",{});
 function applyAD(){const c=document.documentElement.classList;c.toggle("ad-big",AD.big);c.toggle("ad-font",AD.font);c.toggle("ad-edit",AD.edit)}
@@ -496,11 +532,12 @@ function dirs(ty){if(!AD.steps)return "";const s=ty==="move"?[["read","Read it"]
 function editBar(){return AD.edit?`<div class="editbar">Picture mode is on. Tap the situation or any choice to add your own picture. Turn it off in Adapt to play.</div>`:""}
 const ADOPT=[["pics","Picture supports","Show feeling faces, thumbs and traffic lights next to choices."],["big","Bigger text and buttons","Larger words and touch targets."],["auto","Read aloud automatically","Reads each question when it appears (after the first tap)."],["font","Easy-to-read font","Switch to Atkinson Hyperlegible, a font made for low vision readers."],["steps","Visual directions","Show picture steps: read, think, tap."],["edit","Picture mode: add my own pictures","Tap any question or choice to add a photo or picture symbol. Turn off to play."]];
 function adOpen(){
- $("#adbody").innerHTML=`<div class="tg" style="display:block"><b>Field of choices</b><small style="display:block;margin-bottom:8px">How many answer choices show. Changes the question on screen right away. A question with fewer choices shows all it has.</small><div class="pills" role="radiogroup" aria-label="Field of choices">${FOS.map(f=>`<button class="pill" role="radio" data-fo="${f[0]}" aria-pressed="${AD.fo===f[0]}" aria-checked="${AD.fo===f[0]}">${f[1]}</button>`).join("")}</div><small style="display:block;margin-top:6px" id="fonote">${FOS.find(f=>f[0]===AD.fo)[2]}</small></div>`+ADOPT.map(o=>`<label class="tg"><input type="checkbox" data-ad="${o[0]}" ${AD[o[0]]?"checked":""}><span><b>${o[1]}</b><small>${o[2]}</small></span></label>`).join("")+
+ $("#adbody").innerHTML=`<div class="tg" style="display:block"><b>Field of choices</b><small style="display:block;margin-bottom:8px">How many answer choices show. Changes the question on screen right away. A question with fewer choices shows all it has.</small><div class="pills" role="radiogroup" aria-label="Field of choices">${FOS.map(f=>`<button class="pill" role="radio" data-fo="${f[0]}" aria-pressed="${AD.fo===f[0]}" aria-checked="${AD.fo===f[0]}">${f[1]}</button>`).join("")}</div><small style="display:block;margin-top:6px" id="fonote">${FOS.find(f=>f[0]===AD.fo)[2]}</small></div>`+(canSpeak?`<div class="tg" style="display:block"><b>Reading speed</b><small style="display:block;margin-bottom:8px">How fast "Read it to me" talks. Words light up as they're read.</small><div class="pills" role="radiogroup" aria-label="Reading speed">${RATES.map(r=>`<button class="pill" role="radio" data-rate="${r[0]}" aria-pressed="${String(rate())===r[0]}" aria-checked="${String(rate())===r[0]}">${r[1]}</button>`).join("")}<button class="pill" data-act="trysp">Try it</button></div></div>`:"")+ADOPT.map(o=>`<label class="tg"><input type="checkbox" data-ad="${o[0]}" ${AD[o[0]]?"checked":""}><span><b>${o[1]}</b><small>${o[2]}</small></span></label>`).join("")+
  `<details style="margin-top:12px"><summary style="font-weight:900;cursor:pointer;min-height:44px">Back up or move my pictures (${Object.keys(PICS).length} saved)</summary><p class="note">Copy this backup and paste it into PATHS Extended on another device to bring your pictures along.</p><div class="row" style="margin-top:6px"><button class="btn alt" data-act="pcopy">Copy backup</button></div><textarea id="pin" placeholder="Paste a backup here"></textarea><div class="row" style="margin-top:6px"><button class="btn" data-act="prestore">Restore from backup</button></div><p class="note" id="pnote"></p></details>`;
  $("#adm").classList.add("on");$("#adm input").focus();
 }
 function adClose(){$("#adm").classList.remove("on");crumbsRefresh();if(redraw===step&&cur.done)return;(redraw||route)()}
+function setRate(v){AD.rate=+v;store.set("adapt",AD);document.querySelectorAll("[data-rate]").forEach(b=>{const on=b.dataset.rate===v;b.setAttribute("aria-pressed",on);b.setAttribute("aria-checked",on)});speak("This is how fast I will read.")}
 function setFO(v){AD.fo=v;store.set("adapt",AD);document.querySelectorAll("[data-fo]").forEach(b=>{const on=b.dataset.fo===v;b.setAttribute("aria-pressed",on);b.setAttribute("aria-checked",on)});$("#fonote").textContent=FOS.find(f=>f[0]===v)[2];if(redraw===step&&!cur.done)step()}
 function crumbsRefresh(){const b=document.querySelector(".crumbs .adapt");if(b)b.textContent="Adapt"+(AD.edit?": picture mode on":"")}
 let PK="";
@@ -544,13 +581,16 @@ function route(){
 }
 document.addEventListener("click",e=>{
  if(e.target.classList&&e.target.classList.contains("modal")){e.target.classList.remove("on");if(e.target.id==="adm")adClose();else (redraw||route)();return}
- if(AD.edit&&!e.target.closest(".modal")&&!e.target.closest(".crumbs")){const k=e.target.closest("[data-k]");if(k){e.preventDefault();openPic(k.dataset.k);return}}
+ if(AD.edit&&!e.target.closest(".modal")&&!e.target.closest(".crumbs")&&!e.target.closest(".say")){const k=e.target.closest("[data-k]");if(k){e.preventDefault();openPic(k.dataset.k);return}}
  const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.act==="readall"){readAll(t);return}
+ if(t.dataset.act==="trysp"){speak("This is how fast I will read.");return}
+ if(t.dataset.rate){setRate(t.dataset.rate);return}
  if(t.dataset.fo){setFO(t.dataset.fo);return}
  if(t.dataset.csz){cur.sz=t.dataset.csz;drawCardsPage();return}
  if(t.dataset.go!==undefined){const h=t.dataset.go;if(t.dataset.again&&location.hash.slice(1)===h)route();else location.hash=h;return}
  if(t.dataset.say!==undefined){speak(t.dataset.say);return}
- if(t.dataset.pick!==undefined){pick(+t.dataset.pick);return}
+ if(t.dataset.pick!==undefined){stopRead();pick(+t.dataset.pick);return}
  if(t.dataset.cat){cur.cat=t.dataset.cat;cur.st=ST[cur.cat][0];prev();drawMaker(...curLG());return}
  if(t.dataset.st){cur.st=t.dataset.st;prev();drawMaker(...curLG());return}
  if(t.dataset.idea){addBag(t.dataset.idea);drawBag();return}
@@ -596,7 +636,7 @@ document.addEventListener("change",e=>{
  if(e.target.id==="pifile"&&e.target.files[0]){loadPic(e.target.files[0]);e.target.value="";return}
  if(e.target.dataset.cd){cur[e.target.dataset.cd]=e.target.checked;drawCardsPage();return}if(e.target.id==="fall")saveDisc();else if(e.target.dataset.part!==undefined){cur.on[+e.target.dataset.part]=e.target.checked;drawSheet()}else if(e.target.id==="keyon"){cur.key=e.target.checked;drawSheet()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"){if(e.target.id==="nc")document.querySelector('[data-act="addc"]').click();if(e.target.id==="pn")document.querySelector('[data-act="addpet"]').click();if(e.target.id==="end")document.querySelector('[data-act="addbag"]').click()}});
-window.addEventListener("hashchange",()=>{redraw=null;route()});
+window.addEventListener("hashchange",()=>{stopRead();redraw=null;route()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#adm").classList.contains("on"))adClose();else if($("#pim").classList.contains("on")){$("#pim").classList.remove("on");(redraw||route)()}}});
 route();
 }
