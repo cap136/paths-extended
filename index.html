@@ -48,8 +48,91 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .tile .num{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:3px solid #13201f;font-family:"Lilita One";font-size:20px;color:#13201f}
 .tile h3{font-size:25px}
 .tile p{margin:0;color:var(--mute);font-weight:700;font-size:15px}
+.utile p{color:#2a3534}
 .tile .stars{margin-top:auto;font-weight:900;font-size:14px}
 .chip{display:inline-block;background:var(--yel);color:#13201f;border:2px solid #13201f;border-radius:8px;padding:1px 8px;font-weight:900;font-size:13px}
+</style>
+<style>
+/* ---------- unit opening pages: each unit has its own look ---------- */
+.ucover{position:relative;border:4px solid #13201f;border-radius:22px;padding:20px 20px 18px;color:#13201f;box-shadow:6px 6px 0 var(--line);overflow:hidden;margin-top:6px}
+.ucover .unum{font-family:"Lilita One";font-size:64px;line-height:.9;opacity:.9}
+.ucover h2{font-size:clamp(30px,5vw,42px);max-width:15ch;margin-top:4px}
+.ucover p{margin:6px 0 0;font-weight:800;max-width:40ch}
+.ucover .art{position:absolute;right:16px;top:14px;bottom:14px;display:flex;align-items:center;pointer-events:none}.ucover .art svg{height:100%;max-height:150px;width:auto;max-width:clamp(90px,22vw,170px)}
+@media(max-width:520px){.ucover .art{opacity:.35}}
+.umenu{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.umenu button,.umenu a{border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center}
+.umenu .on{background:var(--yel);color:#13201f;border-color:#13201f;box-shadow:3px 3px 0 #13201f}
+.upanel{margin:14px 0 24px}
+.upanel h3{font-size:24px;margin:16px 0 6px}
+.ulist{display:grid;gap:10px}
+.urow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:3px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px}
+.urow b{flex:1 1 220px}
+.urow .btn,.urow a.lnk{border:2px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:900;background:var(--card);color:var(--ink);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.ubig{display:inline-flex;align-items:center;gap:10px;border:4px solid #13201f;border-radius:16px;padding:14px 20px;font-family:"Lilita One";font-size:24px;color:#13201f;text-decoration:none;box-shadow:5px 5px 0 #13201f}
+.lk{--c:#ffd60a}
+.lk .n{font-family:"Lilita One";font-size:22px}
+.lk h4{font-family:"Lilita One";font-weight:400;font-size:23px;margin:0;line-height:1.05}
+.lk p{margin:4px 0 0;font-weight:700;font-size:15px;color:var(--mute)}
+.lk .meta{margin-top:8px;font-weight:900;font-size:13px}
+button.lk{font:inherit;color:inherit;text-align:left;cursor:pointer}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(var(--r,0deg))}to{opacity:1;transform:rotate(var(--r,0deg))}}
+@keyframes slidein{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+
+/* 1 board: notes pinned to a cork board */
+.L-board{background:#d9a86c;border:4px solid #7a4b1e;border-radius:18px;padding:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;background-image:radial-gradient(#c48f52 1.5px,transparent 1.6px);background-size:12px 12px}
+.L-board .lk{position:relative;background:#fffbe6;color:#13201f;border:0;padding:22px 14px 14px;box-shadow:3px 4px 0 rgba(0,0,0,.25);transform:rotate(var(--r));animation:drop .35s both}
+.L-board .lk p{color:#4d4d3a}
+.L-board .lk::before{content:"";position:absolute;top:7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--c);border:2px solid #13201f}
+/* 2 signals: a road of stop lights */
+.L-signals{position:relative;display:grid;gap:14px;padding-left:64px}
+.L-signals::before{content:"";position:absolute;left:24px;top:10px;bottom:10px;width:18px;border-radius:9px;background:#2b2b2b}
+.L-signals .lk{position:relative;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px 14px;animation:slidein .3s both}
+.L-signals .lk::before{content:"";position:absolute;left:-49px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--c);border:3px solid #13201f;box-shadow:0 0 0 4px #2b2b2b}
+/* 3 bubbles: round feelings faces */
+.L-faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.L-faces .lk{background:var(--card);border:4px solid var(--line);border-radius:28px;padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;animation:pop .3s both}
+.L-faces .lk svg{width:64px;height:64px;margin-bottom:6px}
+/* 4 stones: stepping stones across water */
+.L-stones{background:linear-gradient(180deg,#bfe7f2,#7fc8dc);border:4px solid #13201f;border-radius:18px;padding:18px;display:grid;gap:14px}
+.L-stones .lk{background:#e9e4da;color:#13201f;border:3px solid #13201f;border-radius:40px 32px 44px 28px;padding:14px 18px;width:min(100%,460px);animation:slidein .3s both}
+.L-stones .lk p{color:#4d4a40}
+.L-stones .lk:nth-child(even){justify-self:end;border-radius:30px 44px 28px 40px}
+/* 5 chain: friends holding hands */
+.L-chain{display:grid;gap:0}
+.L-chain .lk{background:var(--card);border:4px solid var(--line);border-radius:18px;padding:14px;position:relative;animation:pop .3s both;width:min(100%,520px)}
+.L-chain .lk:nth-child(even){justify-self:end}
+.L-chain .lk+.lk{margin-top:26px}
+.L-chain .lk+.lk::before{content:"";position:absolute;top:-30px;left:50%;width:30px;height:34px;margin-left:-15px;border:5px solid var(--c);border-radius:14px}
+/* 6 waves: big feelings come in waves */
+.L-waves{display:grid;gap:14px}
+.L-waves .lk{position:relative;background:var(--c);color:#13201f;border:3px solid #13201f;border-radius:16px;padding:24px 16px 14px;overflow:hidden;animation:slidein .3s both}
+.L-waves .lk p{color:#2a3534}
+.L-waves .lk::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:radial-gradient(circle at 10px -4px,transparent 10px,rgba(255,255,255,.75) 11px) 0 0/20px 12px repeat-x}
+/* 7 notebook: lined paper */
+.L-notebook{background:#fffdf5 repeating-linear-gradient(180deg,transparent 0 33px,#b9d3ef 33px 35px);border:4px solid #13201f;border-radius:10px;padding:16px 16px 16px 70px;position:relative;color:#13201f}
+.L-notebook::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:3px;background:#ef8a8a}
+.L-notebook .lk{display:block;width:100%;background:transparent;border:0;border-bottom:2px dashed #c9c1a8;padding:10px 4px;position:relative;animation:slidein .3s both}
+.L-notebook .lk p{color:#4d4a40}
+.L-notebook .lk .n{position:absolute;left:-58px;top:10px;width:40px;text-align:right;color:#c0392b}
+/* 8 boxes: surprise gift boxes */
+.L-boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.L-boxes .lk{position:relative;background:var(--c);color:#13201f;border:4px solid #13201f;border-radius:10px;padding:34px 14px 16px;animation:pop .3s both;background-image:linear-gradient(90deg,transparent calc(50% - 9px),rgba(255,255,255,.7) calc(50% - 9px) calc(50% + 9px),transparent calc(50% + 9px))}
+.L-boxes .lk p{color:#2a3534}
+.L-boxes .lk h4,.L-boxes .lk p,.L-boxes .lk .meta{background:rgba(255,255,255,.85);border-radius:8px;padding:2px 6px;width:fit-content}
+.L-boxes .lk::before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;height:22px;border:4px solid #13201f;border-radius:10px 10px 4px 4px;background:inherit}
+/* 9 lockers: school hallway lockers */
+.L-lockers{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;background:#cfd8dc;border:4px solid #13201f;border-radius:14px;padding:12px}
+.L-lockers .lk{--r:0deg!important;position:relative;background:var(--c);color:#13201f;border:3px solid #13201f;border-radius:6px;padding:46px 12px 30px;min-height:240px;animation:drop .3s both}
+.L-lockers .lk p{color:#2a3534}
+.L-lockers .lk::before{content:"";position:absolute;top:10px;left:12px;right:12px;height:24px;background:repeating-linear-gradient(180deg,#13201f 0 3px,transparent 3px 7px);opacity:.5}
+.L-lockers .lk::after{content:"";position:absolute;right:12px;bottom:12px;width:10px;height:28px;border-radius:4px;background:#13201f}
+/* 10 quilt: stitched kindness squares */
+.L-quilt{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0;border:4px solid #13201f;border-radius:14px;overflow:hidden}
+.L-quilt .lk{background:var(--c);color:#13201f;border:0;outline:3px dashed rgba(19,32,31,.55);outline-offset:-10px;padding:22px 20px;min-height:170px;animation:pop .3s both}
+.L-quilt .lk p{color:#2a3534}
+@media print{.umenu{display:none}}
 </style>
 <main class="wrap">
 <nav class="crumbs" id="crumbs"></nav>
@@ -246,18 +329,49 @@ function crumbs(l,g){
 }
 function home(){
  crumbs();
- V().innerHTML=`<div class="grid">${PE.map(u=>{const n=u.lessons.reduce((a,l)=>a+l.g.length+2,0);return `<button class="tile" data-go="u${u.n}"><span class="num" style="background:${UC(u)}">${u.n}</span><h3>${esc(u.t)}</h3><p>${esc(u.d)}</p><span class="stars"><span class="chip">Lessons ${u.lessons[0].n} to ${u.lessons[u.lessons.length-1].n}</span></span></button>`}).join("")}</div>`;
+ V().innerHTML=`<div class="grid">${PE.map(u=>{const n=u.lessons.reduce((a,l)=>a+l.g.length+2,0);const T=UT[u.n]||UT[1];return `<button data-go="u${u.n}" class="tile utile" style="background:${T.bg};color:#13201f;padding-right:96px"><span aria-hidden="true" style="position:absolute;right:10px;top:12px;width:76px">${T.art}</span><span class="num" style="background:${UC(u)}">${u.n}</span><h3>${esc(u.t)}</h3><p>${esc(u.d)}</p><span class="stars"><span class="chip">Lessons ${u.lessons[0].n} to ${u.lessons[u.lessons.length-1].n}</span></span></button>`}).join("")}</div>`;
 }
-function unit(u){
- crumbs(u);
- V().innerHTML=`<section class="card"><span class="chip">Unit ${u.n}</span><h2>${esc(u.t)}</h2><p class="lede">${esc(u.d)}</p>
- <div class="grid" style="margin-bottom:0">${u.lessons.map(l=>{const s=l.g.filter(g=>best[l.n+'-'+g.id]!==undefined).length;return `<button class="tile" data-go="l${l.n}"><span class="num" style="background:${UC(u)}">${l.n}</span><h3>${esc(l.t)}</h3><p>${esc(l.q)}</p><span class="stars"><span class="chip">${s} of ${l.g.length} played</span></span></button>`}).join("")}</div></section>`;
+/* ---------- unit opening pages ----------
+   Each unit has its own look (UT) and a menu: Lessons, Slides, Games, Print,
+   Books & videos, Planner. Slides are Caitlin's own Canva decks (DECKS / SLIDE). */
+const UT={
+ 1:{look:"board",bg:"#ffcf7a",pal:["#ff8a3d","#ffd23f","#ff5a5f","#3dc1d3","#a3cb38","#9b6bff"],art:'<svg viewBox="0 0 120 100"><rect x="6" y="8" width="108" height="70" rx="6" fill="#2f5d50" stroke="#13201f" stroke-width="4"/><path d="M20 30h40M20 44h60M20 58h30" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><rect x="30" y="78" width="60" height="8" fill="#7a4b1e" stroke="#13201f" stroke-width="3"/></svg>'},
+ 2:{look:"signals",bg:"#c9f0d8",pal:["#ff5a5f","#ffd23f","#26de81"],art:'<svg viewBox="0 0 60 130"><rect x="8" y="4" width="44" height="122" rx="12" fill="#2b2b2b" stroke="#13201f" stroke-width="4"/><circle cx="30" cy="28" r="13" fill="#ff5a5f"/><circle cx="30" cy="65" r="13" fill="#ffd23f"/><circle cx="30" cy="102" r="13" fill="#26de81"/></svg>'},
+ 3:{look:"faces",bg:"#ffe3ef",pal:["#ffd23f","#4b8bff","#f78fb3","#9b6bff","#ff5a5f","#26de81"],art:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#ffd23f" stroke="#13201f" stroke-width="5"/><circle cx="42" cy="50" r="6" fill="#13201f"/><circle cx="78" cy="50" r="6" fill="#13201f"/><path d="M38 74q22 20 44 0" fill="none" stroke="#13201f" stroke-width="5" stroke-linecap="round"/></svg>'},
+ 4:{look:"stones",bg:"#d6efff",pal:["#ff8a3d","#3dc1d3","#9b6bff","#a3cb38"],art:'<svg viewBox="0 0 110 130"><path d="M55 8c26 0 42 20 42 44 0 26-22 40-42 46-20-6-42-20-42-46C13 28 29 8 55 8z" fill="#ff5a5f" stroke="#13201f" stroke-width="5"/><path d="M55 98v28" stroke="#13201f" stroke-width="3"/><path d="M40 34q6-10 16-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'},
+ 5:{look:"chain",bg:"#fff1c2",pal:["#f78fb3","#4b8bff","#26de81","#ffa94d","#9b6bff"],art:'<svg viewBox="0 0 150 100"><circle cx="40" cy="28" r="16" fill="#ffd23f" stroke="#13201f" stroke-width="4"/><circle cx="110" cy="28" r="16" fill="#f78fb3" stroke="#13201f" stroke-width="4"/><path d="M20 96V60q0-14 20-14t20 14l15 6 15-6q0-14 20-14t20 14v36" fill="#3dc1d3" stroke="#13201f" stroke-width="4" stroke-linejoin="round"/></svg>'},
+ 6:{look:"waves",bg:"#dfe6ff",pal:["#9b6bff","#4b8bff","#3dc1d3","#ff8a3d","#f78fb3"],art:'<svg viewBox="0 0 140 90"><path d="M4 50q17-26 34 0t34 0 34 0 34 0v36H4z" fill="#4b8bff" stroke="#13201f" stroke-width="4"/><path d="M4 30q17-26 34 0t34 0 34 0 34 0" fill="none" stroke="#9b6bff" stroke-width="6" stroke-linecap="round"/></svg>'},
+ 7:{look:"notebook",bg:"#e8f7d4",pal:["#26de81"],art:'<svg viewBox="0 0 110 120"><rect x="10" y="6" width="90" height="108" rx="6" fill="#fffdf5" stroke="#13201f" stroke-width="4"/><path d="M30 6v108" stroke="#ef8a8a" stroke-width="3"/><path d="M38 36h50M38 56h50M38 76h40" stroke="#4b8bff" stroke-width="4" stroke-linecap="round"/><path d="M56 98l6-6 6 6-6 8z" fill="#ff5a5f"/></svg>'},
+ 8:{look:"boxes",bg:"#fde2d4",pal:["#ff5a5f","#4b8bff","#26de81","#ffd23f"],art:'<svg viewBox="0 0 120 120"><rect x="14" y="50" width="92" height="62" fill="#9b6bff" stroke="#13201f" stroke-width="5"/><rect x="8" y="34" width="104" height="22" fill="#9b6bff" stroke="#13201f" stroke-width="5"/><path d="M60 34v78" stroke="#ffd23f" stroke-width="12"/><path d="M60 34q-30-30-30-8t30 8q30-30 30-8t-30 8" fill="#ffd23f" stroke="#13201f" stroke-width="4"/></svg>'},
+ 9:{look:"lockers",bg:"#e3eef2",pal:["#4b8bff","#ff8a3d","#26de81","#9b6bff"],art:'<svg viewBox="0 0 120 120"><path d="M30 30q0-20 30-20t30 20v80H30z" fill="#ff8a3d" stroke="#13201f" stroke-width="5"/><rect x="40" y="60" width="40" height="30" rx="6" fill="#ffd23f" stroke="#13201f" stroke-width="4"/><path d="M45 30h30" stroke="#13201f" stroke-width="4"/></svg>'},
+ 10:{look:"quilt",bg:"#ffe0e6",pal:["#ffb3c1","#bde0fe","#caffbf","#fdffb6"],art:'<svg viewBox="0 0 120 110"><path d="M60 104C20 76 6 56 6 36 6 18 20 6 36 6c11 0 19 6 24 14C65 12 73 6 84 6c16 0 30 12 30 30 0 20-14 40-54 68z" fill="#ff5a5f" stroke="#13201f" stroke-width="5"/></svg>'}
+};
+const FACE=["M34 46q16 14 32 0","M34 52q16-12 32 0","M36 48h28","M34 44q8 10 16 0t16 0","M40 50a10 8 0 1 0 20 0a10 8 0 1 0 -20 0","M34 50q16 6 32-4"];
+const UVIEWS=[["","Lessons"],["slides","Slides"],["games","Games"],["print","Print"],["books","Books and videos"],["plan","Lesson Planner"]];
+function deckFor(l){const s=SLIDE[l.n];return s?{url:DECKS[s[0]],slide:s[1],name:DECKNAME[s[0]]}:{url:"",slide:0,name:""}}
+function lessonCard(u,l,i){const T=UT[u.n]||UT[1],c=T.pal[i%T.pal.length],r=((i*37)%7-3)*.8,s=l.g.filter(g=>best[l.n+'-'+g.id]!==undefined).length;
+ const face=T.look==="faces"?`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="${c}" stroke="#13201f" stroke-width="5"/><circle cx="36" cy="40" r="5" fill="#13201f"/><circle cx="64" cy="40" r="5" fill="#13201f"/><path d="${FACE[i%FACE.length]}" transform="translate(0 20)" fill="none" stroke="#13201f" stroke-width="5" stroke-linecap="round"/></svg>`:"";
+ return `<button class="lk" data-go="l${l.n}" style="--c:${c};--r:${r}deg;animation-delay:${i*.05}s">${face}<span class="n">${T.look==="notebook"?l.n:"Lesson "+l.n}</span><h4>${esc(l.t)}</h4><p>${esc(l.q)}</p><div class="meta">${s} of ${l.g.length} played</div></button>`}
+function unit(u,view){
+ crumbs(u);const T=UT[u.n]||UT[1],v=view||"",dk=DECKS[u.n];
+ const menu=`<nav class="umenu noprint" aria-label="Unit ${u.n} menu">${UVIEWS.map(([k,t])=>`<button data-go="u${u.n}${k?"-"+k:""}"${k===v?' class="on" aria-current="page"':""}>${t}</button>`).join("")}</nav>`;
+ const cover=`<section class="ucover" style="background:${T.bg}"><div class="unum">Unit ${u.n}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p><p style="font-weight:700;opacity:.8">Lessons ${u.lessons[0].n} to ${u.lessons[u.lessons.length-1].n}</p><span class="art" aria-hidden="true">${T.art}</span></section>`;
+ let body="";
+ if(!v)body=`<div class="L-${T.look}">${u.lessons.map((l,i)=>lessonCard(u,l,i)).join("")}</div>`;
+ else if(v==="slides")body=`${dk?`<p><a class="ubig" href="${dk}" target="_blank" rel="noopener" style="background:${T.bg}">Open the ${esc(DECKNAME[u.n]||"unit")} slides</a></p>`:""}<p class="lede">Your own Canva slides for this unit. Each lesson link opens the deck at the slide where that lesson starts. If Canva opens on slide 1, use the slide number shown.</p>
+  <div class="ulist">${u.lessons.map(l=>{const d=deckFor(l);return `<div class="urow"><b>Lesson ${l.n}: ${esc(l.t)}</b>${d.url?`<span class="chip">${esc(d.name)}, slide ${d.slide}</span><a class="lnk" href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open at slide ${d.slide}</a>`:`<span class="chip">No slides linked</span>`}</div>`}).join("")}</div>`;
+ else if(v==="games")body=u.lessons.map(l=>`<h3>Lesson ${l.n}: ${esc(l.t)}</h3><div class="ulist"><div class="urow">${l.g.map(g=>`<button class="btn" data-go="l${l.n}-${g.id}">${esc(g.t)}</button>`).join("")}<button class="btn" data-go="l${l.n}-move">Stand or Sit</button></div></div>`).join("");
+ else if(v==="print")body=`<p class="lede">Worksheets and laminate-ready cue and response cards for every lesson in this unit.</p><div class="ulist">${u.lessons.map(l=>`<div class="urow"><b>Lesson ${l.n}: ${esc(l.t)}</b><button class="btn" data-go="l${l.n}-sheet">Worksheet</button><button class="btn" data-go="l${l.n}-cards">Cue and response cards</button></div>`).join("")}</div>`;
+ else if(v==="books"){const rows=u.lessons.map(l=>{const R=RES[l.n]||{},bk=(R.books||[]).map(b=>`<div class="urow"><b>${esc(b[0])}${b[1]?" by "+esc(b[1]):""}</b>${b[2]?`<a class="lnk" href="${YT(b[2])}" target="_blank" rel="noopener">Read-aloud video</a>`:`<span class="chip">Book</span>`}</div>`),lk=(R.links||[]).map(k=>`<div class="urow"><b>${esc(k[0])}</b><a class="lnk" href="${k[1]}" target="_blank" rel="noopener">Open</a></div>`);return bk.length||lk.length?`<h3>Lesson ${l.n}: ${esc(l.t)}</h3><div class="ulist">${bk.join("")}${lk.join("")}</div>`:""}).join("");
+  body=rows||`<p class="lede">No books or videos are linked for this unit yet. Add them in data/resources.js.</p>`}
+ else if(v==="plan")body=`<p class="lede">Opens your Lesson Planner with the lesson ready to add to a plan, with its games, worksheet, cards and slides attached.</p><div class="ulist">${u.lessons.map(l=>`<div class="urow"><b>Lesson ${l.n}: ${esc(l.t)}</b><a class="lnk" href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></div>`).join("")}</div>`;
+ V().innerHTML=cover+menu+`<div class="upanel">${body}</div>`;
 }
 function lesson(l){
  crumbs(l);
  const col=UC(l.u);
  V().innerHTML=`<section class="card"><span class="chip">Unit ${l.u.n} · Lesson ${l.n}</span><h2>${esc(l.t)}</h2><p class="lede">${esc(l.q)}</p>
- <div class="row noprint" style="margin:0 0 14px"><a class="btn ghost" href="${planLink(l)}" target="_blank" rel="noopener" style="text-decoration:none">Add to my Lesson Planner</a></div>
+ <div class="row noprint" style="margin:0 0 14px">${deckFor(l).url?`<a class="btn ghost" href="${deckFor(l).url}#${deckFor(l).slide}" target="_blank" rel="noopener" style="text-decoration:none">Open my slides (slide ${deckFor(l).slide})</a>`:""}<a class="btn ghost" href="${planLink(l)}" target="_blank" rel="noopener" style="text-decoration:none">Add to my Lesson Planner</a></div>
  <div class="grid" style="margin-bottom:0">${l.g.concat(EXTRA).map(g=>`<button class="tile" data-go="l${l.n}-${g.id}"><span class="num" style="background:${col}">${g.ty==="quiz"||g.ty==="sort"?"?":g.ty==="move"?"!":g.ty==="sheet"?"P":g.ty==="cards"?"C":g.ty==="res"?"R":"+"}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><span class="stars">${best[l.n+'-'+g.id]!==undefined?`<span class="chip">Best: ${esc(best[l.n+'-'+g.id])}</span>`:`<span class="chip">${g.ty==="quiz"||g.ty==="sort"?"Game":g.ty==="move"?"Whole class":g.ty==="sheet"||g.ty==="cards"?"Print":g.ty==="res"?((RES[l.n]&&RES[l.n].books||[]).length?RES[l.n].books.length+" book"+(RES[l.n].books.length>1?"s":""):"Slides"):"Activity"}</span>`}</span></button>`).join("")}</div></section>`;
 }
 function head(l,g){return `<span class="chip">Lesson ${l.n} · ${esc(l.t)}</span><h2>${esc(g.t)}</h2><p class="lede">${esc(g.d)}</p>`}
@@ -651,8 +765,8 @@ function planLink(l){return (store.get("planner","")||PLANNER_URL).replace(/\/?$
 
 /* ---------- routing ---------- */
 function route(){
- const h=(location.hash||"").slice(1),mu=h.match(/^u(\d+)$/);
- if(mu){const u=PE.find(x=>x.n===+mu[1]);if(u){try{speechSynthesis.cancel()}catch(e){}unit(u);window.scrollTo(0,0);return}}
+ const h=(location.hash||"").slice(1),mu=h.match(/^u(\d+)(?:-(\w+))?$/);
+ if(mu){const u=PE.find(x=>x.n===+mu[1]);if(u){try{speechSynthesis.cancel()}catch(e){}unit(u,mu[2]);window.scrollTo(0,0);return}}
  const m=h.match(/^l(\d+)(?:-(\w+))?(?:-(\w+))?$/),l=m&&LN(+m[1]);
  try{speechSynthesis.cancel()}catch(e){}
  if(!l){home();return}

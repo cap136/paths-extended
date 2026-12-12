@@ -5,6 +5,8 @@ Games, Stand or Sit, printable worksheets, and cue and response cards for PATHS 
 Live site: https://cap136.github.io/paths-extended/
 
 - `index.html`: the app (games, Adapt panel, worksheets, cards)
+- Unit pages: each unit opens with its own look (cork board, stop lights, feelings faces, stepping stones, friendship chain, waves, notebook, gift boxes, lockers, kindness quilt) and a menu: Lessons, Slides, Games, Print, Books and videos, Lesson Planner. Links: `#u3`, `#u3-slides`, `#u3-games`, `#u3-print`, `#u3-books`, `#u3-plan`. Change a unit's look, colors or picture in `UT` in `index.html`.
+- Slides: your own Canva decks from `data/resources.js` (`DECKS`, and `SLIDE` for where each lesson starts). Lesson pages have an **Open my slides** button.
 - `data/unitNN.js`: one file of games per unit. Add a lesson by copying a block in the same format.
 
 ## Lesson Planner link
