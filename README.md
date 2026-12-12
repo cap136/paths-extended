@@ -6,6 +6,7 @@ Live site: https://cap136.github.io/paths-extended/
 
 - `index.html`: the app (games, Adapt panel, worksheets, cards)
 - Unit pages: each unit opens with its own look (cork board, stop lights, feelings faces, stepping stones, friendship chain, waves, notebook, gift boxes, lockers, kindness quilt) and a menu: Lessons, Slides, Games, Print, Books and videos, Lesson Planner. Links: `#u3`, `#u3-slides`, `#u3-games`, `#u3-print`, `#u3-books`, `#u3-plan`. Change a unit's look, colors or picture in `UT` in `index.html`.
+- Lesson pages use their unit's look too: a matching cover with the big question, a menu (Games, Whole class, Print, Slides and books, Open my slides, Add to my Lesson Planner), activity cards in the unit's style, and Back/Next lesson buttons.
 - Slides: your own Canva decks from `data/resources.js` (`DECKS`, and `SLIDE` for where each lesson starts). Lesson pages have an **Open my slides** button.
 - `data/unitNN.js`: one file of games per unit. Add a lesson by copying a block in the same format.
 
