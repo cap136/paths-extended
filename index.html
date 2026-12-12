@@ -179,6 +179,7 @@ button.lk{font:inherit;color:inherit;text-align:left;cursor:pointer}
 .osk{border:2px solid var(--line);border-radius:12px;background:#fff;color:#13201f;padding:4px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:13px;line-height:1.15}
 .osk .sketch{max-height:70px}.osk.on{background:var(--yel);border-color:#13201f;box-shadow:3px 3px 0 #13201f}
 .owc{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center}.owc .sketch.sm{background:#fff;border-radius:8px}
+.cwho{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .cway .oskg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .lsec{font-size:26px;margin:22px 0 10px;scroll-margin-top:12px}
 .lcover h2{max-width:18ch}
@@ -817,7 +818,7 @@ function drawCardsPage(){
  if(cur.resp)out+=`<div class="secth">${esc(RF.name)}</div><div class="cgrid ${cols} sz-${cur.sz}">${R.map(r=>rcard(r.t,r.c,r.i,r.sub)).join("")}</div>`;
  if(cur.ss)out+=`<div class="secth">Stand and Sit signs</div><div class="cgrid c1 sz-2">${rcard("Stand","#ffd60a",PERSON(0))}${rcard("Sit","#3dc1d3",PERSON(1))}</div>`;
  if(cur.cue)out+=`<div class="secth">Cue cards</div><div class="cgrid c2 cue">${Q.map((q,i)=>{const p=picFor(q.t);return `<div class="rc"><div class="in"><span class="num">${i+1}</span>${p?`<img src="${p}" alt="">`:""}<p>${esc(q.t)}</p>${cueHow(q)}${cur.ans&&q.a?`<span class="ans">Answer: ${q.opts?ABCD[q.ai]+". ":""}${esc(q.a)}</span>`:""}</div></div>`}).join("")}</div>`;
- const way=`<div class="cway"><b>How do students show the answer?</b><p class="note" style="margin:2px 0 8px">The cards below change to match. This is the same choice as "How students answer" in the games.</p>${otrWays("data-cway")}</div>`;
+ const way=`<div class="cway"><b>1. Who answers?</b><div class="owho cwho">${OTR_WHOX.map(([v,t,d])=>`<button class="owc${OTR.who===v?" on":""}" data-cwho="${v}" aria-pressed="${OTR.who===v}">${whoSketch(v)}<span><b>${t}</b><small>${d}</small></span></button>`).join("")}</div><b style="display:block;margin-top:10px">2. How ${OTR.who==="solo"?"does the student":OTR.who==="combo"?"do the partners or groups":"does everyone"} show the answer?</b><p class="note" style="margin:2px 0 8px">The cards below change to match. This is the same choice as "How students answer" in the games.</p>${otrWays("data-cway")}</div>`;
  const lib=cur.lib?`<div class="otrrow" style="margin:0 0 10px"><span>Cards for</span><select data-clu>${PE.map(u=>`<option value="${u.n}"${u.n===l.u.n?" selected":""}>Unit ${u.n}: ${esc(u.t)}</option>`).join("")}</select><select data-cll>${l.u.lessons.map(x=>`<option value="${x.n}"${x===l?" selected":""}>Lesson ${x.n}: ${esc(x.t)}</option>`).join("")}</select><select data-cla><option value="">The whole lesson</option>${l.g.map(x=>`<option value="${x.id}"${only===x?" selected":""}>${esc(x.t)}</option>`).join("")}</select></div>`:"";
  V().innerHTML=`<section class="card"><div class="noprint">${head(l,g)}${lib}${way}
  ${cur.from?`<p class="note" style="margin:0 0 6px">Cards for <b>${esc(cur.from.t)}</b>${only?"":" (it uses the whole lesson's questions)"}. <button class="say" data-go="l${l.n}-cards" style="min-height:36px;padding:2px 10px">Use the whole lesson</button> <button class="say" data-go="l${l.n}-${cur.from.id}" style="min-height:36px;padding:2px 10px">Back to the activity</button></p>`:""}
@@ -870,20 +871,20 @@ let OG={};
 function otrPrompt(){const g=OG.g,ty=g&&g.ty,bins=ty==="sort"?g.bins.map(b=>b[0]):null,two=bins&&bins.length===2,how=OTR.how;
  const L=bins&&!two?bins.map((b,i)=>ABCD[i]+" = "+b).join(", "):"";
  const P={
-  speak:"Everyone says the answer out loud together.",
+  speak:OTR.who==="all"?"Say the answer out loud, all together.":OTR.who==="combo"?"Say your group's answer out loud.":"Say your answer out loud.",
   cards:ty==="quiz"?"Hold up your A, B, C or D card.":two?`Green card for "${bins[0]}". Red card for "${bins[1]}".`:bins?`Hold up the letter card: ${L}.`:"Hold up your response card.",
   updown:two?`Stand up (thumbs up) for "${bins[0]}". Sit down (thumbs down) for "${bins[1]}".`:ty==="quiz"?"Stand for A, hands on head for B, sit for C.":"Thumbs up, down or in the middle.",
   point:"Point to your answer on the board.",
   move:ty==="quiz"?"Move to the A, B, C or D corner of the room.":two?`Move to the "${bins[0]}" side or the "${bins[1]}" side.`:bins?`Move to a corner: ${L}.`:"Move to your answer.",
   write:"Write or draw your answer on your whiteboard. Show it when I say \"Boards up!\"",
   finger:ty==="quiz"?"Finger-write the letter on your palm or desk.":"Finger-write your answer on your palm or desk.",
-  silent:"Say your answer silently in your head. Then tell a partner.",
+  silent:"Say your answer silently in your head. Then tell your partner.",
   sign:two?`Sign yes for "${bins[0]}" and no for "${bins[1]}".`:"Sign your answer.",
   doif:ty==="quiz"?"Touch your nose if you think A. Clap once if B. Pat your head if C.":two?`Touch your nose if you think "${bins[0]}". Stay still if "${bins[1]}".`:"Do the action if you agree.",
   scale:"Show 0 to 10 on your fingers or your 0 to 100 sheet: how sure are you?",
   fingers:ty==="quiz"?"Hold up 1 finger for A, 2 for B, 3 for C, 4 for D.":two?`1 finger for "${bins[0]}". 2 fingers for "${bins[1]}".`:bins?"Hold up fingers: "+bins.map((b,i)=>(i+1)+" = "+b).join(", ")+".":"Hold up fingers to show your answer.",
   thermo:"Fist to five: how well do you get it? Fist = lost, 5 = I could teach it.",
-  click:"One student taps the answer on the screen."}[how]||"";
+  click:"Come up and tap the answer on the screen."}[how]||"";
  const W={all:"Everyone answers at the same time.",combo:"Talk it over with your partner or group first, then answer together.",solo:"One student answers. Then a classmate says it again in their own words."}[OTR.who];
  return P+" "+W}
 /* ---------- sketches: what each way of answering looks like ----------
@@ -918,10 +919,11 @@ function otrSketch(how,big){const W=280,H=150,C=big?skChoices():{kind:"abcd",lis
  const lab=(i)=>two?skTxt(C.list[i],12):C.kind==="many"?ABCD[i]:C.list[i];
  const col=(i)=>two?(i?"#ff5a5f":"#26de81"):ABCDC[i%6];
  const n=two?2:Math.min(C.list.length,4);
- if(how==="speak")b=[0,1,2].map(i=>kid(50+i*90,74,{c:SK.shirt[i],mouth:"open"})).join("")+bubble(40,8,200,big&&two?"\""+skTxt(C.list[0],14)+"!\"":"\"The answer is B!\"",15);
+ const who=OTR.who;
+ if(how==="speak")b=(who==="solo"?kid(140,74,{c:SK.shirt[1],mouth:"open",pose:"one"}):who==="combo"?kid(110,74,{c:SK.shirt[0],mouth:"open"})+kid(170,74,{c:SK.shirt[1],mouth:"open"}):[0,1,2].map(i=>kid(50+i*90,74,{c:SK.shirt[i],mouth:"open"})).join(""))+bubble(40,8,200,big&&two?"\""+skTxt(C.list[0],14)+"!\"":"\"The answer is B!\"",15);
  else if(how==="silent")b=kid(70,56,{mouth:"shut",extra:`<path d="M18 -14 q14 -10 28 0" stroke="${SK.ink}" stroke-width="2" fill="none" stroke-dasharray="3 4"/>`})+`<circle cx="120" cy="30" r="5" fill="#fff" stroke="${SK.ink}" stroke-width="2"/><circle cx="132" cy="18" r="8" fill="#fff" stroke="${SK.ink}" stroke-width="2"/>`+bubble(138,0,70,"B...",14)+`<path d="M110 86 h40" stroke="${SK.ink}" stroke-width="3" marker-end="url(#ar)"/>`+kid(200,56,{c:SK.shirt[1],mouth:"open"})+`<text x="140" y="150" font-size="13" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">think, then tell a partner</text>`;
- else if(how==="sign")b=kid(90,54,{pose:"one",extra:hand(24,-6,2,null,.6)})+kid(190,54,{c:SK.shirt[1],pose:"one",extra:hand(24,-6,1,null,.6)})+`<text x="140" y="150" font-size="13" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">${big&&two?esc("yes = "+skTxt(C.list[0],10)+" · no = "+skTxt(C.list[1],10)):"sign your answer"}</text>`;
- else if(how==="cards"||how==="write"){const k=how==="write"?3:Math.min(n,4);b=Array.from({length:k},(_,i)=>{const x=40+i*(200/Math.max(k-1,1)),j=how==="write"?[1,1,0][i]:i,cc=how==="write"?"#fff":col(j);return kid(two&&how!=="write"?[70,210][i]:x,82,{c:SK.shirt[i],pose:"hold",extra:two&&how!=="write"?card(-50,-50,100,36,cc,lab(j),12):card(-22,-46,44,32,cc,how==="write"?["B","B","A"][i]:lab(j),20)})}).join("")+(how==="write"?`<text x="140" y="16" font-size="13" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">"Boards up!"</text>`:"")}
+ else if(how==="sign")b=who==="solo"?kid(140,54,{pose:"one",extra:hand(24,-6,2,null,.6)}):kid(90,54,{pose:"one",extra:hand(24,-6,2,null,.6)})+kid(190,54,{c:SK.shirt[1],pose:"one",extra:hand(24,-6,1,null,.6)})+`<text x="140" y="150" font-size="13" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">${big&&two?esc("yes = "+skTxt(C.list[0],10)+" · no = "+skTxt(C.list[1],10)):"sign your answer"}</text>`;
+ else if(how==="cards"||how==="write"){const k=how==="write"?(who==="solo"?1:who==="combo"?2:3):Math.min(n,4);b=Array.from({length:k},(_,i)=>{const x=k===1?140:k===2?90+i*100:40+i*(200/Math.max(k-1,1)),j=how==="write"?[1,1,0][i]:i,cc=how==="write"?"#fff":col(j);return kid(two&&how!=="write"?[70,210][i]:x,82,{c:SK.shirt[i],pose:"hold",extra:two&&how!=="write"?card(-50,-50,100,36,cc,lab(j),12):card(-22,-46,44,32,cc,how==="write"?["B","B","A"][i]:lab(j),20)})}).join("")+(how==="write"?`<text x="140" y="16" font-size="13" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">"Boards up!"</text>`:"")}
  else if(how==="fingers")b=Array.from({length:Math.min(n,4)},(_,i)=>hand(two?80+i*120:45+i*63,62,i+1,col(i),1)+`<text x="${two?80+i*120:45+i*63}" y="122" font-size="${two?14:18}" font-family="Lilita One,Impact,sans-serif" text-anchor="middle">${esc(two?skTxt(C.list[i],10):ABCD[i])}</text>`).join("");
  else if(how==="updown")b=kid(80,60,{pose:"up",c:"#26de81",extra:thumb(26,-8,true,"#a3cb38")})+kid(200,70,{sit:true,c:"#ff5a5f",extra:thumb(26,24,false,"#ff5a5f")})+`<text x="80" y="146" font-size="13" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">stand: ${esc(big&&two?skTxt(C.list[0],12):"yes")}</text><text x="200" y="146" font-size="13" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">sit: ${esc(big&&two?skTxt(C.list[1],12):"no")}</text>`;
  else if(how==="thermo")b=[0,1,2,3,4,5].map(i=>hand(28+i*45,60,i,["#c0392b","#ff5a5f","#ff8a3d","#ffd23f","#a3cb38","#26de81"][i],.8)+`<text x="${28+i*45}" y="116" font-size="12" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">${["lost","fuzzy","sort of","mostly","got it","teach it"][i]}</text>`).join("");
@@ -940,9 +942,14 @@ function whoSketch(w){let b="";
  else b=[0,1,3].map(i=>kid(36+i*70,70,{c:"#cfd8dc",s:.8})).join("")+`<circle cx="176" cy="58" r="44" fill="#ffd60a" opacity=".55"/>`+kid(176,58,{c:SK.shirt[1],pose:"one",mouth:"open"});
  return `<svg viewBox="0 0 280 130" class="sketch sm" aria-hidden="true">${b}</svg>`}
 const OTR_GROUPS=[["Say it",["speak","silent","sign"]],["Hold it up",["cards","fingers","updown","thermo","scale"]],["Move or point",["move","point","doif"]],["Write it",["write","finger"]],["On the screen",["click"]]];
-const OTR_SHORT={speak:"Out loud together",silent:"Silently, then tell a partner",sign:"Sign it",cards:"Response cards",fingers:"Fingers 1 to 4 (A to D)",updown:"Thumbs / stand or sit",thermo:"Fist to five",scale:"0 to 10 scale",move:"Move to a corner",point:"Point to it",doif:"Do an action",write:"Whiteboard",finger:"Finger-write",click:"Tap the screen"};
+const OTR_SHORT={speak:"Say it out loud",silent:"Silently, then tell a partner",sign:"Sign it",cards:"Response cards",fingers:"Fingers 1 to 4 (A to D)",updown:"Thumbs / stand or sit",thermo:"Fist to five",scale:"0 to 10 scale",move:"Move to a corner",point:"Point to it",doif:"Do an action",write:"Whiteboard",finger:"Finger-write",click:"Tap the screen"};
 const OTR_WHOX=[["all","Everyone","All-Go: the whole class answers at the same time."],["combo","Partners or groups","Combo: talk it over first, then answer together."],["solo","One student","Solo: one student answers, a classmate says it again."]];
-function otrWays(attr){return OTR_GROUPS.map(([g,ks])=>`<div class="ogrp"><span>${g}</span><div class="oskg">${ks.map(k=>`<button class="osk${OTR.how===k?" on":""}" ${attr}="${attr==="data-otr"?"how:"+k:k}" aria-pressed="${OTR.how===k}">${otrSketch(k,false)}<span>${OTR_SHORT[k]}</span></button>`).join("")}</div></div>`).join("")}
+/* which ways fit each "who answers" choice */
+const OTR_FOR={speak:["all","combo","solo"],silent:["all","combo"],sign:["all","solo"],cards:["all","combo"],fingers:["all","solo"],updown:["all"],thermo:["all","solo"],scale:["all","solo"],move:["all","combo"],point:["all","solo"],doif:["all"],write:["all","combo","solo"],finger:["all","solo"],click:["combo","solo"]};
+function otrFits(k,w){return (OTR_FOR[k]||[]).includes(w||OTR.who)}
+function otrFix(){if(!otrFits(OTR.how)){const k=OTR_GROUPS.flatMap(g=>g[1]).find(k=>otrFits(k));if(k)OTR.how=k}}
+otrFix();
+function otrWays(attr){return OTR_GROUPS.map(([g,ks])=>[g,ks.filter(k=>otrFits(k))]).filter(x=>x[1].length).map(([g,ks])=>`<div class="ogrp"><span>${g}</span><div class="oskg">${ks.map(k=>`<button class="osk${OTR.how===k?" on":""}" ${attr}="${attr==="data-otr"?"how:"+k:k}" aria-pressed="${OTR.how===k}">${otrSketch(k,false)}<span>${OTR_SHORT[k]}</span></button>`).join("")}</div></div>`).join("")}
 function otrPanel(){const who=OTR_WHOX.find(x=>x[0]===OTR.who)||OTR_WHOX[0];
  const cardsLink=OG.l&&OG.g&&OG.g.ty!=="move"?`<button class="oc" data-go="l${OG.l.n}-cards-${OG.g.id}">Cards for this activity</button>`:OG.l?`<button class="oc" data-go="l${OG.l.n}-cards">Cards for this lesson</button>`:"";
  return `<div class="otr noprint">
@@ -955,7 +962,7 @@ function otrPanel(){const who=OTR_WHOX.find(x=>x[0]===OTR.who)||OTR_WHOX[0];
  <div class="otrbody"${OTR.open?"":" hidden"}>
   <h5>1. Who answers?</h5><div class="owho">${OTR_WHOX.map(([v,t,d])=>`<button class="owc${OTR.who===v?" on":""}" data-otr="who:${v}" aria-pressed="${OTR.who===v}">${whoSketch(v)}<span><b>${t}</b><small>${d}</small></span></button>`).join("")}</div>
   ${OTR.who==="solo"?`<label class="onames"><span>Class names (optional, one per line)</span><textarea id="otrNames" rows="3">${esc(OTR.names)}</textarea></label>`:""}
-  <h5>2. How do they show the answer?</h5>${otrWays("data-otr")}
+  <h5>2. How ${OTR.who==="solo"?"does the student":OTR.who==="combo"?"do the partners or groups":"does everyone"} show the answer?</h5><p class="ocred" style="margin:0 0 4px">Only the ways that fit "${esc((OTR_WHOX.find(x=>x[0]===OTR.who)||OTR_WHOX[0])[1])}" are shown.</p>${otrWays("data-otr")}
   <h5>Cards to print</h5><div class="otools">${cardsLink}<button class="oc" data-go="cards">Card library</button><button class="oc" data-go="otr-cards">Response card set</button></div>
   <p class="ocred">Ways to respond adapted from the OTR Mini Poster by the St. Croix River Education District (CC BY-NC-SA 4.0).</p>
  </div></div>`}
@@ -973,7 +980,7 @@ function otrAfterChange(){const o=V().querySelector(".otr");if(o)o.outerHTML=otr
 let otrTimer=null;
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest(".otr"))return;
  const out=()=>{const o=$("#otrOut");o.hidden=false;return o};
- if(t.dataset.otr){const [k,v]=t.dataset.otr.split(":");OTR[k]=v;otrSave();otrAfterChange();e.stopPropagation();return}
+ if(t.dataset.otr){const [k,v]=t.dataset.otr.split(":");OTR[k]=v;if(k==="who")otrFix();otrSave();otrAfterChange();e.stopPropagation();return}
  if(t.dataset.otrtoggle){OTR.open=!OTR.open;otrSave();otrAfterChange();return}
  if(t.dataset.otrthink){clearInterval(otrTimer);let n=+t.dataset.otrthink;const o=out();o.innerHTML=`<span class="big">${n}</span> Think quietly...`;
   otrTimer=setInterval(()=>{n--;if(n>0)o.innerHTML=`<span class="big">${n}</span> Think quietly...`;else{clearInterval(otrTimer);o.innerHTML=`<span class="big">Go!</span> ${esc(otrPrompt().split(". ")[0])}.`}},1000);return}
@@ -1064,6 +1071,7 @@ document.addEventListener("click",e=>{
  if(t.dataset.xdel!==undefined){delExtra(+t.dataset.xdel);return}
  if(t.dataset.csz){cur.sz=t.dataset.csz;drawCardsPage();return}
  if(t.dataset.cway){OTR.how=t.dataset.cway;otrSave();drawCardsPage();return}
+ if(t.dataset.cwho){OTR.who=t.dataset.cwho;otrFix();otrSave();drawCardsPage();return}
  if(t.dataset.go!==undefined){const h=t.dataset.go;if(t.dataset.again&&location.hash.slice(1)===h)route();else location.hash=h;return}
  if(t.dataset.say!==undefined){speak(t.dataset.say);return}
  if(t.dataset.pick!==undefined){stopRead();pick(+t.dataset.pick);return}
