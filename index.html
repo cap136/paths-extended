@@ -152,6 +152,10 @@ button.lk{font:inherit;color:inherit;text-align:left;cursor:pointer}
 .chow{margin-top:8px;display:flex;flex-direction:column;gap:3px;font-size:15px;text-align:left;width:100%}.chow b{font-size:14px}
 .cl{display:flex;gap:6px;align-items:center;font-weight:700}.cl i{font-style:normal;font-weight:900;border:2px solid #111;border-radius:6px;padding:0 6px;min-width:26px;text-align:center;color:#111;font-size:13px;white-space:nowrap}
 .rc b.huge{font-size:140px!important;line-height:1}.rsub{font-weight:900;font-size:18px}
+.lsub{font-family:"Lilita One";font-weight:400;font-size:20px;margin:14px 0 8px}
+.rslide{position:relative;min-height:60vh}.rslide .art{position:absolute;right:20px;top:20px;width:clamp(80px,16vw,150px)}.rslide .art svg{width:100%;height:auto}
+.rsteps{font-size:clamp(20px,2.6vw,28px);font-weight:800;line-height:1.35;max-width:32ch;padding-left:1.3em}.rsteps li{margin:6px 0}
+.rslide:fullscreen{padding:5vw;overflow:auto}.rslide:fullscreen .rsteps{font-size:clamp(28px,3.4vw,46px);max-width:40ch}
 .lsec{font-size:26px;margin:22px 0 10px;scroll-margin-top:12px}
 .lcover h2{max-width:18ch}
 @media print{.umenu{display:none}}
@@ -397,13 +401,14 @@ function lesson(l){
  crumbs(l);
  const u=l.u,T=UT[u.n]||UT[1],d=deckFor(l),X=id=>EXTRA.find(x=>x.id===id),pos=u.lessons.indexOf(l);
  const sec=(id,title,items,start)=>items.length?`<h3 class="lsec" id="${id}">${title}</h3><div class="L-${T.look}">${items.map((g,i)=>actCard(l,g,i+(start||0))).join("")}</div>`:"";
- const menu=`<nav class="umenu noprint" aria-label="Lesson ${l.n} menu"><button data-jump="ls-play" class="on">Activities</button><button data-jump="ls-print">Print</button><button data-jump="ls-res">Slides and books</button>${d.url?`<a href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open my slides (slide ${d.slide})</a>`:""}<a href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></nav>`;
+ const menu=`<nav class="umenu noprint" aria-label="Lesson ${l.n} menu"><button data-jump="ls-play" class="on">Activities</button><button data-jump="ls-rout">Warm-ups and closings</button><button data-jump="ls-print">Print</button><button data-jump="ls-res">Slides and books</button>${d.url?`<a href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open my slides (slide ${d.slide})</a>`:""}<a href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></nav>`;
  const cover=`<section class="ucover lcover" style="background:${T.bg}"><div class="unum" style="font-size:22px;opacity:1"><span class="chip">Unit ${u.n} · Lesson ${l.n}</span> <span style="font-family:Nunito;font-weight:900;font-size:14px">${pos+1} of ${u.lessons.length} in ${esc(u.t)}</span></div><h2>${esc(l.t)}</h2><p style="font-size:20px">${esc(l.q)}</p><span class="art" aria-hidden="true">${T.art}</span></section>`;
  const prev=u.lessons[pos-1],next=u.lessons[pos+1];
  const steps=`<div class="row noprint" style="margin:18px 0 6px;justify-content:space-between">${prev?`<button class="btn ghost" data-go="l${prev.n}">Lesson ${prev.n}: ${esc(prev.t)}</button>`:`<span></span>`}${next?`<button class="btn" data-go="l${next.n}">Next: Lesson ${next.n}: ${esc(next.t)}</button>`:`<button class="btn ghost" data-go="u${u.n}">Back to Unit ${u.n}</button>`}</div>`;
  OG={l,g:null};
  V().innerHTML=cover+menu+otrPanel()+`<div class="upanel">`+
   sec("ls-play","Activities",l.g.concat([X("move")]))+
+  `<h3 class="lsec" id="ls-rout">Warm-ups, partner talk and closings</h3>`+["Welcome","During","Closing"].map(w=>`<h4 class="lsub">${w==="Welcome"?"Welcome":w==="During"?"During the lesson":"Closing"}</h4><div class="L-${T.look}">${ROUT.filter(r=>r.when===w).map((r,i)=>routineCard(l,r,i)).join("")}</div>`).join("")+
   sec("ls-print","Print",[X("sheet"),X("cards")],l.g.length+1)+
   sec("ls-res","Slides and books",[X("res")],l.g.length+3)+
   `</div>`+steps;
@@ -762,7 +767,7 @@ function cueSet(l,only){const a=[];if(only&&only.ty!=="sort"&&only.ty!=="quiz")r
 /* how to answer, printed on each cue card, to match the Way to answer choice */
 function cueHow(q){const h=OTR.how,b=q.bins,two=b&&b.length===2;
  if(q.opts){const L=q.opts.map((o,i)=>`<span class="cl"><i style="background:${ABCDC[i%6]}">${ABCD[i]}</i>${esc(o)}</span>`).join("");
-  const lead={cards:"Hold up your letter card",move:"Move to the letter corner",doif:"Touch nose = A, clap = B, pat head = C, stay still = D",finger:"Finger-write the letter",write:"Write the letter on your whiteboard",updown:"Stand = A, hands on head = B, sit = C",point:"Point to the answer",click:"Tap the answer",sign:"Sign the answer",silent:"Say it in your head, then tell a partner",scale:"Show how sure you are, 0 to 10",speak:"Say the answer out loud"}[h]||"";
+  const lead={fingers:"Hold up 1 to 4 fingers",thermo:"Then show fist to five: how sure are you?",cards:"Hold up your letter card",move:"Move to the letter corner",doif:"Touch nose = A, clap = B, pat head = C, stay still = D",finger:"Finger-write the letter",write:"Write the letter on your whiteboard",updown:"Stand = A, hands on head = B, sit = C",point:"Point to the answer",click:"Tap the answer",sign:"Sign the answer",silent:"Say it in your head, then tell a partner",scale:"Show how sure you are, 0 to 10",speak:"Say the answer out loud"}[h]||"";
   return `<div class="chow"><b>${lead}</b>${L}</div>`}
  if(b){const C=two?[["#26de81","Green card"],["#ff5a5f","Red card"]]:b.map((_,i)=>[ABCDC[i%6],ABCD[i]]);
   const tag=(i)=>h==="cards"?C[i][1]:h==="updown"&&two?(i?"Sit / thumbs down":"Stand / thumbs up"):h==="move"?(two?(i?"Right side":"Left side"):"Corner "+ABCD[i]):h==="doif"&&two?(i?"Stay still":"Touch your nose"):ABCD[i];
@@ -776,9 +781,11 @@ function respFor(l,only){const h=OTR.how,acts=(only?[only]:l.g).filter(x=>x.ty==
  if(h==="updown"){add("Stand","#ffd60a",PERSON(0),"Thumbs up");add("Sit","#3dc1d3",PERSON(1),"Thumbs down");acts.filter(x=>x.ty==="sort"&&x.bins.length===2).forEach(x=>{add(x.bins[0][0],"#a3cb38",UP,"Stand / thumbs up");add(x.bins[1][0],"#ff5a5f",DN,"Sit / thumbs down")});return {set:out,name:"Stand or sit signs"}}
  if(h==="move"){if(quiz)for(let i=0;i<n;i++)add(ABCD[i],ABCDC[i],"","Corner "+ABCD[i]);acts.filter(x=>x.ty==="sort").forEach(x=>x.bins.forEach((b,i)=>add(b[0],b[1],b[2],x.bins.length===2?(i?"Right side":"Left side"):"Corner "+ABCD[i])));return {set:out,name:"Corner and side signs to post in the room"}}
  if(h==="doif"){[["Touch your nose","A"],["Clap once","B"],["Pat your head","C"],["Stay still","D"]].slice(0,quiz?n:2).forEach(([a,k],i)=>add(a,ABCDC[i],"",quiz?"means "+k:""));return {set:out,name:"Action cards"}}
+ if(h==="fingers"){const hand=k=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="52" width="56" height="40" rx="14" fill="#fff" stroke="#13201f" stroke-width="5"/>${Array.from({length:k},(_,j)=>`<rect x="${24+j*14}" y="${14+(j%2)*4}" width="11" height="44" rx="5" fill="#fff" stroke="#13201f" stroke-width="5"/>`).join("")}</svg>`;for(let i=0;i<(quiz?n:2);i++)add(ABCD[i],ABCDC[i],hand(i+1),(i+1)+" finger"+(i?"s":""));return {set:out,name:"Finger cards (1 to 4 = A to D)"}}
+ if(h==="thermo"){[["Fist","I'm lost.","#c0392b"],["1","It's fuzzy.","#ff5a5f"],["2","I sort of get it.","#ff8a3d"],["3","I mostly get it.","#ffd23f"],["4","I got it.","#a3cb38"],["5","I could teach it!","#26de81"]].forEach(([a,b,c])=>add(a,c,"",b));return {set:out,name:"Fist to five cards"}}
  if(h==="scale"){for(let i=0;i<=10;i++)add(String(i),i<4?"#ff5a5f":i<7?"#ffd23f":"#26de81","",i===0?"Not sure":i===10?"Very sure":"");return {set:out,name:"0 to 10 scale cards"}}
  return {set:respSet(l,only),name:"Answer word cards"}}
-function rcard(t,c,ic,sub){const big=/^([A-F]|\d{1,2})$/.test(t),p=big?"":picFor(t);const art=p?`<img src="${p}" alt="">`:big?"":(ic||autoIcon(t));return `<div class="rc"><div class="in" style="border-color:${c||"#111"};${big?`background:${c}`:""}">${art?`<div class="ic">${art}</div>`:""}<b${big?' class="huge"':""}>${esc(t)}</b>${sub?`<small class="rsub">${esc(sub)}</small>`:""}</div></div>`}
+function rcard(t,c,ic,sub){const big=/^([A-F]|\d{1,2})$/.test(t),p=big?"":picFor(t);const art=p?`<img src="${p}" alt="">`:big?(ic||""):(ic||autoIcon(t));return `<div class="rc"><div class="in" style="border-color:${c||"#111"};${big?`background:${c}`:""}">${art?`<div class="ic">${art}</div>`:""}<b${big?' class="huge"':""}>${esc(t)}</b>${sub?`<small class="rsub">${esc(sub)}</small>`:""}</div></div>`}
 function drawCardsPage(){
  const {l,g,only}=cur;redraw=drawCardsPage;const RF=respFor(l,only),R=RF.set,Q=cueSet(l,only);
  const cols=cur.sz==="2"?"c1":"c2";
@@ -827,7 +834,7 @@ function planLink(l){return (store.get("planner","")||PLANNER_URL).replace(/\/?$
 const OTR_HOW=[
  ["speak","Say it out loud"],["cards","Response cards"],["updown","Stand or sit / thumbs"],["point","Point to it"],
  ["move","Move to it"],["write","Whiteboard"],["finger","Finger write"],["silent","Silently say it"],
- ["sign","Sign it"],["doif","Do X if you..."],["scale","Scale 0 to 10"],["click","Tap the screen"]];
+ ["sign","Sign it"],["doif","Do X if you..."],["scale","Scale 0 to 10"],["fingers","Fingers 1 to 4 (A to D)"],["thermo","Fist to five"],["click","Tap the screen"]];
 const OTR_WHO=[["all","All-Go: everyone at once"],["combo","Combo: partners or small groups"],["solo","Solo: one student"]];
 const OTR_PAIR=["by shirt color","by birthday month","with someone you have not worked with today","with the person beside you","in groups of 3","in groups of 4","by the first letter of your name"];
 let OTR=Object.assign({how:"speak",who:"all",names:"",open:false},store.get("otr",{}));
@@ -850,6 +857,8 @@ function otrPrompt(){const g=OG.g,ty=g&&g.ty,bins=ty==="sort"?g.bins.map(b=>b[0]
   sign:two?`Sign yes for "${bins[0]}" and no for "${bins[1]}".`:"Sign your answer.",
   doif:ty==="quiz"?"Touch your nose if you think A. Clap once if B. Pat your head if C.":two?`Touch your nose if you think "${bins[0]}". Stay still if "${bins[1]}".`:"Do the action if you agree.",
   scale:"Show 0 to 10 on your fingers or your 0 to 100 sheet: how sure are you?",
+  fingers:ty==="quiz"?"Hold up 1 finger for A, 2 for B, 3 for C, 4 for D.":two?`1 finger for "${bins[0]}". 2 fingers for "${bins[1]}".`:bins?"Hold up fingers: "+bins.map((b,i)=>(i+1)+" = "+b).join(", ")+".":"Hold up fingers to show your answer.",
+  thermo:"Fist to five: how well do you get it? Fist = lost, 5 = I could teach it.",
   click:"One student taps the answer on the screen."}[how]||"";
  const W={all:"Everyone answers at the same time.",combo:"Talk it over with your partner or group first, then answer together.",solo:"One student answers. Then a classmate says it again in their own words."}[OTR.who];
  return P+" "+W}
@@ -865,7 +874,7 @@ function otrMount(){const v=V();if(!v)return;
  if(!g||!sec||["sheet","cards","res"].includes(g.ty))return;OG={l,g};
  if(!sec.querySelector(".otr")){const lede=sec.querySelector(".lede");(lede||sec.firstElementChild).insertAdjacentHTML("afterend",otrPanel())}
  const say=sec.querySelector("#otrSay");if(say)say.textContent=otrPrompt();
- const letters=["cards","move","finger","point","doif","updown","write"].includes(OTR.how);
+ const letters=["cards","move","finger","fingers","point","doif","updown","write"].includes(OTR.how);
  sec.querySelectorAll(".opts .opt").forEach((b,i)=>{let t=b.querySelector(".abcd");if(letters&&!t){b.insertAdjacentHTML("afterbegin",`<span class="abcd" style="background:${ABCDC[i%6]}">${ABCD[i]||""}</span>`)}else if(!letters&&t)t.remove()});
  sec.querySelectorAll(".bins .opt").forEach((b,i)=>{let t=b.querySelector(".abcd"),n=(g.bins||[]).length;const lab=OTR.how==="cards"&&n===2?(i===0?"Green card":"Red card"):OTR.how==="updown"&&n===2?(i===0?"Stand / thumbs up":"Sit / thumbs down"):letters&&n>2?ABCD[i]:"";
   if(t)t.remove();if(lab)b.insertAdjacentHTML("afterbegin",`<span class="abcd tag">${lab}</span>`)})}
@@ -892,10 +901,54 @@ function otrCards(){crumbs();const card=(txt,bg,sub)=>`<div class="rcard" style=
  <h3 class="lsec">Thumbs</h3><div class="rgrid">${card(UP,"#a3cb38","Thumbs up")}${card(DN,"#ff8a3d","Thumbs down")}</div>
  <h3 class="lsec">How sure am I? 0 to 10</h3><div class="rscale">${Array.from({length:11},(_,i)=>`<span>${i}</span>`).join("")}</div></section>`}
 
+/* ---------- Warm-ups, partner routines and closings ----------
+   Ideas from the OTR Slide Template Menu (St. Croix River Education District,
+   CC BY-NC-SA 4.0), rewritten for PATHS lessons and filled in with each lesson's
+   big question, words and games. Open one with #l12-r-tps. */
+function lwords(l){const w=new Set();l.t.split(/,| and | or /i).map(s=>s.trim()).filter(s=>s&&s.length<22).forEach(s=>w.add(s));l.g.forEach(x=>{if(x.ty==="sort")x.bins.forEach(b=>w.add(b[0]))});return [...w].slice(0,8)}
+function lstatement(l){const x=l.g.find(x=>x.ty==="sort"&&x.bins.length===2);if(x){const d=x.items[Math.floor(x.items.length/2)];return `${d[0]} That is "${x.bins[0][0]}."`}return `I know a lot about ${l.t.toLowerCase()}.`}
+function lquiz(l){const x=l.g.find(x=>x.ty==="quiz"&&x.items.some(d=>d.o.length>=3));if(!x)return null;const d=x.items.find(d=>d.o.length>=3);return {s:d.s,o:fixedOrder(d.o,d.s).slice(0,4)}}
+const ROUT=[
+ {id:"whip",when:"Welcome",t:"Two-Word Whip Around",time:60,steps:l=>["Think of two words that tell how you are feeling today.","A volunteer starts and picks which way we go around the circle.","It is OK to say \"Pass.\"","Talk about it: did you hear any feelings that were the same?"]},
+ {id:"greet",when:"Welcome",t:"Greeting Frenzy",time:60,steps:l=>["When the timer starts, greet as many classmates as you can.","Look at them, say their name, and pick a greeting: wave, high five, elbow bump, or hand on your heart.","If moving is hard, stay in your spot. Classmates will come to you.","Talk about it: how does your body feel now?"]},
+ {id:"fist",when:"Welcome",t:"Fist to Five Check-in",time:0,way:"thermo",steps:l=>["Show how you are feeling on one hand.","Fist = I am having a hard time. 1 = not great. 2 = a little off. 3 = OK. 4 = good. 5 = great!","Look around. If someone has a low number, how could we help?"]},
+ {id:"tps",when:"During",t:"Think-Pair-Share",time:30,steps:l=>["Think by yourself: "+l.q,"When I say \"Pair,\" turn to your partner. Take turns sharing.","A few pairs share with the whole class."]},
+ {id:"corners",when:"During",t:"Four Corners",time:0,way:"move",steps:l=>{const q=lquiz(l);return q?["Listen: "+q.s,...q.o.map((o,i)=>`Corner ${ABCD[i]}: ${o}`),"Move to your corner. Talk with your corner: why did you pick it?","Each corner shares out."]:["Each corner of the room is one answer.","Move to your corner and talk about why you picked it.","Each corner shares out."]}},
+ {id:"bar",when:"During",t:"Human Bar Graph",time:0,way:"move",steps:l=>["Listen to this: "+lstatement(l),"Make a line in front of the sign you agree with: Strongly agree, Agree a little, Disagree a little, Strongly disagree.","What do you notice about our lines? Why did you pick your line?"]},
+ {id:"agree",when:"During",t:"Agreement Fingers",time:0,way:"fingers",steps:l=>["Listen to this: "+lstatement(l),"Show how much you agree: 1 finger = strongly disagree, 2 = disagree, 3 = not sure, 4 = agree, 5 = strongly agree.","Ask a 1 and a 5 to tell us why."]},
+ {id:"act",when:"During",t:"Acting Challenge",time:120,steps:l=>["Find a partner or small group.","I will give your group one of these: "+lwords(l).join(", ")+".","Act it out without saying the word. Use your face and body, like charades.","The class guesses your word."]},
+ {id:"draw",when:"During",t:"Quick Draw or Quick Write",time:120,way:"write",steps:l=>["Get your paper or whiteboard.","Draw or write your answer: "+l.q,"It is not an art contest!","Share with a partner, or hold it up when I say \"Boards up!\""]},
+ {id:"roulette",when:"During",t:"Speaker Roulette",time:0,steps:l=>["Count off 1, 2, 3, 4 in your group. Every group needs every number.","Talk about it in your group: "+l.q,"I will pick a random number. That number shares for the group."],pick:4},
+ {id:"rotate",when:"During",t:"Partner Rotation",time:60,steps:l=>["Make two circles (or two lines) facing each other.","Talk with the partner in front of you: "+l.q,"When I say \"Rotate,\" the outside circle moves one step. Talk with your new partner."]},
+ {id:"serve",when:"During",t:"Serve and Return",time:0,steps:l=>["Talk with a partner about: "+l.q,"Build on it: \"That reminds me of...\" or \"I agree, because...\"","Say it back: \"So you think...\"","Ask more: \"Can you tell me more about...?\""]},
+ {id:"bucket",when:"During",t:"Bucket Ball",time:0,steps:l=>["Write your answer on a piece of paper: "+l.q,"Crumple it up.","Stay in your seat and try to make it in the bucket.","I will read the papers that make it in!"]},
+ {id:"curious",when:"Closing",t:"I Am Curious...",time:60,steps:l=>["Finish this sentence on a sticky note: \"I am curious about...\"","Share with a partner or stick it on the board.","Put your name on it so I can use it next time."]},
+ {id:"learned",when:"Closing",t:"One Thing I Learned",time:60,steps:l=>["Finish this sentence: \"One thing I learned about "+l.t.toLowerCase()+" is...\"","Share with a partner, or stick it on the board.","Pass it right three times and read your classmates' notes."]},
+ {id:"nextstep",when:"Closing",t:"Next Time I Will...",time:60,steps:l=>["Think about: "+l.q,"Finish this sentence: \"Next time I will...\"","Share with a partner."]},
+ {id:"relay",when:"Closing",t:"Time-Limit Relay",time:60,steps:l=>["Think of something you learned or liked today.","Raise your hand when you are ready.","When the timer starts, see how many classmates can share before it ends!"]},
+ {id:"thermo",when:"Closing",t:"Learning Thermometer",time:0,way:"thermo",steps:l=>["How well do you understand "+l.t.toLowerCase()+"? Hold up fingers.","1 = I'm lost. 2 = It's fuzzy. 3 = I mostly get it. 4 = I got it. 5 = I could teach it to a friend!"]}
+];
+function routineCard(l,r,i){const T=UT[l.u.n]||UT[1],c=T.pal[(i+l.n)%T.pal.length],rr=(((i+l.n)*37)%7-3)*.8;
+ return `<button class="lk" data-go="l${l.n}-r-${r.id}" style="--c:${c};--r:${rr}deg;animation-delay:${i*.04}s"><span class="n">${T.look==="notebook"?i+1:r.when}</span><h4>${esc(r.t)}</h4><p>${esc(r.steps(l)[0])}</p><div class="meta">${r.time?fmtT(r.time):"Whole class"}</div></button>`}
+function fmtT(s){return s>=3600?Math.floor(s/3600)+" hr "+Math.round(s%3600/60)+" min":s>=60?Math.round(s/60)+" min":s+" sec"}
+function routineView(l,r){crumbs(l,{t:r.t,ty:"res"});redraw=null;const T=UT[l.u.n]||UT[1],steps=r.steps(l); const i=ROUT.indexOf(r),same=ROUT.filter(x=>x.when===r.when),k=same.indexOf(r),nx=same[k+1];
+ V().innerHTML=`<section class="card rslide" id="rslide" style="background:${T.bg};color:#13201f"><span class="chip">${esc(r.when)} · Lesson ${l.n}: ${esc(l.t)}</span><h2 style="font-size:clamp(34px,6vw,58px);margin:8px 0 12px">${esc(r.t)}</h2>
+ <ol class="rsteps">${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><span class="art" aria-hidden="true">${T.art}</span>
+ <div class="row noprint" style="margin-top:14px">${r.time?`<button class="btn" data-rtimer="${r.time}">Start timer: ${fmtT(r.time)}</button>`:""}<button class="btn" data-otrthink="5">Think time: 5 seconds</button>${r.pick?`<button class="btn" data-rpick="${r.pick}">Pick a number</button>`:""}<button class="btn ghost" data-rfull="1">Show on the big screen</button>${nx?`<button class="btn ghost" data-go="l${l.n}-r-${nx.id}">Next idea: ${esc(nx.t)}</button>`:""}<button class="btn ghost" data-go="l${l.n}">Back to the lesson</button></div>
+ <div id="rOut" class="otrout"></div><p class="note" style="font-size:12px;color:#2a3534">Idea adapted from the OTR Slide Template Menu by the St. Croix River Education District (CC BY-NC-SA 4.0).</p></section>`}
+let rTimer=null;
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest(".rslide"))return;const o=$("#rOut");
+ if(t.dataset.rtimer){clearInterval(rTimer);let n=+t.dataset.rtimer;const show=()=>o.innerHTML=`<span class="big">${n>=60?Math.floor(n/60)+":"+("0"+n%60).slice(-2):n}</span>`;show();rTimer=setInterval(()=>{n--;if(n>0)show();else{clearInterval(rTimer);o.innerHTML='<span class="big">Time!</span>'}},1000);return}
+ if(t.dataset.otrthink){clearInterval(rTimer);let n=5;o.innerHTML=`<span class="big">${n}</span> Think quietly...`;rTimer=setInterval(()=>{n--;if(n>0)o.innerHTML=`<span class="big">${n}</span> Think quietly...`;else{clearInterval(rTimer);o.innerHTML='<span class="big">Go!</span>'}},1000);return}
+ if(t.dataset.rpick){o.innerHTML=`<span class="big">Number ${1+Math.floor(Math.random()*+t.dataset.rpick)}</span> shares for the group.`;return}
+ if(t.dataset.rfull){const el=$("#rslide");try{document.fullscreenElement?document.exitFullscreen():(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(x){}return}
+});
+
 /* ---------- routing ---------- */
 function route(){
  const h=(location.hash||"").slice(1),mu=h.match(/^u(\d+)(?:-(\w+))?$/);
  if(h==="otr-cards"){otrCards();window.scrollTo(0,0);return}
+ const mr=h.match(/^l(\d+)-r-(\w+)$/);if(mr){const l=LN(+mr[1]),r=ROUT.find(x=>x.id===mr[2]);if(l&&r){try{speechSynthesis.cancel()}catch(e){}routineView(l,r);window.scrollTo(0,0);return}}
  if(h==="cards"){crumbs();const l0=(cur&&cur.lib&&cur.l)||L[0];cur={l:l0,g:{t:"Card library",d:"Every cue and response card for every lesson, in one place. Pick a lesson and how students will answer."},only:null,from:null,lib:true,resp:true,cue:true,ss:false,sz:"4",ans:false};drawCardsPage();window.scrollTo(0,0);return}
  if(mu){const u=PE.find(x=>x.n===+mu[1]);if(u){try{speechSynthesis.cancel()}catch(e){}unit(u,mu[2]);window.scrollTo(0,0);return}}
  const m=h.match(/^l(\d+)(?:-(\w+))?(?:-(\w+))?$/),l=m&&LN(+m[1]);
