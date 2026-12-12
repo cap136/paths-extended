@@ -132,6 +132,23 @@ button.lk{font:inherit;color:inherit;text-align:left;cursor:pointer}
 .L-quilt{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0;border:4px solid #13201f;border-radius:14px;overflow:hidden}
 .L-quilt .lk{background:var(--c);color:#13201f;border:0;outline:3px dashed rgba(19,32,31,.55);outline-offset:-10px;padding:22px 20px;min-height:170px;animation:pop .3s both}
 .L-quilt .lk p{color:#2a3534}
+.otr{border:3px solid var(--line);border-radius:14px;background:var(--soft);padding:10px 12px;margin:12px 0}
+.otrtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.otrtop b{font-family:"Lilita One";font-weight:400;font-size:20px}
+.otrsay{flex:1 1 260px;font-weight:800}
+.oc{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:5px 10px;min-height:38px;font-weight:800;font-size:14px}
+.oc.on{background:var(--yel);color:#13201f;border-color:#13201f}
+.otrrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.otrrow>span{font-weight:900;width:130px}
+.otrrow textarea{flex:1 1 240px;border:2px solid var(--line);border-radius:10px;padding:6px;font:inherit;background:var(--card);color:var(--ink)}
+.otrout{margin-top:10px;font-weight:800;font-size:18px}.otrout .big{font-family:"Lilita One";font-size:34px;margin-right:8px}
+.abcd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border:2px solid #13201f;border-radius:8px;font-family:"Lilita One";font-size:20px;color:#13201f;flex:none}
+.abcd.tag{font-family:Nunito;font-weight:900;font-size:12px;background:#fff;height:auto;padding:2px 6px}
+.bins .opt{flex-wrap:wrap}
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rcard{border:4px solid #13201f;border-radius:18px;height:2.6in;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#13201f;break-inside:avoid}
+.rcard b{font-family:"Lilita One";font-weight:400;font-size:84px;line-height:1}.rcard small{font-weight:900;font-size:20px}.rcard svg{width:110px;height:110px}
+.rscale{display:grid;grid-template-columns:repeat(11,1fr);border:3px solid #13201f;border-radius:10px;overflow:hidden}.rscale span{text-align:center;font-family:"Lilita One";font-size:28px;padding:10px 0;border-right:2px solid #13201f;background:linear-gradient(90deg,#ffd9d4,#d4f5c6)}
 .lsec{font-size:26px;margin:22px 0 10px;scroll-margin-top:12px}
 .lcover h2{max-width:18ch}
 @media print{.umenu{display:none}}
@@ -377,13 +394,13 @@ function lesson(l){
  crumbs(l);
  const u=l.u,T=UT[u.n]||UT[1],d=deckFor(l),X=id=>EXTRA.find(x=>x.id===id),pos=u.lessons.indexOf(l);
  const sec=(id,title,items,start)=>items.length?`<h3 class="lsec" id="${id}">${title}</h3><div class="L-${T.look}">${items.map((g,i)=>actCard(l,g,i+(start||0))).join("")}</div>`:"";
- const menu=`<nav class="umenu noprint" aria-label="Lesson ${l.n} menu"><button data-jump="ls-play" class="on">Games</button><button data-jump="ls-class">Whole class</button><button data-jump="ls-print">Print</button><button data-jump="ls-res">Slides and books</button>${d.url?`<a href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open my slides (slide ${d.slide})</a>`:""}<a href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></nav>`;
+ const menu=`<nav class="umenu noprint" aria-label="Lesson ${l.n} menu"><button data-jump="ls-play" class="on">Activities</button><button data-jump="ls-print">Print</button><button data-jump="ls-res">Slides and books</button>${d.url?`<a href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open my slides (slide ${d.slide})</a>`:""}<a href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></nav>`;
  const cover=`<section class="ucover lcover" style="background:${T.bg}"><div class="unum" style="font-size:22px;opacity:1"><span class="chip">Unit ${u.n} · Lesson ${l.n}</span> <span style="font-family:Nunito;font-weight:900;font-size:14px">${pos+1} of ${u.lessons.length} in ${esc(u.t)}</span></div><h2>${esc(l.t)}</h2><p style="font-size:20px">${esc(l.q)}</p><span class="art" aria-hidden="true">${T.art}</span></section>`;
  const prev=u.lessons[pos-1],next=u.lessons[pos+1];
  const steps=`<div class="row noprint" style="margin:18px 0 6px;justify-content:space-between">${prev?`<button class="btn ghost" data-go="l${prev.n}">Lesson ${prev.n}: ${esc(prev.t)}</button>`:`<span></span>`}${next?`<button class="btn" data-go="l${next.n}">Next: Lesson ${next.n}: ${esc(next.t)}</button>`:`<button class="btn ghost" data-go="u${u.n}">Back to Unit ${u.n}</button>`}</div>`;
- V().innerHTML=cover+menu+`<div class="upanel">`+
-  sec("ls-play","Play the games",l.g)+
-  sec("ls-class","Whole class",[X("move")],l.g.length)+
+ OG={l,g:null};
+ V().innerHTML=cover+menu+otrPanel()+`<div class="upanel">`+
+  sec("ls-play","Activities",l.g.concat([X("move")]))+
   sec("ls-print","Print",[X("sheet"),X("cards")],l.g.length+1)+
   sec("ls-res","Slides and books",[X("res")],l.g.length+3)+
   `</div>`+steps;
@@ -777,9 +794,82 @@ const PLANNER_URL="https://cap136.github.io/LessonPlanner/";
 (function(){const p=new URLSearchParams(location.search).get("planner");if(p&&/^https:\/\//.test(p))store.set("planner",p)})();
 function planLink(l){return (store.get("planner","")||PLANNER_URL).replace(/\/?$/,"/")+"?paths="+l.n}
 
+/* ---------- Ways to respond (Opportunities to Respond) ----------
+   Built from the OTR Mini Poster (St. Croix River Education District, CC BY-NC-SA 4.0)
+   and the OTR Classroom Kit. Every activity shows this panel. The choice is saved on
+   this device and used in every game until it is changed. */
+const OTR_HOW=[
+ ["speak","Say it out loud"],["cards","Response cards"],["updown","Stand or sit / thumbs"],["point","Point to it"],
+ ["move","Move to it"],["write","Whiteboard"],["finger","Finger write"],["silent","Silently say it"],
+ ["sign","Sign it"],["doif","Do X if you..."],["scale","Scale 0 to 10"],["click","Tap the screen"]];
+const OTR_WHO=[["all","All-Go: everyone at once"],["combo","Combo: partners or small groups"],["solo","Solo: one student"]];
+const OTR_PAIR=["by shirt color","by birthday month","with someone you have not worked with today","with the person beside you","in groups of 3","in groups of 4","by the first letter of your name"];
+let OTR=Object.assign({how:"speak",who:"all",names:"",open:false},store.get("otr",{}));
+function otrSave(){store.set("otr",OTR)}
+const ABCD=["A","B","C","D","E","F"],ABCDC=["#4b8bff","#ffd23f","#ff5a5f","#26de81","#9b6bff","#ff8a3d"];
+function otrNames(){return OTR.names.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean)}
+/* what to say for this item, by response way */
+let OG={};
+function otrPrompt(){const g=OG.g,ty=g&&g.ty,bins=ty==="sort"?g.bins.map(b=>b[0]):null,two=bins&&bins.length===2,how=OTR.how;
+ const L=bins&&!two?bins.map((b,i)=>ABCD[i]+" = "+b).join(", "):"";
+ const P={
+  speak:"Everyone says the answer out loud together.",
+  cards:ty==="quiz"?"Hold up your A, B, C or D card.":two?`Green card for "${bins[0]}". Red card for "${bins[1]}".`:bins?`Hold up the letter card: ${L}.`:"Hold up your response card.",
+  updown:two?`Stand up (thumbs up) for "${bins[0]}". Sit down (thumbs down) for "${bins[1]}".`:ty==="quiz"?"Stand for A, hands on head for B, sit for C.":"Thumbs up, down or in the middle.",
+  point:"Point to your answer on the board.",
+  move:ty==="quiz"?"Move to the A, B, C or D corner of the room.":two?`Move to the "${bins[0]}" side or the "${bins[1]}" side.`:bins?`Move to a corner: ${L}.`:"Move to your answer.",
+  write:"Write or draw your answer on your whiteboard. Show it when I say \"Boards up!\"",
+  finger:ty==="quiz"?"Finger-write the letter on your palm or desk.":"Finger-write your answer on your palm or desk.",
+  silent:"Say your answer silently in your head. Then tell a partner.",
+  sign:two?`Sign yes for "${bins[0]}" and no for "${bins[1]}".`:"Sign your answer.",
+  doif:ty==="quiz"?"Touch your nose if you think A. Clap once if B. Pat your head if C.":two?`Touch your nose if you think "${bins[0]}". Stay still if "${bins[1]}".`:"Do the action if you agree.",
+  scale:"Show 0 to 10 on your fingers or your 0 to 100 sheet: how sure are you?",
+  click:"One student taps the answer on the screen."}[how]||"";
+ const W={all:"Everyone answers at the same time.",combo:"Talk it over with your partner or group first, then answer together.",solo:"One student answers. Then a classmate says it again in their own words."}[OTR.who];
+ return P+" "+W}
+function otrPanel(){const sel=(arr,k)=>arr.map(([v,t])=>`<button class="oc${OTR[k]===v?" on":""}" data-otr="${k}:${v}" aria-pressed="${OTR[k]===v}">${t}</button>`).join("");
+ const cardsLink=OG.l&&OG.g&&OG.g.ty!=="move"?`<button class="oc" data-go="l${OG.l.n}-cards-${OG.g.id}">Print cue and response cards for this activity</button>`:"";
+ return `<div class="otr noprint"><div class="otrtop"><b>How will they answer?</b><span class="otrsay" id="otrSay">${esc(otrPrompt())}</span><button class="oc" data-otrthink="5">Think time: 5 seconds</button>${OTR.who==="solo"?`<button class="oc" data-otrpick="1">Pick a student</button>`:""}${OTR.who==="combo"?`<button class="oc" data-otrpair="1">Make new partners</button>`:""}<button class="oc" data-otrtoggle="1" aria-expanded="${OTR.open}">${OTR.open?"Hide choices":"Change"}</button></div>
+ <div class="otrbody"${OTR.open?"":" hidden"}><div class="otrrow"><span>Way to answer</span>${sel(OTR_HOW,"how")}</div><div class="otrrow"><span>Who answers</span>${sel(OTR_WHO,"who")}</div>
+ ${OTR.who==="solo"?`<label class="otrrow" style="align-items:flex-start"><span>Class names</span><textarea id="otrNames" rows="2" placeholder="Optional: one name per line, or leave blank to pick a number">${esc(OTR.names)}</textarea></label>`:""}
+ <div class="otrrow"><span>Printables</span><button class="oc" data-go="otr-cards">Print a response card set (A B C D, yes/no, true/false, thumbs, 0 to 10)</button>${cardsLink}</div><p class="meta" style="margin:8px 0 0;font-size:13px">Ways to respond adapted from the OTR Mini Poster by the St. Croix River Education District (CC BY-NC-SA 4.0).</p></div><div id="otrOut" class="otrout" hidden></div></div>`}
+function otrMount(){const v=V();if(!v)return;
+ const m=(location.hash||"").match(/^#l(\d+)-(\w+)$/),sec=v.querySelector("section.card");
+ const l=m&&LN(+m[1]),g=l&&l.g.concat(EXTRA).find(x=>x.id===m[2]);
+ if(!g||!sec||["sheet","cards","res"].includes(g.ty))return;OG={l,g};
+ if(!sec.querySelector(".otr")){const lede=sec.querySelector(".lede");(lede||sec.firstElementChild).insertAdjacentHTML("afterend",otrPanel())}
+ const say=sec.querySelector("#otrSay");if(say)say.textContent=otrPrompt();
+ const letters=["cards","move","finger","point","doif","updown","write"].includes(OTR.how);
+ sec.querySelectorAll(".opts .opt").forEach((b,i)=>{let t=b.querySelector(".abcd");if(letters&&!t){b.insertAdjacentHTML("afterbegin",`<span class="abcd" style="background:${ABCDC[i%6]}">${ABCD[i]||""}</span>`)}else if(!letters&&t)t.remove()});
+ sec.querySelectorAll(".bins .opt").forEach((b,i)=>{let t=b.querySelector(".abcd"),n=(g.bins||[]).length;const lab=OTR.how==="cards"&&n===2?(i===0?"Green card":"Red card"):OTR.how==="updown"&&n===2?(i===0?"Stand / thumbs up":"Sit / thumbs down"):letters&&n>2?ABCD[i]:"";
+  if(t)t.remove();if(lab)b.insertAdjacentHTML("afterbegin",`<span class="abcd tag">${lab}</span>`)})}
+function otrAfterChange(){const o=V().querySelector(".otr");if(o)o.outerHTML=otrPanel();otrMount()}
+let otrTimer=null;
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest(".otr"))return;
+ const out=()=>{const o=$("#otrOut");o.hidden=false;return o};
+ if(t.dataset.otr){const [k,v]=t.dataset.otr.split(":");OTR[k]=v;otrSave();otrAfterChange();e.stopPropagation();return}
+ if(t.dataset.otrtoggle){OTR.open=!OTR.open;otrSave();otrAfterChange();return}
+ if(t.dataset.otrthink){clearInterval(otrTimer);let n=+t.dataset.otrthink;const o=out();o.innerHTML=`<span class="big">${n}</span> Think quietly...`;
+  otrTimer=setInterval(()=>{n--;if(n>0)o.innerHTML=`<span class="big">${n}</span> Think quietly...`;else{clearInterval(otrTimer);o.innerHTML=`<span class="big">Go!</span> ${esc(otrPrompt().split(". ")[0])}.`}},1000);return}
+ if(t.dataset.otrpick){const ns=otrNames(),o=out();o.innerHTML=ns.length?`<span class="big">${esc(ns[Math.floor(Math.random()*ns.length)])}</span> answers. Then someone says it again in their own words.`:`<span class="big">#${1+Math.floor(Math.random()*24)}</span> answers (add class names under Change to pick by name).`;return}
+ if(t.dataset.otrpair){out().innerHTML=`<span class="big">Find a partner</span> ${OTR_PAIR[Math.floor(Math.random()*OTR_PAIR.length)]}.`;return}
+});
+document.addEventListener("change",e=>{if(e.target.id==="otrNames"){OTR.names=e.target.value;otrSave()}});
+new MutationObserver(()=>{otrMount()}).observe(document.getElementById("view"),{childList:true});
+
+/* printable response card set (#otr-cards), like the OTR Classroom Kit ringlets */
+function otrCards(){crumbs();const card=(txt,bg,sub)=>`<div class="rcard" style="background:${bg}"><b>${txt}</b>${sub?`<small>${sub}</small>`:""}</div>`;
+ V().innerHTML=`<section class="card"><h2>Response card set</h2><p class="lede">Print on card stock, cut, laminate and put on a ring for each student. Back-to-back pairs print next to each other.</p><div class="row noprint"><button class="btn" onclick="print()">Print</button></div>
+ <h3 class="lsec">A B C D</h3><div class="rgrid">${ABCD.slice(0,4).map((a,i)=>card(a,ABCDC[i])).join("")}</div>
+ <h3 class="lsec">Yes / No</h3><div class="rgrid">${card("Yes","#26de81")}${card("No","#ff5a5f")}</div>
+ <h3 class="lsec">True / False</h3><div class="rgrid">${card("True","#26de81")}${card("False","#ff5a5f")}</div>
+ <h3 class="lsec">Thumbs</h3><div class="rgrid">${card(UP,"#a3cb38","Thumbs up")}${card(DN,"#ff8a3d","Thumbs down")}</div>
+ <h3 class="lsec">How sure am I? 0 to 10</h3><div class="rscale">${Array.from({length:11},(_,i)=>`<span>${i}</span>`).join("")}</div></section>`}
+
 /* ---------- routing ---------- */
 function route(){
  const h=(location.hash||"").slice(1),mu=h.match(/^u(\d+)(?:-(\w+))?$/);
+ if(h==="otr-cards"){otrCards();window.scrollTo(0,0);return}
  if(mu){const u=PE.find(x=>x.n===+mu[1]);if(u){try{speechSynthesis.cancel()}catch(e){}unit(u,mu[2]);window.scrollTo(0,0);return}}
  const m=h.match(/^l(\d+)(?:-(\w+))?(?:-(\w+))?$/),l=m&&LN(+m[1]);
  try{speechSynthesis.cancel()}catch(e){}
