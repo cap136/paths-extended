@@ -149,6 +149,9 @@ button.lk{font:inherit;color:inherit;text-align:left;cursor:pointer}
 .rcard{border:4px solid #13201f;border-radius:18px;height:2.6in;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#13201f;break-inside:avoid}
 .rcard b{font-family:"Lilita One";font-weight:400;font-size:84px;line-height:1}.rcard small{font-weight:900;font-size:20px}.rcard svg{width:110px;height:110px}
 .rscale{display:grid;grid-template-columns:repeat(11,1fr);border:3px solid #13201f;border-radius:10px;overflow:hidden}.rscale span{text-align:center;font-family:"Lilita One";font-size:28px;padding:10px 0;border-right:2px solid #13201f;background:linear-gradient(90deg,#ffd9d4,#d4f5c6)}
+.chow{margin-top:8px;display:flex;flex-direction:column;gap:3px;font-size:15px;text-align:left;width:100%}.chow b{font-size:14px}
+.cl{display:flex;gap:6px;align-items:center;font-weight:700}.cl i{font-style:normal;font-weight:900;border:2px solid #111;border-radius:6px;padding:0 6px;min-width:26px;text-align:center;color:#111;font-size:13px;white-space:nowrap}
+.rc b.huge{font-size:140px!important;line-height:1}.rsub{font-weight:900;font-size:18px}
 .lsec{font-size:26px;margin:22px 0 10px;scroll-margin-top:12px}
 .lcover h2{max-width:18ch}
 @media print{.umenu{display:none}}
@@ -366,7 +369,7 @@ const UT={
  10:{look:"quilt",bg:"#ffe0e6",pal:["#ffb3c1","#bde0fe","#caffbf","#fdffb6"],art:'<svg viewBox="0 0 120 110"><path d="M60 104C20 76 6 56 6 36 6 18 20 6 36 6c11 0 19 6 24 14C65 12 73 6 84 6c16 0 30 12 30 30 0 20-14 40-54 68z" fill="#ff5a5f" stroke="#13201f" stroke-width="5"/></svg>'}
 };
 const FACE=["M34 46q16 14 32 0","M34 52q16-12 32 0","M36 48h28","M34 44q8 10 16 0t16 0","M40 50a10 8 0 1 0 20 0a10 8 0 1 0 -20 0","M34 50q16 6 32-4"];
-const UVIEWS=[["","Lessons"],["slides","Slides"],["games","Games"],["print","Print"],["books","Books and videos"],["plan","Lesson Planner"]];
+const UVIEWS=[["","Lessons"],["slides","Slides"],["games","Games"],["print","Print and cards"],["books","Books and videos"],["plan","Lesson Planner"]];
 function deckFor(l){const s=SLIDE[l.n];return s?{url:DECKS[s[0]],slide:s[1],name:DECKNAME[s[0]]}:{url:"",slide:0,name:""}}
 function lessonCard(u,l,i){const T=UT[u.n]||UT[1],c=T.pal[i%T.pal.length],r=((i*37)%7-3)*.8,s=l.g.filter(g=>best[l.n+'-'+g.id]!==undefined).length;
  const face=T.look==="faces"?`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="${c}" stroke="#13201f" stroke-width="5"/><circle cx="36" cy="40" r="5" fill="#13201f"/><circle cx="64" cy="40" r="5" fill="#13201f"/><path d="${FACE[i%FACE.length]}" transform="translate(0 20)" fill="none" stroke="#13201f" stroke-width="5" stroke-linecap="round"/></svg>`:"";
@@ -753,16 +756,39 @@ function respSet(l,only){const m=new Map();
  if(only&&only.ty==="quiz"){only.items.forEach(d=>d.o.concat(EXA[xKey(l,only,d.s)]||[]).forEach((o,j)=>{const t=o.replace(/[“”"]/g,"").trim(),k=t.toLowerCase();if(!m.has(k))m.set(k,{t,c:"#ffd60a",i:""})}));return [...m.values()]}
  if(only&&only.ty!=="sort")return otherSets(only).r;
  (only?[only]:l.g).forEach(x=>{if(x.ty==="sort")x.bins.forEach(b=>{const k=b[0].toLowerCase();if(!m.has(k))m.set(k,{t:b[0],c:b[1],i:b[2]})});if(x.ty==="quiz")x.items.forEach(d=>d.o.forEach(o=>{let t=o.replace(/[“”".!]/g,"").trim();const yn=t.match(/^(yes|no)\b/i);if(yn)t=yn[1][0].toUpperCase()+yn[1].slice(1).toLowerCase();else if(t.split(/\s+/).length>2||!autoIcon(t))return;const k=t.toLowerCase();if(!m.has(k))m.set(k,{t:t,c:yn?(t==="Yes"?"#a3cb38":"#ff5a5f"):"#ffd60a",i:yn?(t==="Yes"?UP:DN):""})}))});return [...m.values()]}
-function cueSet(l,only){const a=[];if(only&&only.ty!=="sort"&&only.ty!=="quiz")return otherSets(only).q;(only?[only]:l.g).forEach(x=>{if(x.ty==="sort")x.items.forEach(d=>a.push({t:d[0],a:x.bins[d[1]][0]}));if(x.ty==="quiz")x.items.forEach(d=>a.push({t:d.s,a:d.o[0]}))});return a}
-function rcard(t,c,ic){const p=picFor(t);const art=p?`<img src="${p}" alt="">`:(ic||autoIcon(t));return `<div class="rc"><div class="in" style="border-color:${c||"#111"}">${art?`<div class="ic">${art}</div>`:""}<b>${esc(t)}</b></div></div>`}
+function hsh(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+function fixedOrder(arr,seed){return arr.map((x,i)=>[x,hsh(seed+"|"+x+i)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
+function cueSet(l,only){const a=[];if(only&&only.ty!=="sort"&&only.ty!=="quiz")return otherSets(only).q;(only?[only]:l.g).forEach(x=>{if(x.ty==="sort")x.items.forEach(d=>a.push({t:d[0],a:x.bins[d[1]][0],bins:x.bins.map(b=>b[0])}));if(x.ty==="quiz")x.items.forEach(d=>{const o=fixedOrder(d.o,d.s);a.push({t:d.s,a:d.o[0],opts:o,ai:o.indexOf(d.o[0])})})});return a}
+/* how to answer, printed on each cue card, to match the Way to answer choice */
+function cueHow(q){const h=OTR.how,b=q.bins,two=b&&b.length===2;
+ if(q.opts){const L=q.opts.map((o,i)=>`<span class="cl"><i style="background:${ABCDC[i%6]}">${ABCD[i]}</i>${esc(o)}</span>`).join("");
+  const lead={cards:"Hold up your letter card",move:"Move to the letter corner",doif:"Touch nose = A, clap = B, pat head = C, stay still = D",finger:"Finger-write the letter",write:"Write the letter on your whiteboard",updown:"Stand = A, hands on head = B, sit = C",point:"Point to the answer",click:"Tap the answer",sign:"Sign the answer",silent:"Say it in your head, then tell a partner",scale:"Show how sure you are, 0 to 10",speak:"Say the answer out loud"}[h]||"";
+  return `<div class="chow"><b>${lead}</b>${L}</div>`}
+ if(b){const C=two?[["#26de81","Green card"],["#ff5a5f","Red card"]]:b.map((_,i)=>[ABCDC[i%6],ABCD[i]]);
+  const tag=(i)=>h==="cards"?C[i][1]:h==="updown"&&two?(i?"Sit / thumbs down":"Stand / thumbs up"):h==="move"?(two?(i?"Right side":"Left side"):"Corner "+ABCD[i]):h==="doif"&&two?(i?"Stay still":"Touch your nose"):ABCD[i];
+  return `<div class="chow">${b.map((x,i)=>`<span class="cl"><i style="background:${C[i][0]}">${esc(tag(i))}</i>${esc(x)}</span>`).join("")}</div>`}
+ return ""}
+/* response cards that match the Way to answer choice */
+function respFor(l,only){const h=OTR.how,acts=(only?[only]:l.g).filter(x=>x.ty==="quiz"||x.ty==="sort"),out=[],seen=new Set(),add=(t,c,i,sub)=>{const k=t+"|"+(sub||"");if(!seen.has(k)){seen.add(k);out.push({t,c,i,sub})}};
+ const quiz=acts.some(x=>x.ty==="quiz"),n=Math.min(4,Math.max(0,...acts.filter(x=>x.ty==="quiz").flatMap(x=>x.items.map(d=>d.o.length))));
+ if(only&&!acts.length)return {set:otherSets(only).r,name:"Answer word cards"};
+ if(h==="cards"||h==="finger"||h==="write"){if(quiz)for(let i=0;i<n;i++)add(ABCD[i],ABCDC[i]);acts.filter(x=>x.ty==="sort").forEach(x=>x.bins.forEach((b,i)=>x.bins.length===2?add(b[0],i?"#ff5a5f":"#26de81",b[2],i?"Red card":"Green card"):add(ABCD[i],ABCDC[i],"",b[0])));return {set:out,name:h==="cards"?"Response cards (like the OTR kit ringlets)":"Letter and answer guides"}}
+ if(h==="updown"){add("Stand","#ffd60a",PERSON(0),"Thumbs up");add("Sit","#3dc1d3",PERSON(1),"Thumbs down");acts.filter(x=>x.ty==="sort"&&x.bins.length===2).forEach(x=>{add(x.bins[0][0],"#a3cb38",UP,"Stand / thumbs up");add(x.bins[1][0],"#ff5a5f",DN,"Sit / thumbs down")});return {set:out,name:"Stand or sit signs"}}
+ if(h==="move"){if(quiz)for(let i=0;i<n;i++)add(ABCD[i],ABCDC[i],"","Corner "+ABCD[i]);acts.filter(x=>x.ty==="sort").forEach(x=>x.bins.forEach((b,i)=>add(b[0],b[1],b[2],x.bins.length===2?(i?"Right side":"Left side"):"Corner "+ABCD[i])));return {set:out,name:"Corner and side signs to post in the room"}}
+ if(h==="doif"){[["Touch your nose","A"],["Clap once","B"],["Pat your head","C"],["Stay still","D"]].slice(0,quiz?n:2).forEach(([a,k],i)=>add(a,ABCDC[i],"",quiz?"means "+k:""));return {set:out,name:"Action cards"}}
+ if(h==="scale"){for(let i=0;i<=10;i++)add(String(i),i<4?"#ff5a5f":i<7?"#ffd23f":"#26de81","",i===0?"Not sure":i===10?"Very sure":"");return {set:out,name:"0 to 10 scale cards"}}
+ return {set:respSet(l,only),name:"Answer word cards"}}
+function rcard(t,c,ic,sub){const big=/^([A-F]|\d{1,2})$/.test(t),p=big?"":picFor(t);const art=p?`<img src="${p}" alt="">`:big?"":(ic||autoIcon(t));return `<div class="rc"><div class="in" style="border-color:${c||"#111"};${big?`background:${c}`:""}">${art?`<div class="ic">${art}</div>`:""}<b${big?' class="huge"':""}>${esc(t)}</b>${sub?`<small class="rsub">${esc(sub)}</small>`:""}</div></div>`}
 function drawCardsPage(){
- const {l,g,only}=cur;redraw=drawCardsPage;const R=respSet(l,only),Q=cueSet(l,only);
+ const {l,g,only}=cur;redraw=drawCardsPage;const RF=respFor(l,only),R=RF.set,Q=cueSet(l,only);
  const cols=cur.sz==="2"?"c1":"c2";
  let out="";
- if(cur.resp)out+=`<div class="secth">Response cards</div><div class="cgrid ${cols} sz-${cur.sz}">${R.map(r=>rcard(r.t,r.c,r.i)).join("")}</div>`;
+ if(cur.resp)out+=`<div class="secth">${esc(RF.name)}</div><div class="cgrid ${cols} sz-${cur.sz}">${R.map(r=>rcard(r.t,r.c,r.i,r.sub)).join("")}</div>`;
  if(cur.ss)out+=`<div class="secth">Stand and Sit signs</div><div class="cgrid c1 sz-2">${rcard("Stand","#ffd60a",PERSON(0))}${rcard("Sit","#3dc1d3",PERSON(1))}</div>`;
- if(cur.cue)out+=`<div class="secth">Cue cards</div><div class="cgrid c2 cue">${Q.map((q,i)=>{const p=picFor(q.t);return `<div class="rc"><div class="in"><span class="num">${i+1}</span>${p?`<img src="${p}" alt="">`:""}<p>${esc(q.t)}</p>${cur.ans&&q.a?`<span class="ans">Answer: ${esc(q.a)}</span>`:""}</div></div>`}).join("")}</div>`;
- V().innerHTML=`<section class="card"><div class="noprint">${head(l,g)}
+ if(cur.cue)out+=`<div class="secth">Cue cards</div><div class="cgrid c2 cue">${Q.map((q,i)=>{const p=picFor(q.t);return `<div class="rc"><div class="in"><span class="num">${i+1}</span>${p?`<img src="${p}" alt="">`:""}<p>${esc(q.t)}</p>${cueHow(q)}${cur.ans&&q.a?`<span class="ans">Answer: ${q.opts?ABCD[q.ai]+". ":""}${esc(q.a)}</span>`:""}</div></div>`}).join("")}</div>`;
+ const way=`<div class="otrrow" style="margin:0 0 10px"><span>Way to answer</span>${OTR_HOW.map(([v,t])=>`<button class="oc${OTR.how===v?" on":""}" data-cway="${v}" aria-pressed="${OTR.how===v}">${t}</button>`).join("")}</div><p class="note" style="margin:0 0 10px">The cards change to match. This is the same choice as the "How will they answer?" panel in the games.</p>`;
+ const lib=cur.lib?`<div class="otrrow" style="margin:0 0 10px"><span>Cards for</span><select data-clu>${PE.map(u=>`<option value="${u.n}"${u.n===l.u.n?" selected":""}>Unit ${u.n}: ${esc(u.t)}</option>`).join("")}</select><select data-cll>${l.u.lessons.map(x=>`<option value="${x.n}"${x===l?" selected":""}>Lesson ${x.n}: ${esc(x.t)}</option>`).join("")}</select><select data-cla><option value="">The whole lesson</option>${l.g.map(x=>`<option value="${x.id}"${only===x?" selected":""}>${esc(x.t)}</option>`).join("")}</select></div>`:"";
+ V().innerHTML=`<section class="card"><div class="noprint">${head(l,g)}${lib}${way}
  ${cur.from?`<p class="note" style="margin:0 0 6px">Cards for <b>${esc(cur.from.t)}</b>${only?"":" (it uses the whole lesson's questions)"}. <button class="say" data-go="l${l.n}-cards" style="min-height:36px;padding:2px 10px">Use the whole lesson</button> <button class="say" data-go="l${l.n}-${cur.from.id}" style="min-height:36px;padding:2px 10px">Back to the activity</button></p>`:""}
  <div class="opts-ws"><label><input type="checkbox" data-cd="resp" ${cur.resp?"checked":""}> Response cards (${R.length})</label><label><input type="checkbox" data-cd="cue" ${cur.cue?"checked":""}> Cue cards (${Q.length})</label><label><input type="checkbox" data-cd="ss" ${cur.ss?"checked":""}> Stand and Sit signs</label><label><input type="checkbox" data-cd="ans" ${cur.ans?"checked":""}> Show answers on cue cards</label></div>
  <div class="pills" role="group" aria-label="Response card size" style="margin-bottom:8px">${[["2","Large: 2 per page"],["4","Medium: 4 per page"],["6","Small: 6 per page"]].map(s=>`<button class="pill" data-csz="${s[0]}" aria-pressed="${cur.sz===s[0]}">${s[1]}</button>`).join("")}</div>
@@ -832,7 +858,7 @@ function otrPanel(){const sel=(arr,k)=>arr.map(([v,t])=>`<button class="oc${OTR[
  return `<div class="otr noprint"><div class="otrtop"><b>How will they answer?</b><span class="otrsay" id="otrSay">${esc(otrPrompt())}</span><button class="oc" data-otrthink="5">Think time: 5 seconds</button>${OTR.who==="solo"?`<button class="oc" data-otrpick="1">Pick a student</button>`:""}${OTR.who==="combo"?`<button class="oc" data-otrpair="1">Make new partners</button>`:""}<button class="oc" data-otrtoggle="1" aria-expanded="${OTR.open}">${OTR.open?"Hide choices":"Change"}</button></div>
  <div class="otrbody"${OTR.open?"":" hidden"}><div class="otrrow"><span>Way to answer</span>${sel(OTR_HOW,"how")}</div><div class="otrrow"><span>Who answers</span>${sel(OTR_WHO,"who")}</div>
  ${OTR.who==="solo"?`<label class="otrrow" style="align-items:flex-start"><span>Class names</span><textarea id="otrNames" rows="2" placeholder="Optional: one name per line, or leave blank to pick a number">${esc(OTR.names)}</textarea></label>`:""}
- <div class="otrrow"><span>Printables</span><button class="oc" data-go="otr-cards">Print a response card set (A B C D, yes/no, true/false, thumbs, 0 to 10)</button>${cardsLink}</div><p class="meta" style="margin:8px 0 0;font-size:13px">Ways to respond adapted from the OTR Mini Poster by the St. Croix River Education District (CC BY-NC-SA 4.0).</p></div><div id="otrOut" class="otrout" hidden></div></div>`}
+ <div class="otrrow"><span>Printables</span><button class="oc" data-go="cards">Card library: every lesson's cue and response cards</button><button class="oc" data-go="otr-cards">Print a response card set (A B C D, yes/no, true/false, thumbs, 0 to 10)</button>${cardsLink}</div><p class="meta" style="margin:8px 0 0;font-size:13px">Ways to respond adapted from the OTR Mini Poster by the St. Croix River Education District (CC BY-NC-SA 4.0).</p></div><div id="otrOut" class="otrout" hidden></div></div>`}
 function otrMount(){const v=V();if(!v)return;
  const m=(location.hash||"").match(/^#l(\d+)-(\w+)$/),sec=v.querySelector("section.card");
  const l=m&&LN(+m[1]),g=l&&l.g.concat(EXTRA).find(x=>x.id===m[2]);
@@ -870,6 +896,7 @@ function otrCards(){crumbs();const card=(txt,bg,sub)=>`<div class="rcard" style=
 function route(){
  const h=(location.hash||"").slice(1),mu=h.match(/^u(\d+)(?:-(\w+))?$/);
  if(h==="otr-cards"){otrCards();window.scrollTo(0,0);return}
+ if(h==="cards"){crumbs();const l0=(cur&&cur.lib&&cur.l)||L[0];cur={l:l0,g:{t:"Card library",d:"Every cue and response card for every lesson, in one place. Pick a lesson and how students will answer."},only:null,from:null,lib:true,resp:true,cue:true,ss:false,sz:"4",ans:false};drawCardsPage();window.scrollTo(0,0);return}
  if(mu){const u=PE.find(x=>x.n===+mu[1]);if(u){try{speechSynthesis.cancel()}catch(e){}unit(u,mu[2]);window.scrollTo(0,0);return}}
  const m=h.match(/^l(\d+)(?:-(\w+))?(?:-(\w+))?$/),l=m&&LN(+m[1]);
  try{speechSynthesis.cancel()}catch(e){}
@@ -892,6 +919,7 @@ document.addEventListener("click",e=>{
  if(t.dataset.act==="xadd"){addExtra();return}
  if(t.dataset.xdel!==undefined){delExtra(+t.dataset.xdel);return}
  if(t.dataset.csz){cur.sz=t.dataset.csz;drawCardsPage();return}
+ if(t.dataset.cway){OTR.how=t.dataset.cway;otrSave();drawCardsPage();return}
  if(t.dataset.go!==undefined){const h=t.dataset.go;if(t.dataset.again&&location.hash.slice(1)===h)route();else location.hash=h;return}
  if(t.dataset.say!==undefined){speak(t.dataset.say);return}
  if(t.dataset.pick!==undefined){stopRead();pick(+t.dataset.pick);return}
@@ -939,7 +967,10 @@ document.addEventListener("input",e=>{
 document.addEventListener("change",e=>{
  if(e.target.dataset.ad){AD[e.target.dataset.ad]=e.target.checked;store.set("adapt",AD);applyAD();return}
  if(e.target.id==="pifile"&&e.target.files[0]){loadPic(e.target.files[0]);e.target.value="";return}
- if(e.target.dataset.cd){cur[e.target.dataset.cd]=e.target.checked;drawCardsPage();return}if(e.target.id==="fall")saveDisc();else if(e.target.dataset.part!==undefined){cur.on[+e.target.dataset.part]=e.target.checked;drawSheet()}else if(e.target.id==="keyon"){cur.key=e.target.checked;drawSheet()}});
+ if(e.target.dataset.cd){cur[e.target.dataset.cd]=e.target.checked;drawCardsPage();return}
+ if(e.target.matches("[data-clu]")){const u=PE.find(x=>x.n===+e.target.value);cur.l=u.lessons[0];cur.only=null;drawCardsPage();return}
+ if(e.target.matches("[data-cll]")){cur.l=LN(+e.target.value);cur.only=null;drawCardsPage();return}
+ if(e.target.matches("[data-cla]")){cur.only=cur.l.g.find(x=>x.id===e.target.value)||null;drawCardsPage();return}if(e.target.id==="fall")saveDisc();else if(e.target.dataset.part!==undefined){cur.on[+e.target.dataset.part]=e.target.checked;drawSheet()}else if(e.target.id==="keyon"){cur.key=e.target.checked;drawSheet()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"){if(e.target.id==="xin"){e.preventDefault();addExtra();return}if(e.target.id==="nc")document.querySelector('[data-act="addc"]').click();if(e.target.id==="pn")document.querySelector('[data-act="addpet"]').click();if(e.target.id==="end")document.querySelector('[data-act="addbag"]').click()}});
 window.addEventListener("hashchange",()=>{stopRead();redraw=null;route()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#adm").classList.contains("on"))adClose();else if($("#pim").classList.contains("on")){$("#pim").classList.remove("on");(redraw||route)()}}});
