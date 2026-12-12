@@ -33,9 +33,44 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .burst svg{position:absolute;inset:0}.burst b{position:relative;font-family:"Lilita One";color:#13201f;font-size:16px;font-weight:400;text-align:center;line-height:1}
 @media(max-width:520px){.burst{width:64px;height:64px;top:10px}.burst b{font-size:12px}}
 </style>
+<style>
+/* ---------- first-time help: start here, how-to notes, tour, help page ---------- */
+.mastbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mastbtns .btn.ghost{background:#fff;color:#13201f;border-color:#13201f}
+.crumbs .helpb{margin-left:auto}
+.start{border:4px solid var(--line);border-radius:20px;background:var(--soft);padding:16px 18px;margin:12px 0 18px;box-shadow:5px 5px 0 var(--line)}
+.start h2{font-size:30px}.start>p{margin:4px 0 10px;font-weight:800}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.scard{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.scard h3{font-size:22px}.scard ol{margin:0;padding-left:20px;font-weight:700}.scard p{margin:0;font-weight:700;color:var(--mute)}
+.scard .btn{margin-top:auto;align-self:flex-start}
+.starthide{border:0;background:none;font-weight:900;text-decoration:underline;color:var(--ink);padding:4px 0;min-height:44px}
+details.howto{border:3px dashed var(--line);border-radius:14px;padding:8px 14px;margin:12px 0;background:var(--card)}
+details.howto summary{font-weight:900;cursor:pointer;min-height:32px;display:flex;align-items:center}
+details.howto ol,details.howto ul{margin:6px 0 4px;padding-left:22px;font-weight:700}details.howto li{margin:3px 0}
+details.howto.mini{margin:6px 0 12px;padding:4px 12px;font-size:15px}details.howto.mini p{margin:4px 0 6px;font-weight:700}
+.otip{margin:2px 0 6px;font-size:14px;font-weight:700;color:var(--mute)}
+.oswap{background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14px;margin:6px 0}
+.ohid{font-size:13px}
+.tour{position:fixed;inset:0;z-index:70}
+.tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,20,20,.62);outline:4px solid var(--yel);pointer-events:none;transition:top .25s,left .25s,width .25s,height .25s}
+.tspot.none{width:0!important;height:0!important;outline:0}
+.ttip{position:fixed;background:var(--card);color:var(--ink);border:4px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--line);padding:14px 16px;width:min(400px,calc(100vw - 24px))}
+.ttip h3{font-size:24px;margin:2px 0 6px}.ttip p{margin:0 0 10px;font-weight:700}
+.ttip .tcount{font-weight:900;font-size:13px;color:var(--mute)}
+.ttip .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ttip .tskip{margin-left:auto;border:0;background:none;text-decoration:underline;font-weight:900;color:var(--ink);min-height:44px}
+.hpage h3{font-size:26px;margin:22px 0 8px}.hpage p,.hpage li{font-weight:700}.hpage ol,.hpage ul{padding-left:22px}
+.hnav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.htable{width:100%;border-collapse:collapse;margin:8px 0}.htable th,.htable td{border:2px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-weight:700}.htable th{background:var(--soft);font-weight:900}
+.faq details{border:3px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px 0;background:var(--card)}
+.faq summary{font-weight:900;cursor:pointer;min-height:36px;display:flex;align-items:center}.faq details p{margin:6px 0}
+@media print{.start,details.howto,.mastbtns,.helpb{display:none!important}}
+</style>
 <header class="mast">
   <h1>PATHS Extended</h1>
   <p>Games, Stand or Sit and printable worksheets for every PATHS lesson, Units 1 to 10. Pick a unit, then a lesson, then a game.</p>
+  <div class="mastbtns noprint"><button class="btn alt" data-act="tour">Take the 1-minute tour</button><button class="btn ghost" data-go="help">Help and FAQ</button></div>
   <div class="burst" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon fill="#ffd60a" stroke="#13201f" stroke-width="3" points="50,2 60,22 82,12 78,36 98,46 80,60 90,82 66,80 58,98 46,82 26,94 26,70 4,64 18,46 6,26 30,26 34,4"/></svg><b>10 units!</b></div>
 </header>
 
@@ -213,6 +248,11 @@ button.lk{font:inherit;color:inherit;text-align:left;cursor:pointer}
 <main class="wrap">
 <nav class="crumbs" id="crumbs"></nav>
 <div id="view"></div>
+<div class="modal" id="wel" role="dialog" aria-modal="true" aria-labelledby="welh"><div class="mbox"><h2 id="welh">Welcome to PATHS Extended</h2>
+<p class="lede" style="margin:6px 0 10px">Games and printables for every PATHS lesson. Here is all you need to start:</p>
+<ol style="font-weight:800;margin:0 0 12px;padding-left:22px"><li>Pick a <b>unit</b>, then a <b>lesson</b>.</li><li>Each lesson page has games, warm-ups, things to print and your slides.</li><li>Open a game on the big screen. The box beside it tells students how to answer.</li></ol>
+<p class="note" style="margin:0 0 12px">Nothing to sign up for. Your settings stay on this device. The Help button is always at the top.</p>
+<div class="row"><button class="btn" data-act="weltour">Show me around (1 minute)</button><button class="btn ghost" data-act="weloff">I'll look around on my own</button></div></div></div>
 <div class="modal" id="adm" role="dialog" aria-modal="true" aria-labelledby="adh"><div class="mbox"><h2 id="adh">Adapt</h2><p class="lede" style="margin:0">Change how the games look and work. Settings stay on this device.</p><div id="adbody"></div><div class="row"><button class="btn" data-act="adclose">Done</button></div></div></div>
 <div class="modal" id="pim" role="dialog" aria-modal="true" aria-labelledby="pih"><div class="mbox"><h2 id="pih">Add a picture</h2><p class="lede" id="pik" style="margin:0"></p><div class="picprev" id="piprev"></div><div class="row"><label class="btn filebtn">Choose picture<input type="file" accept="image/*" id="pifile"></label><button class="btn ghost" data-act="pirm">Remove picture</button><button class="btn alt" data-act="piclose">Done</button></div><p class="note" id="pimsg">Use a photo, a drawing, or a picture symbol you have saved. Pictures stay on this device.</p></div></div>
 
@@ -401,11 +441,25 @@ let cur=null; // current game state
 
 /* ---------- views ---------- */
 function crumbs(l,g){
- const u=l&&(l.u||l);$("#crumbs").innerHTML=(!l?"":`<button data-go="">All units</button>${l.u?`<button data-go="u${u.n}">Unit ${u.n}</button>`:""}${g?`<button data-go="l${l.n}">Lesson ${l.n}: ${esc(l.t)}</button>`:""}`)+(g&&g.ty!=="sheet"&&g.ty!=="cards"&&g.ty!=="res"?`<details class="pmenu"><summary>Print</summary><div><button data-go="l${l.n}-cards-${g.id}">Answer cards for this activity</button><button data-go="l${l.n}-sheet-${g.id}">Make it a worksheet</button></div></details>`:"")+`<button class="adapt" data-act="adopen">Adapt${AD.edit?": picture mode on":""}</button>`;
+ const u=l&&(l.u||l);$("#crumbs").innerHTML=(!l?"":`<button data-go="">All units</button>${l.u?`<button data-go="u${u.n}">Unit ${u.n}</button>`:""}${g?`<button data-go="l${l.n}">Lesson ${l.n}: ${esc(l.t)}</button>`:""}`)+(g&&g.ty!=="sheet"&&g.ty!=="cards"&&g.ty!=="res"?`<details class="pmenu"><summary>Print</summary><div><button data-go="l${l.n}-cards-${g.id}">Answer cards for this activity</button><button data-go="l${l.n}-sheet-${g.id}">Make it a worksheet</button></div></details>`:"")+`<button class="adapt" data-act="adopen">Adapt${AD.edit?": picture mode on":""}</button><button class="helpb" data-go="help">Help</button>`;
 }
+function startHere(){if(store.get("hidestart",false))return `<p class="noprint" style="margin:10px 0 0"><button class="starthide" data-act="showstart">Show "Start here"</button></p>`;
+ return `<section class="start noprint" aria-label="Start here"><h2>Start here</h2><p>New to PATHS Extended? Pick what you want to do today.</p>
+ <div class="sgrid">
+  <div class="scard"><h3>Teach a lesson</h3><ol><li>Pick a unit below.</li><li>Pick the lesson you are on.</li><li>Go top to bottom: a warm-up, a game, a closing.</li></ol><button class="btn" data-act="tour">Show me how</button></div>
+  <div class="scard"><h3>Play one game</h3><p>Open a lesson and tap a game. Put it on the big screen. Read it, the class answers, then tap the answer.</p><button class="btn" data-go="l1-goodrule">Try a sample game</button></div>
+  <div class="scard"><h3>Print something</h3><p>Every lesson has a worksheet with an answer key, plus cue and answer cards to laminate.</p><button class="btn" data-go="cards">Open the card library</button></div>
+ </div>
+ <details class="howto"><summary>What do the words on this site mean?</summary><ul>
+  <li><b>Game:</b> a sort (tap the group it goes in) or a pick-the-answer question. Works on a big screen or a tablet.</li>
+  <li><b>Stand or Sit:</b> a whole-class game. Stand for one answer, sit for the other.</li>
+  <li><b>How students answer:</b> say it, hold up a card, thumbs, fingers, move to a corner and more. Only ways that fit the game are offered.</li>
+  <li><b>Cue cards</b> show the question. <b>Answer cards</b> (response cards) are what students hold up.</li>
+  <li><b>Adapt:</b> picture supports, bigger text, read aloud, and fewer choices (field of 2, 3 or 4).</li></ul></details>
+ <button class="starthide" data-act="hidestart">Hide "Start here"</button></section>`}
 function home(){
  crumbs();
- V().innerHTML=`<div class="grid">${PE.map(u=>{const n=u.lessons.reduce((a,l)=>a+l.g.length+2,0);const T=UT[u.n]||UT[1];return `<button data-go="u${u.n}" class="tile utile" style="background:${T.bg};color:#13201f;padding-right:96px"><span aria-hidden="true" style="position:absolute;right:10px;top:12px;width:76px">${T.art}</span><span class="num" style="background:${UC(u)}">${u.n}</span><h3>${esc(u.t)}</h3><p>${esc(u.d)}</p><span class="stars"><span class="chip">Lessons ${u.lessons[0].n} to ${u.lessons[u.lessons.length-1].n}</span></span></button>`}).join("")}</div>`;
+ V().innerHTML=startHere()+`<h2 class="lsec" style="margin-top:6px">Pick a unit</h2><div class="grid">${PE.map(u=>{const n=u.lessons.reduce((a,l)=>a+l.g.length+2,0);const T=UT[u.n]||UT[1];return `<button data-go="u${u.n}" class="tile utile" style="background:${T.bg};color:#13201f;padding-right:96px"><span aria-hidden="true" style="position:absolute;right:10px;top:12px;width:76px">${T.art}</span><span class="num" style="background:${UC(u)}">${u.n}</span><h3>${esc(u.t)}</h3><p>${esc(u.d)}</p><span class="stars"><span class="chip">Lessons ${u.lessons[0].n} to ${u.lessons[u.lessons.length-1].n}</span></span></button>`}).join("")}</div>`;
 }
 /* ---------- unit opening pages ----------
    Each unit has its own look (UT) and a menu: Lessons, Slides, Games, Print,
@@ -441,7 +495,8 @@ function unit(u,view){
  else if(v==="books"){const rows=u.lessons.map(l=>{const R=RES[l.n]||{},bk=(R.books||[]).map(b=>`<div class="urow"><b>${esc(b[0])}${b[1]?" by "+esc(b[1]):""}</b>${b[2]?`<a class="lnk" href="${YT(b[2])}" target="_blank" rel="noopener">Read-aloud video</a>`:`<span class="chip">Book</span>`}</div>`),lk=(R.links||[]).map(k=>`<div class="urow"><b>${esc(k[0])}</b><a class="lnk" href="${k[1]}" target="_blank" rel="noopener">Open</a></div>`);return bk.length||lk.length?`<h3>Lesson ${l.n}: ${esc(l.t)}</h3><div class="ulist">${bk.join("")}${lk.join("")}</div>`:""}).join("");
   body=rows||`<p class="lede">No books or videos are linked for this unit yet. Add them in data/resources.js.</p>`}
  else if(v==="plan")body=`<p class="lede">Opens your Lesson Planner with the lesson ready to add to a plan, with its games, worksheet, cards and slides attached.</p><div class="ulist">${u.lessons.map(l=>`<div class="urow"><b>Lesson ${l.n}: ${esc(l.t)}</b><a class="lnk" href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></div>`).join("")}</div>`;
- V().innerHTML=cover+menu+`<div class="upanel">${body}</div>`;
+ const howto=`<details class="howto noprint"><summary>How to use this unit page</summary><ol><li><b>Lessons</b> shows every lesson in this unit. Tap one to open its page.</li><li><b>Slides</b> opens your Canva slides at the slide where each lesson starts.</li><li><b>Games</b> lists every game in the unit if you just want to play.</li><li><b>Print and cards</b> has each lesson's worksheet and laminate-ready cards.</li><li><b>Books and videos</b> lists the read-alouds from your slides.</li><li><b>Lesson Planner</b> adds a lesson to your plan with everything attached.</li></ol></details>`;
+ V().innerHTML=cover+menu+howto+`<div class="upanel">${body}</div>`;
 }
 function actKind(g){return g.ty==="quiz"||g.ty==="sort"?"Game":g.ty==="move"?"Whole class":g.ty==="sheet"||g.ty==="cards"?"Print":g.ty==="res"?"Slides and books":"Activity"}
 function actCard(l,g,i){const T=UT[l.u.n]||UT[1],c=T.pal[(i+l.n)%T.pal.length],r=(((i+l.n)*37)%7-3)*.8,b=best[l.n+'-'+g.id];
@@ -456,14 +511,27 @@ function lesson(l){
  const prev=u.lessons[pos-1],next=u.lessons[pos+1];
  const steps=`<div class="row noprint" style="margin:18px 0 6px;justify-content:space-between">${prev?`<button class="btn ghost" data-go="l${prev.n}">Lesson ${prev.n}: ${esc(prev.t)}</button>`:`<span></span>`}${next?`<button class="btn" data-go="l${next.n}">Next: Lesson ${next.n}: ${esc(next.t)}</button>`:`<button class="btn ghost" data-go="u${u.n}">Back to Unit ${u.n}</button>`}</div>`;
  OG={l,g:null};
- V().innerHTML=cover+`<div class="lgrid"><aside class="lside">${otrPanel()}</aside><div class="lmain">`+menu+`<div class="upanel">`+
+ const howto=`<details class="howto noprint"><summary>How to use this lesson page</summary><ol><li>The box on the left sets <b>how students answer</b> (say it, cards, thumbs, fingers and more). Set it once. It carries into every game, and each game only offers ways that fit it.</li><li><b>Activities:</b> open a game on the big screen. Stand or Sit is the whole-class moving game.</li><li><b>Warm-ups and closings:</b> quick routines already filled in with this lesson's question and words, with timers.</li><li><b>Print:</b> a worksheet with an answer key, and cards to laminate.</li><li><b>Slides and books:</b> your slides open at this lesson, plus the read-aloud links.</li></ol><p class="note" style="margin:4px 0">New here? <button class="say" data-act="tour" style="min-height:36px;padding:2px 10px">Take the 1-minute tour</button></p></details>`;
+ V().innerHTML=cover+`<div class="lgrid"><aside class="lside">${otrPanel()}</aside><div class="lmain">`+menu+howto+`<div class="upanel">`+
   sec("ls-play","Activities",l.g.concat([X("move")]))+
   `<h3 class="lsec" id="ls-rout">Warm-ups, partner talk and closings</h3>`+["Welcome","During","Closing"].map(w=>`<h4 class="lsub">${w==="Welcome"?"Welcome":w==="During"?"During the lesson":"Closing"}</h4><div class="L-${T.look}">${ROUT.filter(r=>r.when===w).map((r,i)=>routineCard(l,r,i)).join("")}</div>`).join("")+
   sec("ls-print","Print",[X("sheet"),X("cards")],l.g.length+1)+
   sec("ls-res","Slides and books",[X("res")],l.g.length+3)+
   `</div>`+steps+`</div></div>`;
 }
-function head(l,g){return `<span class="chip">Lesson ${l.n} · ${esc(l.t)}</span><h2>${esc(g.t)}</h2><p class="lede">${esc(g.d)}</p>`}
+const TYHELP={
+ sort:"Read the card (or tap the speaker to hear it). The class decides, then tap the group it goes in. Every card in this game has the same groups, so the answer cards and the box beside the game always match those groups.",
+ quiz:"Read the question (or tap the speaker). The class decides, then tap the best answer. Choices are shuffled each time. Most questions have 3 choices; yes-or-no questions have 2. Letters A, B, C on the choices match the letter cards.",
+ move:"Put this on the big screen. Read the situation and both answers. Everyone stands for the Stand answer or sits for the Sit answer, then tap Reveal.",
+ sheet:"Choose which games to include, then print. Turn on the answer key for a second page with the answers.",
+ cards:"Pick how students will answer. The answer cards change to match. Cue cards show each question. Print on card stock and laminate.",
+ res:"Your slides for this lesson, plus read-aloud books and videos.",
+ maker:"Students build a compliment step by step. Tap Add to put it in the Student of the Week bag.",
+ bag:"Collect compliments for this week's Student of the Week, then copy them to share.",
+ echo:"Tap Hear the words, listen, then tap the words in the same order. Each round adds a word.",
+ disc:"Small groups fill in the page together by asking each person. Copy it to share with the class.",
+ first:"Fair ways to choose who goes first: flip a coin, roll dice, or play rock, paper, scissors."};
+function head(l,g){return `<span class="chip">Lesson ${l.n} · ${esc(l.t)}</span><h2>${esc(g.t)}</h2><p class="lede">${esc(g.d)}</p>${TYHELP[g.ty]?`<details class="howto mini noprint"><summary>How this works</summary><p>${esc(TYHELP[g.ty])}</p></details>`:""}`}
 
 /* --- quiz & sort engine --- */
 function play(l,g){
@@ -813,37 +881,41 @@ function respSet(l,only){const m=new Map();
  (only?[only]:l.g).forEach(x=>{if(x.ty==="sort")x.bins.forEach(b=>{const k=b[0].toLowerCase();if(!m.has(k))m.set(k,{t:b[0],c:b[1],i:b[2]})});if(x.ty==="quiz")x.items.forEach(d=>d.o.forEach(o=>{let t=o.replace(/[“”".!]/g,"").trim();const yn=t.match(/^(yes|no)\b/i);if(yn)t=yn[1][0].toUpperCase()+yn[1].slice(1).toLowerCase();else if(t.split(/\s+/).length>2||!autoIcon(t))return;const k=t.toLowerCase();if(!m.has(k))m.set(k,{t:t,c:yn?(t==="Yes"?"#a3cb38":"#ff5a5f"):"#ffd60a",i:yn?(t==="Yes"?UP:DN):""})}))});return [...m.values()]}
 function hsh(t){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
 function fixedOrder(arr,seed){return arr.map((x,i)=>[x,hsh(seed+"|"+x+i)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
-function cueSet(l,only){const a=[];if(only&&only.ty!=="sort"&&only.ty!=="quiz")return otherSets(only).q;(only?[only]:l.g).forEach(x=>{if(x.ty==="sort")x.items.forEach(d=>a.push({t:d[0],a:x.bins[d[1]][0],bins:x.bins.map(b=>b[0])}));if(x.ty==="quiz")x.items.forEach(d=>{const o=fixedOrder(d.o,d.s);a.push({t:d.s,a:d.o[0],opts:o,ai:o.indexOf(d.o[0])})})});return a}
+function cueSet(l,only){const a=[];if(only&&only.ty!=="sort"&&only.ty!=="quiz")return otherSets(only).q;(only?[only]:l.g.filter(CARDFIT)).forEach(x=>{if(x.ty==="sort")x.items.forEach(d=>a.push({t:d[0],a:x.bins[d[1]][0],bins:x.bins.map(b=>b[0])}));if(x.ty==="quiz")x.items.forEach(d=>{const o=fixedOrder(d.o,d.s);a.push({t:d.s,a:d.o[0],opts:o,ai:o.indexOf(d.o[0])})})});return a}
 /* how to answer, printed on each cue card, to match the Way to answer choice */
-function cueHow(q){const h=OTR.how,b=q.bins,two=b&&b.length===2;
+let CARDX={k:"lesson"},CARDH="speak",CARDFIT=()=>true;
+function cueHow(q){const h=CARDH,b=q.bins,two=b&&b.length===2;
  if(q.opts){const L=q.opts.map((o,i)=>`<span class="cl"><i style="background:${ABCDC[i%6]}">${ABCD[i]}</i>${esc(o)}</span>`).join("");
-  const lead={fingers:"Hold up 1 to 4 fingers",thermo:"Then show fist to five: how sure are you?",cards:"Hold up your letter card",move:"Move to the letter corner",doif:"Touch nose = A, clap = B, pat head = C, stay still = D",finger:"Finger-write the letter",write:"Write the letter on your whiteboard",updown:"Stand = A, hands on head = B, sit = C",point:"Point to the answer",click:"Tap the answer",sign:"Sign the answer",silent:"Say it in your head, then tell a partner",scale:"Show how sure you are, 0 to 10",speak:"Say the answer out loud"}[h]||"";
+  const n=q.opts.length,lead={fingers:ABCD.slice(0,n).map((a,i)=>(i+1)+" = "+a).join(", ")+" fingers",thermo:"Then show fist to five: how sure are you?",cards:"Hold up your letter card",move:"Move to the letter corner",doif:ACTS.slice(0,n).map((a,i)=>a+" = "+ABCD[i]).join(", "),finger:"Finger-write the letter",write:"Write the letter on your whiteboard",updown:n===2?"Stand / thumbs up = A, sit / thumbs down = B":"Point to the answer",point:"Point to the answer",click:"Tap the answer",sign:"Sign the letter",silent:"Say it in your head, then tell a partner",scale:"Show how sure you are, 0 to 10",speak:"Say the answer out loud"}[h]||"";
   return `<div class="chow"><b>${lead}</b>${L}</div>`}
  if(b){const C=two?[["#26de81","Green card"],["#ff5a5f","Red card"]]:b.map((_,i)=>[ABCDC[i%6],ABCD[i]]);
-  const tag=(i)=>h==="cards"?C[i][1]:h==="updown"&&two?(i?"Sit / thumbs down":"Stand / thumbs up"):h==="move"?(two?(i?"Right side":"Left side"):"Corner "+ABCD[i]):h==="doif"&&two?(i?"Stay still":"Touch your nose"):ABCD[i];
+  const tag=(i)=>h==="cards"?C[i][1]:h==="updown"&&two?(i?"Sit / thumbs down":"Stand / thumbs up"):h==="move"?(two?(i?"Right side":"Left side"):"Corner "+ABCD[i]):h==="doif"?ACTS[i]:h==="fingers"?(i+1)+" finger"+(i?"s":""):ABCD[i];
   return `<div class="chow">${b.map((x,i)=>`<span class="cl"><i style="background:${C[i][0]}">${esc(tag(i))}</i>${esc(x)}</span>`).join("")}</div>`}
  return ""}
 /* response cards that match the Way to answer choice */
-function respFor(l,only){const h=OTR.how,acts=(only?[only]:l.g).filter(x=>x.ty==="quiz"||x.ty==="sort"),out=[],seen=new Set(),add=(t,c,i,sub)=>{const k=t+"|"+(sub||"");if(!seen.has(k)){seen.add(k);out.push({t,c,i,sub})}};
- const quiz=acts.some(x=>x.ty==="quiz"),n=Math.min(4,Math.max(0,...acts.filter(x=>x.ty==="quiz").flatMap(x=>x.items.map(d=>d.o.length))));
+function respFor(l,only){const h=CARDH,acts=(only?[only]:l.g.filter(CARDFIT)).filter(x=>x.ty==="quiz"||x.ty==="sort"),out=[],seen=new Set(),add=(t,c,i,sub)=>{const k=t+"|"+(sub||"");if(!seen.has(k)){seen.add(k);out.push({t,c,i,sub})}};
+ const quiz=acts.some(x=>x.ty==="quiz"),n=Math.min(4,Math.max(0,...acts.filter(x=>x.ty==="quiz").flatMap(x=>x.items.map(d=>d.o.length)))),nb=Math.max(n,0,...acts.filter(x=>x.ty==="sort").map(x=>x.bins.length));
  if(only&&!acts.length)return {set:otherSets(only).r,name:"Answer word cards"};
  if(h==="cards"||h==="finger"||h==="write"){if(quiz)for(let i=0;i<n;i++)add(ABCD[i],ABCDC[i]);acts.filter(x=>x.ty==="sort").forEach(x=>x.bins.forEach((b,i)=>x.bins.length===2?add(b[0],i?"#ff5a5f":"#26de81",b[2],i?"Red card":"Green card"):add(ABCD[i],ABCDC[i],"",b[0])));return {set:out,name:h==="cards"?"Response cards (like the OTR kit ringlets)":"Letter and answer guides"}}
  if(h==="updown"){add("Stand","#ffd60a",PERSON(0),"Thumbs up");add("Sit","#3dc1d3",PERSON(1),"Thumbs down");acts.filter(x=>x.ty==="sort"&&x.bins.length===2).forEach(x=>{add(x.bins[0][0],"#a3cb38",UP,"Stand / thumbs up");add(x.bins[1][0],"#ff5a5f",DN,"Sit / thumbs down")});return {set:out,name:"Stand or sit signs"}}
  if(h==="move"){if(quiz)for(let i=0;i<n;i++)add(ABCD[i],ABCDC[i],"","Corner "+ABCD[i]);acts.filter(x=>x.ty==="sort").forEach(x=>x.bins.forEach((b,i)=>add(b[0],b[1],b[2],x.bins.length===2?(i?"Right side":"Left side"):"Corner "+ABCD[i])));return {set:out,name:"Corner and side signs to post in the room"}}
- if(h==="doif"){[["Touch your nose","A"],["Clap once","B"],["Pat your head","C"],["Stay still","D"]].slice(0,quiz?n:2).forEach(([a,k],i)=>add(a,ABCDC[i],"",quiz?"means "+k:""));return {set:out,name:"Action cards"}}
- if(h==="fingers"){const hand=k=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="52" width="56" height="40" rx="14" fill="#fff" stroke="#13201f" stroke-width="5"/>${Array.from({length:k},(_,j)=>`<rect x="${24+j*14}" y="${14+(j%2)*4}" width="11" height="44" rx="5" fill="#fff" stroke="#13201f" stroke-width="5"/>`).join("")}</svg>`;for(let i=0;i<(quiz?n:2);i++)add(ABCD[i],ABCDC[i],hand(i+1),(i+1)+" finger"+(i?"s":""));return {set:out,name:"Finger cards (1 to 4 = A to D)"}}
+ if(h==="doif"){ACTS.slice(0,Math.min(4,nb||2)).forEach((a,i)=>add(a,ABCDC[i],"",quiz||nb>2?"means "+ABCD[i]:i?"means the 2nd answer":"means the 1st answer"));return {set:out,name:"Action cards"}}
+ if(h==="fingers"){const hand=k=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="52" width="56" height="40" rx="14" fill="#fff" stroke="#13201f" stroke-width="5"/>${Array.from({length:k},(_,j)=>`<rect x="${24+j*14}" y="${14+(j%2)*4}" width="11" height="44" rx="5" fill="#fff" stroke="#13201f" stroke-width="5"/>`).join("")}</svg>`;for(let i=0;i<Math.min(5,nb||2);i++)add(ABCD[i],ABCDC[i],hand(i+1),(i+1)+" finger"+(i?"s":""));return {set:out,name:"Finger cards (1 finger = A, 2 = B)"}}
  if(h==="thermo"){[["Fist","I'm lost.","#c0392b"],["1","It's fuzzy.","#ff5a5f"],["2","I sort of get it.","#ff8a3d"],["3","I mostly get it.","#ffd23f"],["4","I got it.","#a3cb38"],["5","I could teach it!","#26de81"]].forEach(([a,b,c])=>add(a,c,"",b));return {set:out,name:"Fist to five cards"}}
  if(h==="scale"){for(let i=0;i<=10;i++)add(String(i),i<4?"#ff5a5f":i<7?"#ffd23f":"#26de81","",i===0?"Not sure":i===10?"Very sure":"");return {set:out,name:"0 to 10 scale cards"}}
  return {set:respSet(l,only),name:"Answer word cards"}}
 function rcard(t,c,ic,sub){const big=/^([A-F]|\d{1,2})$/.test(t),p=big?"":picFor(t);const art=p?`<img src="${p}" alt="">`:big?(ic||""):(ic||autoIcon(t));return `<div class="rc"><div class="in" style="border-color:${c||"#111"};${big?`background:${c}`:""}">${art?`<div class="ic">${art}</div>`:""}<b${big?' class="huge"':""}>${esc(t)}</b>${sub?`<small class="rsub">${esc(sub)}</small>`:""}</div></div>`}
 function drawCardsPage(){
- const {l,g,only}=cur;redraw=drawCardsPage;const RF=respFor(l,only),R=RF.set,Q=cueSet(l,only);
+ const {l,g,only}=cur;redraw=drawCardsPage;
+ CARDX=only?ctxOf(only,l):{k:"lesson"};CARDH=HOW(CARDX);CARDFIT=x=>["thermo","scale","speak","silent","sign","write","finger","point","click"].includes(CARDH)||(x.ty!=="quiz"&&x.ty!=="sort")||!!WF[CARDH](ctxOf(x,l));
+ const skip=only?[]:l.g.filter(x=>(x.ty==="quiz"||x.ty==="sort")&&!CARDFIT(x));
+ const RF=respFor(l,only),R=RF.set,Q=cueSet(l,only);
  const cols=cur.sz==="2"?"c1":"c2";
  let out="";
  if(cur.resp)out+=`<div class="secth">${esc(RF.name)}</div><div class="cgrid ${cols} sz-${cur.sz}">${R.map(r=>rcard(r.t,r.c,r.i,r.sub)).join("")}</div>`;
  if(cur.ss)out+=`<div class="secth">Stand and Sit signs</div><div class="cgrid c1 sz-2">${rcard("Stand","#ffd60a",PERSON(0))}${rcard("Sit","#3dc1d3",PERSON(1))}</div>`;
  if(cur.cue)out+=`<div class="secth">Cue cards</div><div class="cgrid c2 cue">${Q.map((q,i)=>{const p=picFor(q.t);return `<div class="rc"><div class="in"><span class="num">${i+1}</span>${p?`<img src="${p}" alt="">`:""}<p>${esc(q.t)}</p>${cueHow(q)}${cur.ans&&q.a?`<span class="ans">Answer: ${q.opts?ABCD[q.ai]+". ":""}${esc(q.a)}</span>`:""}</div></div>`}).join("")}</div>`;
- const way=`<div class="cway"><b>1. Who answers?</b><div class="owho cwho">${OTR_WHOX.map(([v,t,d])=>`<button class="owc${OTR.who===v?" on":""}" data-cwho="${v}" aria-pressed="${OTR.who===v}">${whoSketch(v)}<span><b>${t}</b><small>${d}</small></span></button>`).join("")}</div><b style="display:block;margin-top:10px">2. How ${OTR.who==="solo"?"does the student":OTR.who==="combo"?"do the partners or groups":"does everyone"} show the answer?</b><p class="note" style="margin:2px 0 8px">The cards below change to match. This is the same choice as "How students answer" in the games.</p>${otrWays("data-cway")}</div>`;
+ const way=`<div class="cway"><b>1. Who answers?</b><div class="owho cwho">${OTR_WHOX.map(([v,t,d])=>`<button class="owc${OTR.who===v?" on":""}" data-cwho="${v}" aria-pressed="${OTR.who===v}">${whoSketch(v)}<span><b>${t}</b><small>${d}</small></span></button>`).join("")}</div><b style="display:block;margin-top:10px">2. How ${OTR.who==="solo"?"does the student":OTR.who==="combo"?"do the partners or groups":"does everyone"} show the answer?</b><p class="note" style="margin:2px 0 8px">The cards below change to match. This is the same choice as "How students answer" in the games.</p>${otrWays("data-cway",CARDX)}${skip.length?`<p class="oswap">"${esc(OTR_SHORT[CARDH])}" only fits some of this lesson's activities, so these cards leave out: ${esc(skip.map(x=>x.t).join(", "))}. Pick a different way above to include them.</p>`:""}</div>`;
  const lib=cur.lib?`<div class="otrrow" style="margin:0 0 10px"><span>Cards for</span><select data-clu>${PE.map(u=>`<option value="${u.n}"${u.n===l.u.n?" selected":""}>Unit ${u.n}: ${esc(u.t)}</option>`).join("")}</select><select data-cll>${l.u.lessons.map(x=>`<option value="${x.n}"${x===l?" selected":""}>Lesson ${x.n}: ${esc(x.t)}</option>`).join("")}</select><select data-cla><option value="">The whole lesson</option>${l.g.map(x=>`<option value="${x.id}"${only===x?" selected":""}>${esc(x.t)}</option>`).join("")}</select></div>`:"";
  V().innerHTML=`<section class="card"><div class="noprint">${head(l,g)}${lib}${way}
  ${cur.from?`<p class="note" style="margin:0 0 6px">Cards for <b>${esc(cur.from.t)}</b>${only?"":" (it uses the whole lesson's questions)"}. <button class="say" data-go="l${l.n}-cards" style="min-height:36px;padding:2px 10px">Use the whole lesson</button> <button class="say" data-go="l${l.n}-${cur.from.id}" style="min-height:36px;padding:2px 10px">Back to the activity</button></p>`:""}
@@ -893,21 +965,23 @@ const ABCD=["A","B","C","D","E","F"],ABCDC=["#4b8bff","#ffd23f","#ff5a5f","#26de
 function otrNames(){return OTR.names.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean)}
 /* what to say for this item, by response way */
 let OG={};
-function otrPrompt(){const g=OG.g,ty=g&&g.ty,bins=ty==="sort"?g.bins.map(b=>b[0]):null,two=bins&&bins.length===2,how=OTR.how;
+function otrPrompt(){const g=OG.g,ty=g&&g.ty,how=HOW();
+ const bins=ty==="sort"?g.bins.map(b=>b[0]):ty==="move"?["Stand","Sit"]:null,two=bins&&bins.length===2;
+ const n=ty==="quiz"?(OG.shown||CTX().max||3):bins?bins.length:0,LT=ABCD.slice(0,n);
  const L=bins&&!two?bins.map((b,i)=>ABCD[i]+" = "+b).join(", "):"";
  const P={
   speak:OTR.who==="all"?"Say the answer out loud, all together.":OTR.who==="combo"?"Say your group's answer out loud.":"Say your answer out loud.",
-  cards:ty==="quiz"?"Hold up your A, B, C or D card.":two?`Green card for "${bins[0]}". Red card for "${bins[1]}".`:bins?`Hold up the letter card: ${L}.`:"Hold up your response card.",
-  updown:two?`Stand up (thumbs up) for "${bins[0]}". Sit down (thumbs down) for "${bins[1]}".`:ty==="quiz"?"Stand for A, hands on head for B, sit for C.":"Thumbs up, down or in the middle.",
+  cards:ty==="quiz"?`Hold up your ${orList(LT)} card.`:two?`Green card for "${bins[0]}". Red card for "${bins[1]}".`:bins?`Hold up the letter card: ${L}.`:"Hold up your response card.",
+  updown:ty==="move"?"Stand up (or thumbs up) for the Stand answer. Sit down (or thumbs down) for the Sit answer.":two?`Stand up (thumbs up) for "${bins[0]}". Sit down (thumbs down) for "${bins[1]}".`:ty==="quiz"?"Stand up (thumbs up) for A. Sit down (thumbs down) for B.":"Thumbs up if you agree. Thumbs down if you don't.",
   point:"Point to your answer on the board.",
-  move:ty==="quiz"?"Move to the A, B, C or D corner of the room.":two?`Move to the "${bins[0]}" side or the "${bins[1]}" side.`:bins?`Move to a corner: ${L}.`:"Move to your answer.",
+  move:ty==="quiz"?`Move to the ${orList(LT)} corner of the room.`:two?`Move to the "${bins[0]}" side or the "${bins[1]}" side.`:bins?`Move to a corner: ${L}.`:"Move to your answer.",
   write:"Write or draw your answer on your whiteboard. Show it when I say \"Boards up!\"",
-  finger:ty==="quiz"?"Finger-write the letter on your palm or desk.":"Finger-write your answer on your palm or desk.",
+  finger:ty==="quiz"||(bins&&!two)?"Finger-write the letter on your palm or desk.":"Finger-write your answer on your palm or desk.",
   silent:"Say your answer silently in your head. Then tell your partner.",
-  sign:two?`Sign yes for "${bins[0]}" and no for "${bins[1]}".`:"Sign your answer.",
-  doif:ty==="quiz"?"Touch your nose if you think A. Clap once if B. Pat your head if C.":two?`Touch your nose if you think "${bins[0]}". Stay still if "${bins[1]}".`:"Do the action if you agree.",
-  scale:"Show 0 to 10 on your fingers or your 0 to 100 sheet: how sure are you?",
-  fingers:ty==="quiz"?"Hold up 1 finger for A, 2 for B, 3 for C, 4 for D.":two?`1 finger for "${bins[0]}". 2 fingers for "${bins[1]}".`:bins?"Hold up fingers: "+bins.map((b,i)=>(i+1)+" = "+b).join(", ")+".":"Hold up fingers to show your answer.",
+  sign:two?`Sign yes for "${bins[0]}" and no for "${bins[1]}".`:ty==="quiz"||bins?"Sign the letter of your answer.":"Sign your answer.",
+  doif:ty==="quiz"?ACTS.slice(0,n).map((a,i)=>`${a} for ${ABCD[i]}.`).join(" "):bins?bins.map((b,i)=>`${ACTS[i]} for "${b}".`).join(" "):"Do the action if you agree.",
+  scale:"Show 0 to 10 on your fingers: how sure are you?",
+  fingers:ty==="quiz"?LT.map((a,i)=>`${i+1} finger${i?"s":""} for ${a}`).join(", ")+".":bins?bins.map((b,i)=>`${i+1} finger${i?"s":""} for "${b}"`).join(", ")+".":"Hold up fingers to show your answer.",
   thermo:"Fist to five: how well do you get it? Fist = lost, 5 = I could teach it.",
   click:"Come up and tap the answer on the screen."}[how]||"";
  const W={all:"Everyone answers at the same time.",combo:"Talk it over with your partner or group first, then answer together.",solo:"One student answers. Then a classmate says it again in their own words."}[OTR.who];
@@ -938,7 +1012,8 @@ function hand(x,y,n,c,s){s=s||1;const f=n===0?`<rect x="-14" y="-8" width="28" h
 function thumb(x,y,up,c){return `<g transform="translate(${x} ${y})${up?"":" rotate(180)"}"><circle cx="0" cy="0" r="17" fill="${c}" stroke="${SK.ink}" stroke-width="2.5"/><rect x="-8" y="-2" width="14" height="12" rx="3" fill="${SK.skin}" stroke="${SK.ink}" stroke-width="2"/><rect x="-6" y="-13" width="6" height="13" rx="3" fill="${SK.skin}" stroke="${SK.ink}" stroke-width="2"/></g>`}
 /* choices for the open activity */
 function skChoices(){const g=OG.g;if(g&&g.ty==="sort")return {kind:g.bins.length===2?"two":"many",list:g.bins.map(b=>b[0])};
- if(g&&g.ty==="quiz")return {kind:"abcd",list:["A","B","C","D"].slice(0,Math.min(4,Math.max(...g.items.map(d=>d.o.length))))};
+ if(g&&g.ty==="quiz"){const n=OG.shown||CTX().max;return {kind:n===2?"abcd2":"abcd",list:["A","B","C","D"].slice(0,Math.min(4,n))}}
+ if(g&&g.ty==="move")return {kind:"two",list:["Stand","Sit"]};
  return {kind:"abcd",list:["A","B","C","D"]}}
 function otrSketch(how,big){const W=280,H=150,C=big?skChoices():{kind:"abcd",list:["A","B","C","D"]},two=C.kind==="two";let b="";
  const lab=(i)=>two?skTxt(C.list[i],12):C.kind==="many"?ABCD[i]:C.list[i];
@@ -967,14 +1042,41 @@ function whoSketch(w){let b="";
  else b=[0,1,3].map(i=>kid(36+i*70,70,{c:"#cfd8dc",s:.8})).join("")+`<circle cx="176" cy="58" r="44" fill="#ffd60a" opacity=".55"/>`+kid(176,58,{c:SK.shirt[1],pose:"one",mouth:"open"});
  return `<svg viewBox="0 0 280 130" class="sketch sm" aria-hidden="true">${b}</svg>`}
 const OTR_GROUPS=[["Say it",["speak","silent","sign"]],["Hold it up",["cards","fingers","updown","thermo","scale"]],["Move or point",["move","point","doif"]],["Write it",["write","finger"]],["On the screen",["click"]]];
-const OTR_SHORT={speak:"Say it out loud",silent:"Silently, then tell a partner",sign:"Sign it",cards:"Response cards",fingers:"Fingers 1 to 4 (A to D)",updown:"Thumbs / stand or sit",thermo:"Fist to five",scale:"0 to 10 scale",move:"Move to a corner",point:"Point to it",doif:"Do an action",write:"Whiteboard",finger:"Finger-write",click:"Tap the screen"};
+const OTR_SHORT={speak:"Say it out loud",silent:"Silently, then tell a partner",sign:"Sign it",cards:"Response cards",fingers:"Hold up fingers (1 = A, 2 = B)",updown:"Thumbs / stand or sit",thermo:"Fist to five",scale:"0 to 10 scale",move:"Move to a corner",point:"Point to it",doif:"Do an action",write:"Whiteboard",finger:"Finger-write",click:"Tap the screen"};
 const OTR_WHOX=[["all","Everyone","All-Go: the whole class answers at the same time."],["combo","Partners or groups","Combo: talk it over first, then answer together."],["solo","One student","Solo: one student answers, a classmate says it again."]];
 /* which ways fit each "who answers" choice */
 const OTR_FOR={speak:["all","combo","solo"],silent:["all","combo"],sign:["all","solo"],cards:["all","combo"],fingers:["all","solo"],updown:["all"],thermo:["all","solo"],scale:["all","solo"],move:["all","combo"],point:["all","solo"],doif:["all"],write:["all","combo","solo"],finger:["all","solo"],click:["combo","solo"]};
 function otrFits(k,w){return (OTR_FOR[k]||[]).includes(w||OTR.who)}
+/* ---------- which ways to answer fit THIS activity ----------
+   A way only shows when it works for every question in the activity:
+   thumbs / stand or sit = 2 answers only; fingers = up to 5; actions and
+   corners = up to 4; letter cards = up to 6. Fist to five and 0 to 10 show how
+   sure students are, so they are for lesson check-ins and open activities,
+   not for picking an answer. */
+const ACTS=["Touch your nose","Clap once","Pat your head","Stay still"];
+function ctxOf(g,l){if(!g)return {k:"lesson"};
+ if(g.ty==="sort"){const n=g.bins.length;return {k:"choice",c:[n],max:n,two:n===2}}
+ if(g.ty==="quiz"){const c=[...new Set(g.items.map(d=>d.o.length+(l?(EXA[xKey(l,g,d.s)]||[]).length:0)))],max=Math.max(...c);return {k:"choice",c,max,two:max===2}}
+ if(g.ty==="move")return {k:"stand",c:[2],max:2,two:true};
+ return {k:"open"}}
+const WF0={speak:()=>1,silent:()=>1,sign:()=>1,write:()=>1,finger:()=>1,point:()=>1,click:()=>1,
+ cards:x=>x.k!=="choice"||x.max<=6,fingers:x=>x.k==="lesson"||x.k==="choice"&&x.max<=5,updown:x=>x.k==="lesson"||x.k==="choice"&&x.two,
+ doif:x=>x.k==="lesson"||x.k==="choice"&&x.max<=4,move:x=>x.k==="lesson"||x.k==="choice"&&x.max<=4,thermo:x=>x.k!=="choice",scale:x=>x.k!=="choice"};
+/* Stand or Sit is answered by standing or sitting (or thumbs), nothing else */
+const WF=Object.fromEntries(Object.entries(WF0).map(([k,f])=>[k,x=>x.k==="stand"?k==="updown":f(x)]));
+function wayWhy(k,x){if(x.k==="open")return "this activity has no set answers to pick from";if(x.k==="stand")return "this game is answered by standing or sitting";
+ return {updown:"only for activities with 2 answers",fingers:"only up to 5 answers",doif:"only up to 4 answers",move:"only up to 4 answers",cards:"only up to 6 answers",thermo:"shows how sure students are, not which answer they pick",scale:"shows how sure students are, not which answer they pick"}[k]||""}
+function CTX(){return ctxOf(OG.g,OG.l)}
+function wayOK(k,x){return otrFits(k)&&!!WF[k](x||CTX())}
+/* the way this activity actually uses: the teacher's pick if it fits, otherwise the closest one that does */
+function HOW(x){x=x||CTX();if(wayOK(OTR.how,x))return OTR.how;return ["cards","fingers","point","speak","write","updown"].find(k=>wayOK(k,x))||(x.k==="stand"?"updown":"speak")}
+function orList(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" or "+a[a.length-1]}
+function ctxName(x){return x.k==="open"||x.k==="stand"?"this activity":x.two?"this activity (2 answers)":"this activity ("+x.max+" answers)"}
 function otrFix(){if(!otrFits(OTR.how)){const k=OTR_GROUPS.flatMap(g=>g[1]).find(k=>otrFits(k));if(k)OTR.how=k}}
 otrFix();
-function otrWays(attr){return OTR_GROUPS.map(([g,ks])=>[g,ks.filter(k=>otrFits(k))]).filter(x=>x[1].length).map(([g,ks])=>`<div class="ogrp"><span>${g}</span><div class="oskg">${ks.map(k=>`<button class="osk${OTR.how===k?" on":""}" ${attr}="${attr==="data-otr"?"how:"+k:k}" aria-pressed="${OTR.how===k}">${otrSketch(k,false)}<span>${OTR_SHORT[k]}</span></button>`).join("")}</div></div>`).join("")}
+function otrWays(attr,x){x=x||CTX();const h=HOW(x),all=OTR_GROUPS.flatMap(g=>g[1]),hid=all.filter(k=>otrFits(k)&&!WF[k](x));
+ return OTR_GROUPS.map(([g,ks])=>[g,ks.filter(k=>otrFits(k)&&WF[k](x))]).filter(y=>y[1].length).map(([g,ks])=>`<div class="ogrp"><span>${g}</span><div class="oskg">${ks.map(k=>`<button class="osk${h===k?" on":""}" ${attr}="${attr==="data-otr"?"how:"+k:k}" aria-pressed="${h===k}">${otrSketch(k,false)}<span>${OTR_SHORT[k]}</span></button>`).join("")}</div></div>`).join("")+
+ (hid.length?`<p class="ocred ohid"><b>Not shown for ${esc(ctxName(x))}:</b> ${hid.map(k=>esc(OTR_SHORT[k])+" ("+esc(wayWhy(k,x))+")").join("; ")}.</p>`:"")}
 /* ---------- one student at a time: ways to pick ---------- */
 const OTR_PICKS=[["random","Random, no repeats","Everyone gets a turn before anyone goes twice."],["any","Random, anyone","Any student can come up, even twice."],["order","In order","Go down the class list, one after another."],["volunteer","Volunteers","Hands up. Tap the name of the student you call on."],["piece","Talking piece","Pass an object around. Only the holder talks."],["number","Pick a number","No names. Count off, then a number is picked."]];
 function roster(){const n=otrNames();return n.length?n:Array.from({length:Math.max(2,+OTR.size||20)},(_,i)=>"Student "+(i+1))}
@@ -997,7 +1099,7 @@ let OTR_STEPQ=()=>"";
 function otrModal(){let m=document.getElementById("omod");if(!OTR.open){if(m)m.remove();return}
  otrPanel();const who=OTR_WHOX.find(x=>x[0]===OTR.who)||OTR_WHOX[0];
  const html=`<div class="ombox otr" role="dialog" aria-modal="true" aria-labelledby="omh"><div class="omtop"><h2 id="omh">Set up how students answer</h2><button class="btn" data-otrtoggle="1">Done</button></div>
- <div class="omgrid"><div class="omq">${OTR_STEPQ()}</div><aside class="omprev"><b>Preview</b><div class="osum"><span class="otag">${esc(who[1])}</span><span class="otag">${esc(OTR_SHORT[OTR.how]||"")}</span></div><div class="oview">${otrSketch(OTR.how,true)}</div><div class="osay"><small>Read to the class</small><p>${esc(otrPrompt())}</p></div></aside></div></div>`;
+ <div class="omgrid"><div class="omq">${OTR_STEPQ()}</div><aside class="omprev"><b>Preview</b><div class="osum"><span class="otag">${esc(who[1])}</span><span class="otag">${esc(OTR_SHORT[HOW()]||"")}</span></div><div class="oview">${otrSketch(HOW(),true)}</div><div class="osay"><small>Read to the class</small><p>${esc(otrPrompt())}</p></div></aside></div></div>`;
  if(!m){m=document.createElement("div");m.id="omod";m.className="omodal";document.body.appendChild(m);m.addEventListener("click",e=>{if(e.target===m){OTR.open=false;otrModal()}})}
  const sc=m.querySelector(".omq")?m.querySelector(".omq").scrollTop:0;m.innerHTML=html;m.querySelector(".omq").scrollTop=sc}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&OTR.open){OTR.open=false;otrModal()}});
@@ -1014,27 +1116,30 @@ function otrPanel(){const who=OTR_WHOX.find(x=>x[0]===OTR.who)||OTR_WHOX[0];
   <p class="ocred">Ways to respond adapted from the OTR Mini Poster by the St. Croix River Education District (CC BY-NC-SA 4.0).</p>`;
  return `<div class="otr noprint">
  <section class="obox oset" aria-label="Set up how students answer">
-  <div class="otrhead"><b>Set up</b><button class="oc ochg" data-otrtoggle="1" aria-haspopup="dialog">Change</button></div>
-  <div class="osum"><span class="olab">Who:</span><span class="otag">${esc(who[1])}</span><span class="olab">How:</span><span class="otag">${esc(OTR_SHORT[OTR.how]||"")}</span></div>
+  <div class="otrhead"><b>How students answer</b><button class="oc ochg" data-otrtoggle="1" aria-haspopup="dialog">Change</button></div>
+  <p class="otip">Pick once and it carries into every game. Only ways that fit the open activity are offered.</p>
+  <div class="osum"><span class="olab">Who:</span><span class="otag">${esc(who[1])}</span><span class="olab">How:</span><span class="otag">${esc(OTR_SHORT[HOW()]||"")}</span></div>
  </section>
- <section class="obox odemo" aria-label="Show the class">
-  <div class="otrhead"><b>Show the class</b></div>
-  <div class="oview"><small>What it looks like</small>${otrSketch(OTR.how,true)}</div>
+ ${OG.g?"":OTR.who==="solo"?`<section class="obox odemo" aria-label="Pick a student">${pickerBox()}</section>`:""}
+ ${OG.g?`<section class="obox odemo" aria-label="Show the class">
+  <div class="otrhead"><b>Show the class</b></div>${OG.g&&HOW()!==OTR.how?`<p class="oswap">You picked "${esc(OTR_SHORT[OTR.how]||"")}". It doesn't fit ${esc(ctxName(CTX()))}, so this one uses "${esc(OTR_SHORT[HOW()])}". Your pick comes back on activities where it fits.</p>`:""}
+  <div class="oview"><small>What it looks like</small>${otrSketch(HOW(),true)}</div>
   <div class="osay"><small>Read to the class</small><p id="otrSay">${esc(otrPrompt())}</p></div>
   <div class="otools"><button class="oc" data-otrthink="5">Think time (5 sec)</button>${OTR.who==="combo"?`<button class="oc" data-otrpair="1">New partners</button>`:""}</div>
   <div id="otrOut" class="otrout" hidden></div>
   ${OTR.who==="solo"?pickerBox():""}
- </section></div>`}
+ </section>`:""}</div>`}
 function otrMount(){const v=V();if(!v)return;
  const m=(location.hash||"").match(/^#l(\d+)-(\w+)$/),sec=v.querySelector("section.card");
  const l=m&&LN(+m[1]),g=l&&l.g.concat(EXTRA).find(x=>x.id===m[2]);
- if(!g||!sec||["sheet","cards","res"].includes(g.ty))return;OG={l,g};
+ if(!g||!sec||["sheet","cards","res"].includes(g.ty))return;OG={l,g};OG.shown=g.ty==="quiz"?sec.querySelectorAll(".opts .opt").length:0;
  if(!sec.querySelector(".otr")){sec.classList.add("hasotr");sec.insertAdjacentHTML("afterbegin",otrPanel())}
+ const how=HOW(),opts=[...sec.querySelectorAll(".opts .opt")],bins=[...sec.querySelectorAll(".bins .opt")];
+ OG.shown=g.ty==="quiz"&&opts.length?opts.length:0;
  const say=sec.querySelector("#otrSay");if(say)say.textContent=otrPrompt();
- const letters=["cards","move","finger","fingers","point","doif","updown","write"].includes(OTR.how);
- sec.querySelectorAll(".opts .opt").forEach((b,i)=>{let t=b.querySelector(".abcd");if(letters&&!t){b.insertAdjacentHTML("afterbegin",`<span class="abcd" style="background:${ABCDC[i%6]}">${ABCD[i]||""}</span>`)}else if(!letters&&t)t.remove()});
- sec.querySelectorAll(".bins .opt").forEach((b,i)=>{let t=b.querySelector(".abcd"),n=(g.bins||[]).length;const lab=OTR.how==="cards"&&n===2?(i===0?"Green card":"Red card"):OTR.how==="updown"&&n===2?(i===0?"Stand / thumbs up":"Sit / thumbs down"):letters&&n>2?ABCD[i]:"";
-  if(t)t.remove();if(lab)b.insertAdjacentHTML("afterbegin",`<span class="abcd tag">${lab}</span>`)})}
+ const isq=opts.length>0,list=isq?opts:bins,n=list.length,two=n===2;
+ const tag=i=>how==="cards"?(!isq&&two?(i?"Red card":"Green card"):ABCD[i]):how==="updown"&&two?(i?"Sit / thumbs down":"Stand / thumbs up"):how==="move"?(!isq&&two?(i?"Right side":"Left side"):"Corner "+ABCD[i]):how==="doif"?ACTS[i]:how==="fingers"?(i+1)+" finger"+(i?"s":""):["finger","point","write","sign"].includes(how)&&(isq||!two)?ABCD[i]:"";
+ list.forEach((b,i)=>{const t=b.querySelector(".abcd");if(t)t.remove();const lab=tag(i)||"";if(lab)b.insertAdjacentHTML("afterbegin",`<span class="abcd${lab.length>1?" tag":""}" style="${lab.length>1?"":"background:"+ABCDC[i%6]}">${esc(lab)}</span>`)})}
 function otrAfterChange(){const o=V().querySelector(".otr");if(o)o.outerHTML=otrPanel();otrMount();otrModal()}
 let otrTimer=null;
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest(".otr"))return;
@@ -1115,6 +1220,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
 function route(){
  const h=(location.hash||"").slice(1),mu=h.match(/^u(\d+)(?:-(\w+))?$/);
  if(h==="otr-cards"){otrCards();window.scrollTo(0,0);return}
+ if(h==="help"){helpPage();if(!TOUR.on)window.scrollTo(0,0);return}
  const mr=h.match(/^l(\d+)-r-(\w+)$/);if(mr){const l=LN(+mr[1]),r=ROUT.find(x=>x.id===mr[2]);if(l&&r){try{speechSynthesis.cancel()}catch(e){}routineView(l,r);window.scrollTo(0,0);return}}
  if(h==="cards"){crumbs();const l0=(cur&&cur.lib&&cur.l)||L[0];cur={l:l0,g:{t:"Card library",d:"Every cue and response card for every lesson, in one place. Pick a lesson and how students will answer."},only:null,from:null,lib:true,resp:true,cue:true,ss:false,sz:"4",ans:false};drawCardsPage();window.scrollTo(0,0);return}
  if(mu){const u=PE.find(x=>x.n===+mu[1]);if(u){try{speechSynthesis.cancel()}catch(e){}unit(u,mu[2]);window.scrollTo(0,0);return}}
@@ -1128,7 +1234,7 @@ function route(){
 }
 document.addEventListener("click",e=>{
  document.querySelectorAll(".pmenu[open]").forEach(d=>{if(!d.contains(e.target))d.open=false});
- if(e.target.classList&&e.target.classList.contains("modal")){e.target.classList.remove("on");if(e.target.id==="adm")adClose();else (redraw||route)();return}
+ if(e.target.classList&&e.target.classList.contains("modal")){e.target.classList.remove("on");if(e.target.id==="wel"){store.set("seen",1);return}if(e.target.id==="adm")adClose();else (redraw||route)();return}
  if(AD.edit&&!e.target.closest(".modal")&&!e.target.closest(".crumbs")&&!e.target.closest(".say")){const k=e.target.closest("[data-k]");if(k){e.preventDefault();openPic(k.dataset.k);return}}
  const t=e.target.closest("button");if(!t)return;
  if(t.dataset.jump){const el=document.getElementById(t.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t));return}
@@ -1152,6 +1258,10 @@ document.addEventListener("click",e=>{
  if(t.dataset.cnt){const D=cur.D,k=t.dataset.cnt;D[k]=Math.max(0,D[k]+ +t.dataset.d);$("#"+k).textContent=D[k];saveDisc();return}
  if(t.dataset.rps){rpsPlay(t.dataset.rps);return}
  const a=t.dataset.act;
+ if(a==="tour"||a==="weltour"){$("#wel").classList.remove("on");store.set("seen",1);tourStart();return}
+ if(a==="weloff"){$("#wel").classList.remove("on");store.set("seen",1);return}
+ if(a==="hidestart"){store.set("hidestart",true);route();return}
+ if(a==="showstart"){store.set("hidestart",false);route();return}
  if(a==="adopen"){adOpen();return}
  if(a==="adclose"){adClose();return}
  if(a==="piclose"){$("#pim").classList.remove("on");(redraw||route)();return}
@@ -1195,6 +1305,77 @@ document.addEventListener("change",e=>{
 document.addEventListener("keydown",e=>{if(e.key==="Enter"){if(e.target.id==="xin"){e.preventDefault();addExtra();return}if(e.target.id==="nc")document.querySelector('[data-act="addc"]').click();if(e.target.id==="pn")document.querySelector('[data-act="addpet"]').click();if(e.target.id==="end")document.querySelector('[data-act="addbag"]').click()}});
 window.addEventListener("hashchange",()=>{if(OTR.open){OTR.open=false;otrModal()}stopRead();redraw=null;route()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#adm").classList.contains("on"))adClose();else if($("#pim").classList.contains("on")){$("#pim").classList.remove("on");(redraw||route)()}}});
+/* ---------- 1-minute tour: spotlights the real page, one step at a time ---------- */
+const TOUR={on:false,i:0,steps:[
+ {go:"",sel:".start",t:"Start here",x:"New teachers start here. Pick what you want to do today. You can hide this box once you know your way around."},
+ {go:"",sel:".grid .utile",t:"Pick a unit",x:"Each tile is a PATHS unit. Units 1 to 10 follow your PATHS order."},
+ {go:"u1",sel:".umenu",t:"Every unit has a menu",x:"Lessons, your slides, all the games, things to print, read-aloud books and the Lesson Planner."},
+ {go:"u1",sel:".upanel .lk",t:"Pick a lesson",x:"Tap the lesson you are teaching. Each card shows the lesson's big question."},
+ {go:"l1",sel:".lcover",t:"The lesson page",x:"The top shows the lesson's big question. Everything for this lesson is on this one page."},
+ {go:"l1",sel:".lside .otr",t:"How students answer",x:"Choose who answers and how they show it: say it, cards, thumbs, fingers, corners and more. Set it once. Each game only offers the ways that fit it."},
+ {go:"l1",sel:".lmain .umenu",t:"Jump around the lesson",x:"Activities, warm-ups and closings, things to print, and a button that opens your slides at this lesson."},
+ {go:"l1",sel:"#ls-play + div",t:"Activities",x:"Games for the big screen or a tablet, plus Stand or Sit for the whole class. Tap one to play."},
+ {go:"l1",sel:"#ls-rout",t:"Warm-ups and closings",x:"Quick routines like Think-Pair-Share and Fist to Five, already filled in with this lesson's words. Each has a timer."},
+ {go:"l1",sel:"#ls-print",t:"Print",x:"A worksheet with an answer key, and cue and answer cards to laminate. The cards match how students answer."},
+ {go:"l1",sel:".crumbs .adapt",t:"Adapt for your students",x:"Picture supports, bigger text, read aloud, an easy-to-read font, and fewer choices (field of 2, 3 or 4)."},
+ {go:"l1",sel:".crumbs .helpb",t:"Help is always here",x:"Explanations and answers to common questions. You can take this tour again from there."}]};
+function tourStart(){TOUR.on=true;TOUR.i=0;tourGo()}
+function tourEnd(){TOUR.on=false;const t=$("#tour");if(t)t.remove();store.set("seen",1)}
+function tourGo(){const st=TOUR.steps[TOUR.i];if(st.go===""&&store.get("hidestart",false)&&st.sel===".start"){TOUR.i++;return tourGo()}
+ if(location.hash.slice(1)!==st.go){location.hash=st.go;setTimeout(tourDraw,160)}else tourDraw()}
+function tourDraw(){if(!TOUR.on)return;const st=TOUR.steps[TOUR.i],el=document.querySelector(st.sel);
+ let t=$("#tour");if(!t){t=document.createElement("div");t.id="tour";t.className="tour";t.setAttribute("role","dialog");t.setAttribute("aria-modal","true");t.setAttribute("aria-labelledby","tourh");document.body.appendChild(t)}
+ const n=TOUR.steps.length,last=TOUR.i===n-1;
+ t.innerHTML=`<div class="tspot${el?"":" none"}"></div><div class="ttip"><span class="tcount">${TOUR.i+1} of ${n}</span><h3 id="tourh">${esc(st.t)}</h3><p>${esc(st.x)}</p><div class="row">${TOUR.i?`<button class="btn ghost" data-tour="back">Back</button>`:""}<button class="btn" data-tour="next">${last?"Finish":"Next"}</button><button class="tskip" data-tour="end">${last?"":"Skip the tour"}</button></div></div>`;
+ if(el){const r0=el.getBoundingClientRect();if(r0.top<70||r0.bottom>innerHeight-40)el.scrollIntoView({block:r0.height>innerHeight*.6?"start":"center"})}
+ tourPlace();t.querySelector('[data-tour="next"]').focus()}
+function tourPlace(){const t=$("#tour");if(!t||!TOUR.on)return;const st=TOUR.steps[TOUR.i],el=document.querySelector(st.sel),sp=t.querySelector(".tspot"),tip=t.querySelector(".ttip");
+ const tw=tip.offsetWidth,th=tip.offsetHeight,pad=8;
+ if(!el){tip.style.left=Math.max(12,(innerWidth-tw)/2)+"px";tip.style.top=Math.max(12,(innerHeight-th)/2)+"px";return}
+ const r=el.getBoundingClientRect(),top=Math.max(4,r.top-pad),bot=Math.min(innerHeight-4,r.bottom+pad);
+ Object.assign(sp.style,{left:Math.max(4,r.left-pad)+"px",top:top+"px",width:Math.min(innerWidth-8,r.width+pad*2)+"px",height:Math.max(20,bot-top)+"px"});
+ let y=bot+12;if(y+th>innerHeight-8)y=top-th-12;if(y<8)y=Math.max(8,innerHeight-th-12);
+ let x=Math.min(Math.max(12,r.left),innerWidth-tw-12);tip.style.left=x+"px";tip.style.top=y+"px"}
+addEventListener("scroll",tourPlace,{passive:true});addEventListener("resize",tourPlace);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tour]");if(!b)return;e.stopPropagation();const k=b.dataset.tour;
+ if(k==="end"||(k==="next"&&TOUR.i===TOUR.steps.length-1)){tourEnd();return}
+ TOUR.i+=k==="next"?1:-1;tourGo()},true);
+document.addEventListener("keydown",e=>{if(!TOUR.on)return;if(e.key==="Escape")tourEnd();else if(e.key==="ArrowRight"&&TOUR.i<TOUR.steps.length-1){TOUR.i++;tourGo()}else if(e.key==="ArrowLeft"&&TOUR.i>0){TOUR.i--;tourGo()}});
+
+/* ---------- Help and FAQ (#help) ---------- */
+function helpPage(){crumbs();redraw=null;
+ const faq=[
+  ["Do my students need accounts or logins?","No. Nobody signs in. Open the site on the big screen, a laptop or a tablet and play."],
+  ["Where are my settings saved?","On this device, in this browser. That includes how students answer, Adapt settings, pictures you added, scores and the Student of the Week bag. Another computer or a different browser starts fresh. Clearing your browser history can erase them."],
+  ["Is any student information collected?","No. Nothing is sent anywhere. Class names you type for picking students stay on this device."],
+  ["Why don't I see every way to answer on some games?","The site only offers ways that work for that game. Thumbs or stand or sit only fit games with 2 answers. Fingers fit up to 5 answers. Actions and corners fit up to 4. Fist to five and 0 to 10 show how sure students are, so they are for check-ins, not for picking an answer."],
+  ["I picked a way to answer, but this game is using a different one. Why?","Your pick doesn't fit this game, so the game uses the closest way that does and tells you so in the box beside the game. Your pick comes back on games where it fits. Nothing you set is lost."],
+  ["Some questions have 2 choices and some have 3. Is that a mistake?","No. Yes-or-no questions have 2 choices. The rest have 3. The letters on the screen (A, B, C) always match the letter cards and the words read to the class."],
+  ["What do All-Go, Combo and Solo mean?","All-Go: the whole class answers at once. Combo: partners or small groups talk first, then answer together. Solo: one student answers and a classmate says it again in their own words."],
+  ["What do ISO, FO2, FO3 and FO4 mean in Adapt?","Field of choices. ISO (isolation) shows only the right answer. FO2 shows the right answer and 1 other. FO3 and FO4 show 3 or 4 choices. Use them for students who need fewer choices."],
+  ["Can I add my own pictures?","Yes. Open Adapt and turn on picture mode, then tap any question or choice in a game to add a photo or picture symbol. Your pictures show up on the printed cards too. Turn picture mode off to play."],
+  ["Can I add my own wrong answers to a question?","Yes. In a pick-the-answer game, open Adapt. You can type extra wrong answers for the question that's on the screen."],
+  ["How do I print cards so they last?","Print on card stock, cut on the dashed lines and laminate. Large prints 2 per page, medium 4, small 6. If printing is blocked, open the site from its GitHub link (cap136.github.io/paths-extended) and print from there."],
+  ["My slides open on slide 1 instead of the lesson. What do I do?","Canva sometimes ignores the slide number. Use the slide number shown next to the link to jump there."],
+  ["Can I use this without PATHS?","The games, cards and routines work on their own. The slides and book links follow the PATHS lessons."],
+  ["Can I share this with another teacher?","Yes. Send them the link. Their settings are their own and stay on their device."],
+  ["How do I start over?","Clear this site's data in your browser settings. That resets everything on this device."]];
+ const ways=[["Sort game (2 groups, like Good rule / Not a good rule)","Read the card, tap the group it goes in.","Any way: thumbs, stand or sit, green and red cards, 1 or 2 fingers, left or right side, actions, saying it."],
+  ["Sort game (3 or 4 groups)","Read the card, tap the group it goes in.","Letter cards, fingers, corners of the room, actions, pointing, whiteboards, saying it. Not thumbs or stand or sit."],
+  ["Pick the answer (3 choices)","Read the question, tap the best answer.","Letter cards A, B, C, fingers, corners, actions, pointing, whiteboards, saying it. Not thumbs or stand or sit."],
+  ["Stand or Sit","Everyone stands or sits, then tap Reveal.","Stand or sit, thumbs, green and red cards, saying it."],
+  ["Building and talking activities (Compliment Maker, Listen and Tap, Discovery Page, Who Goes First)","Open-ended: students make or say something.","Saying it, whiteboards, response cards, fist to five, 0 to 10."]];
+ V().innerHTML=`<section class="card hpage"><h2>Help and FAQ</h2><p class="lede">Everything you need to teach with PATHS Extended, in plain words.</p>
+ <div class="hnav noprint"><button class="btn" data-act="tour">Take the 1-minute tour</button><button class="btn ghost" data-jump="h-start">Getting started</button><button class="btn ghost" data-jump="h-lesson">The lesson page</button><button class="btn ghost" data-jump="h-ways">Ways to answer</button><button class="btn ghost" data-jump="h-print">Printing</button><button class="btn ghost" data-jump="h-faq">FAQ</button></div>
+ <h3 id="h-start">Getting started</h3><ol><li>Pick a <b>unit</b> on the home page.</li><li>Pick the <b>lesson</b> you are teaching.</li><li>On the lesson page, open your slides, then use a warm-up, a game and a closing.</li><li>Open a game on the big screen. Read each question. The class answers, then you tap the answer.</li></ol>
+ <h3 id="h-lesson">What's on a lesson page</h3><ul><li><b>How students answer</b> (the box on the left): who answers and how they show it.</li><li><b>Activities:</b> sort games, pick-the-answer games and Stand or Sit.</li><li><b>Warm-ups and closings:</b> quick routines filled in with the lesson's question and words, with timers and a big-screen view.</li><li><b>Print:</b> a worksheet with an answer key, and cue and answer cards.</li><li><b>Slides and books:</b> your Canva slides at this lesson, and read-aloud links.</li><li><b>Add to my Lesson Planner:</b> puts the lesson in your planner with everything attached.</li></ul>
+ <h3 id="h-ways">Ways to answer, and which ones fit</h3><p>Every game shows a box that tells the class how to answer and shows a picture of it. The box only offers ways that fit that game, so the screen, the words you read and the printed cards always match.</p>
+ <table class="htable"><thead><tr><th>Activity</th><th>What students do</th><th>Ways to answer that fit</th></tr></thead><tbody>${ways.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+ <h3 id="h-print">Printing</h3><ul><li><b>Worksheet:</b> pick which games to include. Turn on the answer key for a separate answer page.</li><li><b>Cue and answer cards:</b> pick how students answer first. The answer cards change to match.</li><li><b>Card library:</b> every lesson's cards in one place.</li><li>Print on card stock and laminate. Printing works best from the GitHub link.</li></ul>
+ <div class="row noprint"><button class="btn ghost" data-go="cards">Card library</button><button class="btn ghost" data-go="otr-cards">Response card set</button></div>
+ <h3 id="h-faq">FAQ</h3><div class="faq">${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+ <p class="note">Ways to answer and warm-ups adapted from the OTR Mini Poster and OTR Slide Template Menu by the St. Croix River Education District (CC BY-NC-SA 4.0).</p></section>`}
+if(!store.get("seen",false)&&!location.hash)setTimeout(()=>$("#wel").classList.add("on"),300);
 route();
 }
 </script>
