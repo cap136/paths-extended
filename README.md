@@ -6,3 +6,10 @@ Live site: https://cap136.github.io/paths-extended/
 
 - `index.html`: the app (games, Adapt panel, worksheets, cards)
 - `data/unitNN.js`: one file of games per unit. Add a lesson by copying a block in the same format.
+
+## Lesson Planner link
+
+Each lesson page has an **Add to my Lesson Planner** button. It opens the [Lesson Planner](https://cap136.github.io/LessonPlanner/) PATHS add-on with that lesson ready to add to a plan.
+
+- `planner/paths-lessons.json` is the lesson list the planner reads (units, lessons, big questions, games, printables, read-alouds and links). **After adding or changing lessons, rebuild it:** `node tools/build-planner-feed.js . planner/paths-lessons.json`
+- Using your own copy of the planner? Open this site once with `?planner=https://YOURNAME.github.io/LessonPlanner/` and the buttons remember it.

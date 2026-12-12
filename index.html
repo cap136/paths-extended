@@ -257,6 +257,7 @@ function lesson(l){
  crumbs(l);
  const col=UC(l.u);
  V().innerHTML=`<section class="card"><span class="chip">Unit ${l.u.n} · Lesson ${l.n}</span><h2>${esc(l.t)}</h2><p class="lede">${esc(l.q)}</p>
+ <div class="row noprint" style="margin:0 0 14px"><a class="btn ghost" href="${planLink(l)}" target="_blank" rel="noopener" style="text-decoration:none">Add to my Lesson Planner</a></div>
  <div class="grid" style="margin-bottom:0">${l.g.concat(EXTRA).map(g=>`<button class="tile" data-go="l${l.n}-${g.id}"><span class="num" style="background:${col}">${g.ty==="quiz"||g.ty==="sort"?"?":g.ty==="move"?"!":g.ty==="sheet"?"P":g.ty==="cards"?"C":g.ty==="res"?"R":"+"}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><span class="stars">${best[l.n+'-'+g.id]!==undefined?`<span class="chip">Best: ${esc(best[l.n+'-'+g.id])}</span>`:`<span class="chip">${g.ty==="quiz"||g.ty==="sort"?"Game":g.ty==="move"?"Whole class":g.ty==="sheet"||g.ty==="cards"?"Print":g.ty==="res"?((RES[l.n]&&RES[l.n].books||[]).length?RES[l.n].books.length+" book"+(RES[l.n].books.length>1?"s":""):"Slides"):"Activity"}</span>`}</span></button>`).join("")}</div></section>`;
 }
 function head(l,g){return `<span class="chip">Lesson ${l.n} · ${esc(l.t)}</span><h2>${esc(g.t)}</h2><p class="lede">${esc(g.d)}</p>`}
@@ -639,6 +640,14 @@ function resView(l,g){
  ${!books.length&&!links.length?`<p class="note">No books or links were in the slides for this lesson.</p>`:""}
  </section>`;
 }
+
+/* ---------- Lesson Planner link ----------
+   Opens the Lesson Planner with this lesson ready to add (the planner's PATHS add-on).
+   Using your own copy of the planner? Open this site once with
+   ?planner=https://YOURNAME.github.io/LessonPlanner/ and it remembers it. */
+const PLANNER_URL="https://cap136.github.io/LessonPlanner/";
+(function(){const p=new URLSearchParams(location.search).get("planner");if(p&&/^https:\/\//.test(p))store.set("planner",p)})();
+function planLink(l){return (store.get("planner","")||PLANNER_URL).replace(/\/?$/,"/")+"?paths="+l.n}
 
 /* ---------- routing ---------- */
 function route(){
