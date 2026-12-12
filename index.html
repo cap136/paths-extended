@@ -19,7 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-
 h1,h2,h3,.big{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-.wrap{max-width:820px;margin:0 auto;padding:0 16px 40px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -156,6 +156,23 @@ button.lk{font:inherit;color:inherit;text-align:left;cursor:pointer}
 .rslide{position:relative;min-height:60vh}.rslide .art{position:absolute;right:20px;top:20px;width:clamp(80px,16vw,150px)}.rslide .art svg{width:100%;height:auto}
 .rsteps{font-size:clamp(20px,2.6vw,28px);font-weight:800;line-height:1.35;max-width:32ch;padding-left:1.3em}.rsteps li{margin:6px 0}
 .rslide:fullscreen{padding:5vw;overflow:auto}.rslide:fullscreen .rsteps{font-size:clamp(28px,3.4vw,46px);max-width:40ch}
+/* answering panel */
+.otr{border:3px solid var(--line);border-radius:16px;background:var(--soft);padding:12px 14px;margin:0 0 14px}
+.otrhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.otrhead b{font-family:"Lilita One";font-weight:400;font-size:22px}
+.osum{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.otag{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-weight:900;font-size:14px}
+.osay{background:var(--card);border:3px solid var(--line);border-radius:12px;padding:8px 12px}.osay small{display:block;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.osay p{margin:2px 0 0;font-weight:800;font-size:18px;line-height:1.35}
+.otools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.otrbody{border-top:2px dashed var(--line);margin-top:12px;padding-top:4px}.otrbody h5{font-family:"Lilita One";font-weight:400;font-size:19px;margin:12px 0 6px}
+.owho{display:grid;gap:6px}.owc{text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:8px 10px}.owc b{display:block;font-size:16px}.owc small{font-weight:700;color:var(--mute)}.owc.on{background:var(--yel);color:#13201f;border-color:#13201f;box-shadow:3px 3px 0 #13201f}.owc.on small{color:#2a3534}
+.ogrp{margin:6px 0}.ogrp>span{display:block;font-weight:900;font-size:13px;color:var(--mute);margin-bottom:3px}.ogrp>div{display:flex;flex-wrap:wrap;gap:5px}
+.onames{display:block;margin-top:8px}.onames span{font-weight:900;font-size:13px}.onames textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:6px;font:inherit;background:var(--card);color:var(--ink)}
+.ocred{font-size:12px;color:var(--mute);margin:10px 0 0}
+.cway{border:3px solid var(--line);border-radius:14px;background:var(--soft);padding:10px 12px;margin:0 0 12px}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:14px}
+.lside{grid-column:2;grid-row:1;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.lmain{grid-column:1;grid-row:1}.lmain .umenu{margin-top:0}
+.card.hasotr{display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:24px;align-items:start}
+.card.hasotr>*{grid-column:1}.card.hasotr>.chip{justify-self:start}.card.hasotr>.otr{grid-column:2;grid-row:1/span 30;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media(max-width:980px){.lgrid{display:block}.lside{position:static;max-height:none}.card.hasotr{display:block}.card.hasotr>.otr{position:static;max-height:none}}
 .lsec{font-size:26px;margin:22px 0 10px;scroll-margin-top:12px}
 .lcover h2{max-width:18ch}
 @media print{.umenu{display:none}}
@@ -406,12 +423,12 @@ function lesson(l){
  const prev=u.lessons[pos-1],next=u.lessons[pos+1];
  const steps=`<div class="row noprint" style="margin:18px 0 6px;justify-content:space-between">${prev?`<button class="btn ghost" data-go="l${prev.n}">Lesson ${prev.n}: ${esc(prev.t)}</button>`:`<span></span>`}${next?`<button class="btn" data-go="l${next.n}">Next: Lesson ${next.n}: ${esc(next.t)}</button>`:`<button class="btn ghost" data-go="u${u.n}">Back to Unit ${u.n}</button>`}</div>`;
  OG={l,g:null};
- V().innerHTML=cover+menu+otrPanel()+`<div class="upanel">`+
+ V().innerHTML=cover+`<div class="lgrid"><aside class="lside">${otrPanel()}</aside><div class="lmain">`+menu+`<div class="upanel">`+
   sec("ls-play","Activities",l.g.concat([X("move")]))+
   `<h3 class="lsec" id="ls-rout">Warm-ups, partner talk and closings</h3>`+["Welcome","During","Closing"].map(w=>`<h4 class="lsub">${w==="Welcome"?"Welcome":w==="During"?"During the lesson":"Closing"}</h4><div class="L-${T.look}">${ROUT.filter(r=>r.when===w).map((r,i)=>routineCard(l,r,i)).join("")}</div>`).join("")+
   sec("ls-print","Print",[X("sheet"),X("cards")],l.g.length+1)+
   sec("ls-res","Slides and books",[X("res")],l.g.length+3)+
-  `</div>`+steps;
+  `</div>`+steps+`</div></div>`;
 }
 function head(l,g){return `<span class="chip">Lesson ${l.n} · ${esc(l.t)}</span><h2>${esc(g.t)}</h2><p class="lede">${esc(g.d)}</p>`}
 
@@ -793,7 +810,7 @@ function drawCardsPage(){
  if(cur.resp)out+=`<div class="secth">${esc(RF.name)}</div><div class="cgrid ${cols} sz-${cur.sz}">${R.map(r=>rcard(r.t,r.c,r.i,r.sub)).join("")}</div>`;
  if(cur.ss)out+=`<div class="secth">Stand and Sit signs</div><div class="cgrid c1 sz-2">${rcard("Stand","#ffd60a",PERSON(0))}${rcard("Sit","#3dc1d3",PERSON(1))}</div>`;
  if(cur.cue)out+=`<div class="secth">Cue cards</div><div class="cgrid c2 cue">${Q.map((q,i)=>{const p=picFor(q.t);return `<div class="rc"><div class="in"><span class="num">${i+1}</span>${p?`<img src="${p}" alt="">`:""}<p>${esc(q.t)}</p>${cueHow(q)}${cur.ans&&q.a?`<span class="ans">Answer: ${q.opts?ABCD[q.ai]+". ":""}${esc(q.a)}</span>`:""}</div></div>`}).join("")}</div>`;
- const way=`<div class="otrrow" style="margin:0 0 10px"><span>Way to answer</span>${OTR_HOW.map(([v,t])=>`<button class="oc${OTR.how===v?" on":""}" data-cway="${v}" aria-pressed="${OTR.how===v}">${t}</button>`).join("")}</div><p class="note" style="margin:0 0 10px">The cards change to match. This is the same choice as the "How will they answer?" panel in the games.</p>`;
+ const way=`<div class="cway"><b>How do students show the answer?</b><p class="note" style="margin:2px 0 8px">The cards below change to match. This is the same choice as "How students answer" in the games.</p>${otrWays("data-cway")}</div>`;
  const lib=cur.lib?`<div class="otrrow" style="margin:0 0 10px"><span>Cards for</span><select data-clu>${PE.map(u=>`<option value="${u.n}"${u.n===l.u.n?" selected":""}>Unit ${u.n}: ${esc(u.t)}</option>`).join("")}</select><select data-cll>${l.u.lessons.map(x=>`<option value="${x.n}"${x===l?" selected":""}>Lesson ${x.n}: ${esc(x.t)}</option>`).join("")}</select><select data-cla><option value="">The whole lesson</option>${l.g.map(x=>`<option value="${x.id}"${only===x?" selected":""}>${esc(x.t)}</option>`).join("")}</select></div>`:"";
  V().innerHTML=`<section class="card"><div class="noprint">${head(l,g)}${lib}${way}
  ${cur.from?`<p class="note" style="margin:0 0 6px">Cards for <b>${esc(cur.from.t)}</b>${only?"":" (it uses the whole lesson's questions)"}. <button class="say" data-go="l${l.n}-cards" style="min-height:36px;padding:2px 10px">Use the whole lesson</button> <button class="say" data-go="l${l.n}-${cur.from.id}" style="min-height:36px;padding:2px 10px">Back to the activity</button></p>`:""}
@@ -837,8 +854,8 @@ const OTR_HOW=[
  ["sign","Sign it"],["doif","Do X if you..."],["scale","Scale 0 to 10"],["fingers","Fingers 1 to 4 (A to D)"],["thermo","Fist to five"],["click","Tap the screen"]];
 const OTR_WHO=[["all","All-Go: everyone at once"],["combo","Combo: partners or small groups"],["solo","Solo: one student"]];
 const OTR_PAIR=["by shirt color","by birthday month","with someone you have not worked with today","with the person beside you","in groups of 3","in groups of 4","by the first letter of your name"];
-let OTR=Object.assign({how:"speak",who:"all",names:"",open:false},store.get("otr",{}));
-function otrSave(){store.set("otr",OTR)}
+let OTR=Object.assign({how:"speak",who:"all",names:""},store.get("otr",{}),{open:false});
+function otrSave(){const {open,...keep}=OTR;store.set("otr",keep)}
 const ABCD=["A","B","C","D","E","F"],ABCDC=["#4b8bff","#ffd23f","#ff5a5f","#26de81","#9b6bff","#ff8a3d"];
 function otrNames(){return OTR.names.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean)}
 /* what to say for this item, by response way */
@@ -862,17 +879,30 @@ function otrPrompt(){const g=OG.g,ty=g&&g.ty,bins=ty==="sort"?g.bins.map(b=>b[0]
   click:"One student taps the answer on the screen."}[how]||"";
  const W={all:"Everyone answers at the same time.",combo:"Talk it over with your partner or group first, then answer together.",solo:"One student answers. Then a classmate says it again in their own words."}[OTR.who];
  return P+" "+W}
-function otrPanel(){const sel=(arr,k)=>arr.map(([v,t])=>`<button class="oc${OTR[k]===v?" on":""}" data-otr="${k}:${v}" aria-pressed="${OTR[k]===v}">${t}</button>`).join("");
- const cardsLink=OG.l&&OG.g&&OG.g.ty!=="move"?`<button class="oc" data-go="l${OG.l.n}-cards-${OG.g.id}">Print cue and response cards for this activity</button>`:"";
- return `<div class="otr noprint"><div class="otrtop"><b>How will they answer?</b><span class="otrsay" id="otrSay">${esc(otrPrompt())}</span><button class="oc" data-otrthink="5">Think time: 5 seconds</button>${OTR.who==="solo"?`<button class="oc" data-otrpick="1">Pick a student</button>`:""}${OTR.who==="combo"?`<button class="oc" data-otrpair="1">Make new partners</button>`:""}<button class="oc" data-otrtoggle="1" aria-expanded="${OTR.open}">${OTR.open?"Hide choices":"Change"}</button></div>
- <div class="otrbody"${OTR.open?"":" hidden"}><div class="otrrow"><span>Way to answer</span>${sel(OTR_HOW,"how")}</div><div class="otrrow"><span>Who answers</span>${sel(OTR_WHO,"who")}</div>
- ${OTR.who==="solo"?`<label class="otrrow" style="align-items:flex-start"><span>Class names</span><textarea id="otrNames" rows="2" placeholder="Optional: one name per line, or leave blank to pick a number">${esc(OTR.names)}</textarea></label>`:""}
- <div class="otrrow"><span>Printables</span><button class="oc" data-go="cards">Card library: every lesson's cue and response cards</button><button class="oc" data-go="otr-cards">Print a response card set (A B C D, yes/no, true/false, thumbs, 0 to 10)</button>${cardsLink}</div><p class="meta" style="margin:8px 0 0;font-size:13px">Ways to respond adapted from the OTR Mini Poster by the St. Croix River Education District (CC BY-NC-SA 4.0).</p></div><div id="otrOut" class="otrout" hidden></div></div>`}
+const OTR_GROUPS=[["Say it",["speak","silent","sign"]],["Hold it up",["cards","fingers","updown","thermo","scale"]],["Move or point",["move","point","doif"]],["Write it",["write","finger"]],["On the screen",["click"]]];
+const OTR_SHORT={speak:"Out loud together",silent:"Silently, then tell a partner",sign:"Sign it",cards:"Response cards",fingers:"Fingers 1 to 4 (A to D)",updown:"Thumbs / stand or sit",thermo:"Fist to five",scale:"0 to 10 scale",move:"Move to a corner",point:"Point to it",doif:"Do an action",write:"Whiteboard",finger:"Finger-write",click:"Tap the screen"};
+const OTR_WHOX=[["all","Everyone","All-Go: the whole class answers at the same time."],["combo","Partners or groups","Combo: talk it over first, then answer together."],["solo","One student","Solo: one student answers, a classmate says it again."]];
+function otrWays(attr){return OTR_GROUPS.map(([g,ks])=>`<div class="ogrp"><span>${g}</span><div>${ks.map(k=>`<button class="oc${OTR.how===k?" on":""}" ${attr}="${attr==="data-otr"?"how:"+k:k}" aria-pressed="${OTR.how===k}">${OTR_SHORT[k]}</button>`).join("")}</div></div>`).join("")}
+function otrPanel(){const who=OTR_WHOX.find(x=>x[0]===OTR.who)||OTR_WHOX[0];
+ const cardsLink=OG.l&&OG.g&&OG.g.ty!=="move"?`<button class="oc" data-go="l${OG.l.n}-cards-${OG.g.id}">Cards for this activity</button>`:OG.l?`<button class="oc" data-go="l${OG.l.n}-cards">Cards for this lesson</button>`:"";
+ return `<div class="otr noprint">
+ <div class="otrhead"><b>How students answer</b><button class="oc ochg" data-otrtoggle="1" aria-expanded="${OTR.open}">${OTR.open?"Done":"Change"}</button></div>
+ <div class="osum"><span class="otag">${esc(who[1])}</span><span class="otag">${esc(OTR_SHORT[OTR.how]||"")}</span></div>
+ <div class="osay"><small>Read to the class</small><p id="otrSay">${esc(otrPrompt())}</p></div>
+ <div class="otools"><button class="oc" data-otrthink="5">Think time (5 sec)</button>${OTR.who==="solo"?`<button class="oc" data-otrpick="1">Pick a student</button>`:""}${OTR.who==="combo"?`<button class="oc" data-otrpair="1">New partners</button>`:""}</div>
+ <div id="otrOut" class="otrout" hidden></div>
+ <div class="otrbody"${OTR.open?"":" hidden"}>
+  <h5>1. Who answers?</h5><div class="owho">${OTR_WHOX.map(([v,t,d])=>`<button class="owc${OTR.who===v?" on":""}" data-otr="who:${v}" aria-pressed="${OTR.who===v}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
+  ${OTR.who==="solo"?`<label class="onames"><span>Class names (optional, one per line)</span><textarea id="otrNames" rows="3">${esc(OTR.names)}</textarea></label>`:""}
+  <h5>2. How do they show the answer?</h5>${otrWays("data-otr")}
+  <h5>Cards to print</h5><div class="otools">${cardsLink}<button class="oc" data-go="cards">Card library</button><button class="oc" data-go="otr-cards">Response card set</button></div>
+  <p class="ocred">Ways to respond adapted from the OTR Mini Poster by the St. Croix River Education District (CC BY-NC-SA 4.0).</p>
+ </div></div>`}
 function otrMount(){const v=V();if(!v)return;
  const m=(location.hash||"").match(/^#l(\d+)-(\w+)$/),sec=v.querySelector("section.card");
  const l=m&&LN(+m[1]),g=l&&l.g.concat(EXTRA).find(x=>x.id===m[2]);
  if(!g||!sec||["sheet","cards","res"].includes(g.ty))return;OG={l,g};
- if(!sec.querySelector(".otr")){const lede=sec.querySelector(".lede");(lede||sec.firstElementChild).insertAdjacentHTML("afterend",otrPanel())}
+ if(!sec.querySelector(".otr")){sec.classList.add("hasotr");sec.insertAdjacentHTML("afterbegin",otrPanel())}
  const say=sec.querySelector("#otrSay");if(say)say.textContent=otrPrompt();
  const letters=["cards","move","finger","fingers","point","doif","updown","write"].includes(OTR.how);
  sec.querySelectorAll(".opts .opt").forEach((b,i)=>{let t=b.querySelector(".abcd");if(letters&&!t){b.insertAdjacentHTML("afterbegin",`<span class="abcd" style="background:${ABCDC[i%6]}">${ABCD[i]||""}</span>`)}else if(!letters&&t)t.remove()});
