@@ -35,7 +35,7 @@ PE.push({n:8,t:"Surprises and Expectations",d:"Surprised, accident or on purpose
   ["You trip and drop your books in class",0,"Embarrassed usually doesn't last long."],["You call your teacher “Mom” by accident",0],["Your shirt is on inside out",0],
   ["The whole class laughs and calls you names",1,"Humiliated is much stronger and hurts longer."],["Kids say your new shoes look stupid and keep laughing",1],["Everyone laughs because you can't do the math yet",1]]),
  Q("helpe","How Can We Help?","The way we treat each other matters.",[
-  ["A classmate is having a hard time learning to jump rope and kids start laughing. What can you do?",["Tell them to stop and stay with your classmate","Laugh too","Walk away"],"Stand up for others."],
+  ["A classmate is having a hard time learning to jump rope and kids start laughing. What can you do?",["Tell them to stop and stay with your classmate","Laugh too","Join in so they don't laugh at you"],"Stand up for others."],
   ["How is humiliated different from embarrassed?",["Humiliated is stronger and lasts longer","They're exactly the same","Humiliated feels good"],"Humiliated hurts much worse."],
   ["What makes someone feel more embarrassed?",["Teasing and laughing at them","A kind word","Helping them up"],"We can make it better or worse."],
   ["What could you say to comfort someone?",["Something positive, like “That happens to everyone!”","“That was so funny!”","Nothing"],"A kind word helps a lot."],

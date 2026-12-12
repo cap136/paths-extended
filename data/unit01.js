@@ -11,16 +11,16 @@ PE.push({n:1,t:"Getting Along in Class",d:"Rules, compliments, listening, fair p
   ["Walk in the hallway.",0,"Walking keeps everyone safe."],["Keep your hands to yourself.",0,"This keeps bodies safe."],["Raise your hand to talk.",0,"Then everyone gets a turn to be heard."],["Wash your hands before lunch.",0,"This keeps germs away."],["Be kind to others.",0,"Kindness helps everyone feel safe."],
   ["Run in the hallway as fast as you can.",1,"Someone could get hurt."],["Only some kids get to play at recess.",1,"That isn't fair to everyone."],["Push to get to the front of the line.",1,"Pushing can hurt people."],["Never say sorry.",1,"Saying sorry helps fix mistakes."]]},
  {id:"places",ty:"sort",t:"Where Does This Rule Go?",d:"Rules are everywhere! Match each rule to its place.",bins:[["Pool","#3dc1d3"],["Home","#ff8a3d"],["Library","#9b6bff"],["Park","#a3cb38"]],items:[
-  ["Walk, don't run, on the wet deck.",0],["Only swim when a lifeguard is there.",0],["Put your shoes by the door.",1],["Brush your teeth before bed.",1],["Use a quiet voice.",2],["Bring your books back on time.",2],["Throw your trash in the garbage can.",3],["Take turns on the slide.",3]]}]},
+  ["Walk, don't run, on the wet deck.",0],["Only swim when a lifeguard is there.",0],["Put your shoes by the door.",1],["Brush your teeth before bed.",1],["Use a quiet voice.",2],["Bring your books back on time.",2],["Wait until the swing stops before you get off.",3],["Take turns on the slide.",3]]}]},
 {n:2,t:"Compliments",q:"What is a compliment?",g:[
  {id:"isit",ty:"sort",t:"Compliment or Not?",d:"A compliment is something nice you say to make someone feel good.",bins:[["Compliment","#a3cb38",UP],["Not a compliment","#ff5a5f",DN]],items:[
   ["You did a great job on your project!",0],["You're a good friend.",0],["I like how you helped Sam.",0],["Your art is so colorful!",0],["You're a really fast reader.",0],
   ["Your shoes are ugly.",1,"That would hurt someone's feelings."],["You're too slow.",1,"That's teasing, not a compliment."],["Move, I was here first.",1,"That's bossy, not kind."],["Ha, you missed!",1,"That's teasing."]]},
  {id:"kinds",ty:"sort",t:"Compliment Sorter",d:"There are 4 kinds of compliments. Sort each one!",bins:[["The way people look","#ff8a3d"],["The things people have","#3dc1d3"],["The things people do","#ffd23f"],["The ways people behave","#9b6bff"]],items:[
   ["I like your haircut!",0],["Your smile is so friendly.",0],["That color looks great on you.",0],
-  ["Cool backpack!",1],["Your lunchbox is awesome.",1],["I love your new shoes.",1],
+  ["Cool backpack!",1],["Your lunchbox is awesome.",1],["Your new bike is awesome!",1],
   ["You're a fast runner!",2],["Your drawing is amazing.",2],["You read that so smoothly.",2],
-  ["You're really kind to everyone.",3],["Thanks for sharing with me.",3],["You were so patient waiting.",3]]},
+  ["You're really kind to everyone.",3],["You share so nicely.",3],["You were so patient waiting.",3]]},
  {id:"maker",ty:"maker",t:"Compliment Maker",d:"Build your own compliment and add it to the Student of the Week bag."}]},
 {n:3,t:"Getting a Compliment",q:"How does it feel when we get a compliment?",g:[
  {id:"feel",ty:"sort",t:"Comfy or Uncomfy?",d:"Getting a compliment can bring comfortable or uncomfortable feelings. Both are okay!",bins:[["Comfortable","#a3cb38"],["Uncomfortable","#ff8a3d"]],items:[

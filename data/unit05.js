@@ -43,10 +43,10 @@ PE.push({n:5,t:"Friendship",d:"Shy, lonely, making friends, frustration and good
 {n:26,t:"Problem Solving at Recess",q:"What can we do when kids laugh at others?",g:[
  Q("laugh","Solving the Laughing Problem","The problem: kids laugh when someone can't do something.",[
   ["How would it feel to be laughed at?",["Embarrassed and hurt","Great","Excited"],"Being laughed AT hurts."],
-  ["What is the first thing to do?",["Stop and calm down","Laugh back","Run home"],"Calm down so you can think."],
+  ["Kids are laughing at someone at recess. What is the first thing to do?",["Stop and calm down","Laugh back","Run home"],"Calm down so you can think."],
   ["What are our fair play rules?",["Take turns, follow rules, don't tease or boast","Win at all costs","Be the boss"],"Fair play helps everyone."],
   ["Which plan is a good one?",["Say, “Please stop, that's not kind,” and tell a teacher if it keeps happening","Laugh at them next time","Never play again"],"Safe, follows rules, treats others well."],
-  ["You see someone being laughed at. What can you do?",["Stand with them and say something kind","Join in","Walk away fast"],"Kindness helps."]]),
+  ["You see someone being laughed at. What can you do?",["Stand with them and say something kind","Join in","Pretend you didn't see"],"Kindness helps."]]),
  S("help","Helpful or Hurtful?","At recess, is this helpful or hurtful?",[["Helpful","#a3cb38",UP],["Hurtful","#ff5a5f",DN]],[
   ["Showing a friend how to jump rope",0],["Saying “Nice try!”",0],["Inviting someone who's still learning the game",0],["Telling a teacher if teasing keeps happening",0],
   ["Laughing when someone misses the ball",1],["Pointing and whispering",1],["Saying “You can't even do that?”",1],["Copying how someone talks",1]])]}

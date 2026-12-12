@@ -23,7 +23,7 @@ PE.push({n:4,t:"Anger and Problem Solving",d:"Controlling temper, good choices, 
   ["Who can we show respect to?",["Ourselves, others and things","Only teachers","Only friends"],"Respect is for everyone and everything."]])]},
 {n:20,t:"Problem Solving",q:"How do we solve a problem together?",g:[
  Q("mail","Steps to Solve It","A friend is loud while you're trying to work.",[
-  ["What's the first thing to do?",["Stop and calm down","Yell “Be quiet!”","Move their desk"],"We need to calm down to think."],
+  ["Your neighbor keeps talking loudly while you work. What's the first thing to do?",["Stop and calm down","Yell “Be quiet!”","Move their desk"],"We need to calm down to think."],
   ["A good plan is…",["Safe, follows the rules and treats others well","Fast and loud","Whatever gets you your way"],"Check every plan against these."],
   ["Which plan is best?",["Quietly ask, “Can you please be quieter?”","Throw an eraser","Get loud too"],"Kind words first."],
   ["What can go in the class Mailbox?",["A problem, or something good someone did","Trash","Your lunch"],"The Mailbox is for important notes."],

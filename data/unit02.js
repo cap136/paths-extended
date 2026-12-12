@@ -25,7 +25,7 @@ PE.push({n:2,t:"Self-Control",d:"Calming down and the Control Signals Poster",le
 {n:9,t:"The Control Signals Poster",q:"What do the red, yellow and green lights mean?",g:[
  S("lights","Which Light?","Sort each step onto the right light.",[["Red light","#ff5a5f"],["Yellow light","#ffd23f"],["Green light","#a3cb38"]],[
   ["Stop.",0],["Calm down.",0],["Take a long, deep breath.",0],
-  ["Go slow and make a plan.",1],["Think about the problem and how you feel.",1],["Check it out: how does the other person feel about my idea?",1],
+  ["Go slow and make a plan.",1],["Think of different ways to solve the problem.",1],["Check it out: how does the other person feel about my idea?",1],
   ["Go! Try the plan you made.",2],["Do the plan you thought of at the yellow light.",2]]),
  Q("talk","Traffic Light Talk","Use the poster to solve problems.",[
   ["What does the Yellow Light tell us?",["Go slow and make a plan","Stop and calm down","Go right away"],"Yellow is for thinking and planning."],

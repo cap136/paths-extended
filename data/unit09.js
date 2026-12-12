@@ -39,5 +39,5 @@ PE.push({n:9,t:"Feelings at School",d:"Fair and not fair, learning feelings, try
   ["An assignment feels like a giant mountain. What can you do?",["Ask for help and take it one step at a time","Give up","Hide it"],"Working with others makes it easier."],
   ["“If at first you don't succeed, try, try again” means…",["Think about what else you can try","Make the same mistake again","Stop trying"],"Try something different."],
   ["Your mom says a toy costs too much. What else could you do?",["Save your own money or ask for it for your birthday","Ask 50 more times","Take it"],"Find another way."],
-  ["Your first solution didn't work. What does the poster say to do?",["Go back to the red light, calm down and think again","Give up","Get mad"],"Then think of another plan."]])]}
+  ["Your first solution didn't work. What does the poster say to do?",["Calm down, then think of a new plan and try it","Give up","Get mad"],"If one plan doesn't work, try another one."]])]}
 ]});

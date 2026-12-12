@@ -19,7 +19,7 @@ PE.push({n:3,t:"Feelings",d:"Naming feelings and knowing they are OK",lessons:[
   ["You just finished a long soccer practice and want to rest.",["Tired","Fine","Excited"],"Working or playing hard can make us tired."],
   ["Someone asks how you are, and nothing is bothering you.",["Fine","Tired","Excited"],"Fine means everything seems all right."]]),
  S("signals","Feeling Sorter","Feelings are signals. Which one fits?",[["Excited","#ff8a3d"],["Tired","#9b6bff"],["Fine","#a3cb38"]],[
-  ["Waiting to hear if it's a snow day",0],["Going to the zoo tomorrow",0],["After a long day of sports",1],["You were sick all week",1],["Your usual morning routine",2],["Nothing is bothering you",2]])]},
+  ["Waiting to hear if it's a snow day",0],["Going to the zoo tomorrow",0],["After a long day of sports",1],["You stayed up late and keep yawning",1],["Your usual morning routine",2],["Nothing is bothering you",2]])]},
 {n:13,t:"Scared and Safe",q:"What can we do when we feel scared?",g:[
  Q("lindy","Lindy's Big Scare","Think about the story of Lindy.",[
   ["How did Lindy feel getting ready to buy soccer shoes?",["Excited","Scared","Tired"],"She was eager to get the shoes she wanted."],
@@ -30,7 +30,7 @@ PE.push({n:3,t:"Feelings",d:"Naming feelings and knowing they are OK",lessons:[
   ["You feel scared and don't know what to do. What helps?",["Find an adult you trust","Keep it to yourself","Pretend you're not scared"],"Everyone has fears. Trusted adults can help."]]),
  S("ss","Scared or Safe?","How would you feel?",[["Scared","#3dc1d3"],["Safe","#a3cb38"]],[
   ["Loud thunder during a storm at night",0],["Getting lost in a big store",0],["A big dog runs toward you",0],
-  ["Being tucked into bed at home",1],["Holding a grown-up's hand in a crowd",1],["Practicing a fire drill with your class",1]])]},
+  ["Being tucked into bed at home",1],["Holding a grown-up's hand in a crowd",1],["Buckled into your car seat with a grown-up driving",1]])]},
 {n:14,t:"Mad or Angry",q:"Is it OK to feel mad?",g:[
  S("okmad","Thumbs Up, Thumbs Down","All feelings are OK. Is this behavior OK?",OKB,[
   ["A boy feels angry, so he tears up some old newspapers.",0],["A boy feels mad, so he says, “I'm very mad at you.”",0],["A girl feels mad at kids who are teasing her, so she walks away.",0],["A boy is angry, so he tries to relax and calm down.",0],["A girl is mad at her friends, so she plays by herself for a while.",0],["A boy is mad, so he draws a picture of why he's mad.",0],["A girl tells her teacher, “I'd like to talk about why I feel so angry.”",0],

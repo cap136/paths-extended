@@ -21,7 +21,7 @@ PE.push({n:10,t:"Kindness and Bullying",d:"Malicious and kind, rejected and incl
   ["How did Janet feel at the end?",["Included","Rejected","Humiliated"],"She felt like part of the group."]])]},
 {n:47,t:"Teasing",q:"How can we stop a problem from getting bigger?",g:[
  S("esc","Shrink It or Grow It?","Does this keep the problem small, or make it bigger?",[["Keeps it small","#a3cb38",UP],["Makes it bigger","#ff5a5f",DN]],[
-  ["Walk away",0],["Take a long, deep breath",0],["Ignore the teasing",0],["Tell an adult later",0],["Hide your angry feelings from the teaser",0],
+  ["Walk away",0],["Take a long, deep breath",0],["Ignore the teasing",0],["Tell an adult",0],["Hide your angry feelings from the teaser",0],
   ["Hit the teaser",1],["Yell mean names back",1],["Chase them",1],["Throw something",1]]),
  Q("jill","Jill and the Problem That Escalated","Think about Jill and Tanya.",[
   ["Why did Tanya tease Jill?",["She felt bad after her sister teased her and took it out on Jill","Jill asked her to","For no reason at all"],"Tanya was malicious because she felt crummy inside."],
