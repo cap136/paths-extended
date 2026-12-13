@@ -213,6 +213,9 @@ button.lk{font:inherit;color:inherit;text-align:left;cursor:pointer}
 .oskg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
 .osk{border:2px solid var(--line);border-radius:12px;background:#fff;color:#13201f;padding:4px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:13px;line-height:1.15}
 .osk .sketch{max-height:70px}.osk.on{background:var(--yel);border-color:#13201f;box-shadow:3px 3px 0 #13201f}
+/* gray out the cards that are not picked, once one is picked; color comes back on hover/focus */
+.owho:has(.owc.on) .owc:not(.on),:is(.otr,.oset,.cway):has(.osk.on) .osk:not(.on){filter:grayscale(1);opacity:.5;transition:opacity .15s,filter .15s}
+.owho:has(.owc.on) .owc:not(.on):is(:hover,:focus-visible),:is(.otr,.oset,.cway):has(.osk.on) .osk:not(.on):is(:hover,:focus-visible){filter:none;opacity:1}
 .owc{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center}.owc .sketch.sm{background:#fff;border-radius:8px}
 .cwho{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .cway .oskg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
