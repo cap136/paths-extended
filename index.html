@@ -491,8 +491,8 @@ function unit(u,view){
  const cover=`<section class="ucover" style="background:${T.bg}"><div class="unum">Unit ${u.n}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p><p style="font-weight:700;opacity:.8">Lessons ${u.lessons[0].n} to ${u.lessons[u.lessons.length-1].n}</p><span class="art" aria-hidden="true">${T.art}</span></section>`;
  let body="";
  if(!v)body=`<div class="L-${T.look}">${u.lessons.map((l,i)=>lessonCard(u,l,i)).join("")}</div>`;
- else if(v==="slides")body=`${dk?`<p><a class="ubig" href="${dk}" target="_blank" rel="noopener" style="background:${T.bg}">Open the ${esc(DECKNAME[u.n]||"unit")} slides</a></p>`:""}<p class="lede">Your own Canva slides for this unit. Each lesson link opens the deck at the slide where that lesson starts. If Canva opens on slide 1, use the slide number shown.</p>
-  <div class="ulist">${u.lessons.map(l=>{const d=deckFor(l);return `<div class="urow"><b>Lesson ${l.n}: ${esc(l.t)}</b>${d.url?`<span class="chip">${esc(d.name)}, slide ${d.slide}</span><a class="lnk" href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open at slide ${d.slide}</a>`:`<span class="chip">No slides linked</span>`}</div>`}).join("")}</div>`;
+ else if(v==="slides")body=`${dk?`<p><button class="ubig" data-watch="${u.n}:1" style="background:${T.bg}">Watch the ${esc(DECKNAME[u.n]||"unit")} slides here</button> <a class="ubig" href="${dk}" target="_blank" rel="noopener" style="background:${T.bg}">Open in Canva</a></p>`:""}<p class="lede">Your own Canva slides for this unit. Each lesson link opens the deck at the slide where that lesson starts. If Canva opens on slide 1, use the slide number shown.</p>
+  <div class="ulist">${u.lessons.map(l=>{const d=deckFor(l);return `<div class="urow"><b>Lesson ${l.n}: ${esc(l.t)}</b>${d.url?`<span class="chip">${esc(d.name)}, slide ${d.slide}</span><button class="lnk" data-watch="${SLIDE[l.n][0]}:${d.slide}">Watch here</button><a class="lnk" href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open at slide ${d.slide}</a>`:`<span class="chip">No slides linked</span>`}</div>`}).join("")}</div>`;
  else if(v==="games")body=u.lessons.map(l=>`<h3>Lesson ${l.n}: ${esc(l.t)}</h3><div class="ulist"><div class="urow">${l.g.map(g=>`<button class="btn" data-go="l${l.n}-${g.id}">${esc(g.t)}</button>`).join("")}<button class="btn" data-go="l${l.n}-move">Stand or Sit</button></div></div>`).join("");
  else if(v==="print")body=`<p class="lede">Worksheets and laminate-ready cue and response cards for every lesson in this unit.</p><div class="ulist">${u.lessons.map(l=>`<div class="urow"><b>Lesson ${l.n}: ${esc(l.t)}</b><button class="btn" data-go="l${l.n}-sheet">Worksheet</button><button class="btn" data-go="l${l.n}-cards">Cue and response cards</button></div>`).join("")}</div>`;
  else if(v==="books"){const rows=u.lessons.map(l=>{const R=RES[l.n]||{},bk=(R.books||[]).map(b=>`<div class="urow"><b>${esc(b[0])}${b[1]?" by "+esc(b[1]):""}</b>${b[2]?`<a class="lnk" href="${YT(b[2])}" target="_blank" rel="noopener">Read-aloud video</a>`:`<span class="chip">Book</span>`}</div>`),lk=(R.links||[]).map(k=>`<div class="urow"><b>${esc(k[0])}</b><a class="lnk" href="${k[1]}" target="_blank" rel="noopener">Open</a></div>`);return bk.length||lk.length?`<h3>Lesson ${l.n}: ${esc(l.t)}</h3><div class="ulist">${bk.join("")}${lk.join("")}</div>`:""}).join("");
@@ -509,7 +509,7 @@ function lesson(l){
  crumbs(l);
  const u=l.u,T=UT[u.n]||UT[1],d=deckFor(l),X=id=>EXTRA.find(x=>x.id===id),pos=u.lessons.indexOf(l);
  const sec=(id,title,items,start)=>items.length?`<h3 class="lsec" id="${id}">${title}</h3><div class="L-${T.look}">${items.map((g,i)=>actCard(l,g,i+(start||0))).join("")}</div>`:"";
- const menu=`<nav class="umenu noprint" aria-label="Lesson ${l.n} menu"><button data-jump="ls-play" class="on">Activities</button><button data-jump="ls-rout">Warm-ups and closings</button><button data-jump="ls-print">Print</button><button data-jump="ls-res">Slides and books</button>${d.url?`<a href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open my slides (slide ${d.slide})</a>`:""}<a href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></nav>`;
+ const menu=`<nav class="umenu noprint" aria-label="Lesson ${l.n} menu"><button data-jump="ls-play" class="on">Activities</button><button data-jump="ls-rout">Warm-ups and closings</button><button data-jump="ls-print">Print</button><button data-jump="ls-res">Slides and books</button>${d.url?`<button data-watch="${SLIDE[l.n][0]}:${d.slide}">Watch slides here</button><a href="${d.url}#${d.slide}" target="_blank" rel="noopener">Open my slides in Canva (slide ${d.slide})</a>`:""}<a href="${planLink(l)}" target="_blank" rel="noopener">Add to my Lesson Planner</a></nav>`;
  const cover=`<section class="ucover lcover" style="background:${T.bg}"><div class="unum" style="font-size:22px;opacity:1"><span class="chip">Unit ${u.n} · Lesson ${l.n}</span> <span style="font-family:Nunito;font-weight:900;font-size:14px">${pos+1} of ${u.lessons.length} in ${esc(u.t)}</span></div><h2>${esc(l.t)}</h2><p style="font-size:20px">${esc(l.q)}</p><span class="art" aria-hidden="true">${T.art}</span></section>`;
  const prev=u.lessons[pos-1],next=u.lessons[pos+1];
  const steps=`<div class="row noprint" style="margin:18px 0 6px;justify-content:space-between">${prev?`<button class="btn ghost" data-go="l${prev.n}">Lesson ${prev.n}: ${esc(prev.t)}</button>`:`<span></span>`}${next?`<button class="btn" data-go="l${next.n}">Next: Lesson ${next.n}: ${esc(next.t)}</button>`:`<button class="btn ghost" data-go="u${u.n}">Back to Unit ${u.n}</button>`}</div>`;
@@ -1381,6 +1381,67 @@ function helpPage(){crumbs();redraw=null;
 if(!store.get("seen",false)&&!location.hash)setTimeout(()=>$("#wel").classList.add("on"),300);
 route();
 }
+</script>
+<style>
+/* ---------- pop-up slide viewer (any page) ---------- */
+.svbtn{position:fixed;right:16px;bottom:16px;z-index:900;border:3px solid #13201f;background:var(--yel);color:#13201f;border-radius:14px;padding:10px 16px;min-height:48px;font-weight:900;box-shadow:3px 3px 0 #13201f;display:flex;gap:8px;align-items:center}
+.svbtn svg{width:22px;height:22px}
+.sv{position:fixed;z-index:950;left:var(--x,auto);top:var(--y,auto);right:16px;bottom:78px;width:min(640px,calc(100vw - 32px));height:min(440px,calc(100vh - 110px));min-width:280px;min-height:200px;background:var(--card);color:var(--ink);border:3px solid #13201f;border-radius:14px;box-shadow:5px 5px 0 #13201f;display:none;flex-direction:column;overflow:hidden;resize:both}
+.sv.on{display:flex}
+.sv.placed{right:auto;bottom:auto}
+.svtop{display:flex;gap:6px;align-items:center;padding:6px 8px;background:var(--teal);color:#fff;cursor:move;touch-action:none;user-select:none;flex-wrap:wrap}
+.svtop b{font-size:15px;margin-right:auto;white-space:nowrap}
+.svtop select{font:inherit;font-weight:800;font-size:14px;border:2px solid #13201f;border-radius:8px;padding:3px 6px;max-width:190px;background:#fff;color:#13201f;cursor:pointer}
+.svtop button,.svtop a{border:2px solid #13201f;background:#fff;color:#13201f;border-radius:8px;min-width:34px;min-height:34px;font-weight:900;display:inline-grid;place-items:center;text-decoration:none;padding:0 6px;font-size:14px;cursor:pointer}
+.sv iframe{flex:1;width:100%;border:0;background:#000}
+.sv.mini{width:300px!important;height:auto!important;min-height:0;resize:none}
+.sv.mini iframe,.sv.mini select,.sv.mini .svopen{display:none}
+.svcorner{position:absolute;right:2px;bottom:2px;width:14px;height:14px;pointer-events:none;background:linear-gradient(135deg,transparent 50%,#13201f 50% 60%,transparent 60% 75%,#13201f 75% 85%,transparent 85%)}
+.sv.mini .svcorner{display:none}
+@media print{.svbtn,.sv{display:none!important}}
+</style>
+<button class="svbtn noprint" id="svbtn" aria-haspopup="dialog" aria-controls="sv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M10 8.5l5 2.5-5 2.5z" fill="currentColor"/><path d="M8 21h8M12 17v4"/></svg>Watch slides</button>
+<div class="sv noprint" id="sv" role="dialog" aria-label="Slides">
+ <div class="svtop" id="svtop"><b>Slides</b><select id="svu" aria-label="Unit"></select><select id="svl" aria-label="Start at lesson"></select><a class="svopen" id="svopen" target="_blank" rel="noopener" title="Open in Canva" aria-label="Open in Canva">&#8599;</a><button id="svmin" title="Shrink" aria-label="Shrink">&#8211;</button><button id="svx" title="Close" aria-label="Close">&#10005;</button></div>
+ <iframe id="svf" title="PATHS slides" allowfullscreen allow="fullscreen"></iframe><span class="svcorner"></span>
+</div>
+<script>
+/* Pop-up slide viewer: floats over every page; drag the top bar to move, drag the corner to resize, "-" to shrink. Position, size and last deck are remembered on this device. */
+(function(){
+ const $=s=>document.getElementById(s),sv=$("sv"),f=$("svf"),su=$("svu"),sl=$("svl");
+ const ST={get(){try{return JSON.parse(localStorage.getItem("u1g-sv"))||{}}catch(e){return {}}},set(v){try{localStorage.setItem("u1g-sv",JSON.stringify(v))}catch(e){}}};
+ let st=ST.get(),n=0;
+ const lessonsOf=u=>{const U=PE.find(x=>x.n===u);return U?U.lessons.filter(l=>SLIDE[l.n]&&SLIDE[l.n][0]===u):[]};
+ const units=PE.map(u=>u.n).filter(u=>EMBED[u]);
+ su.innerHTML=units.map(u=>`<option value="${u}">${DECKNAME[u]||"Unit "+u}</option>`).join("");
+ function fill(u){sl.innerHTML=`<option value="1">From slide 1</option>`+lessonsOf(u).map(l=>`<option value="${SLIDE[l.n][1]}" data-l="${l.n}">Lesson ${l.n}: ${String(l.t).replace(/</g,"&lt;")}</option>`).join("")}
+ function load(u,slide){if(!EMBED[u])return;su.value=u;fill(u);sl.value=String(slide||1);if(!sl.value)sl.value="1";
+  f.src=`https://www.canva.com/design/${EMBED[u]}/view?embed&s=${slide||1}&n=${++n}#${slide||1}`;$("svopen").href=(DECKS[u]||"")+"#"+(slide||1);st.u=u;st.s=slide||1;ST.set(st)}
+ function here(){const h=location.hash.slice(1);let m=h.match(/^l(\d+)/);if(m&&SLIDE[+m[1]])return SLIDE[+m[1]];m=h.match(/^u(\d+)/);if(m&&EMBED[+m[1]])return [+m[1],1];return null}
+ function open(u,slide){const h=u?[u,slide]:(here()||[st.u||1,st.s||1]);sv.classList.add("on");sv.classList.remove("mini");$("svbtn").style.display="none";
+  if(!f.src||+su.value!==h[0]||(u||here())&&+sl.value!==h[1])load(h[0],h[1])}
+ function close(){sv.classList.remove("on");$("svbtn").style.display="";f.src="about:blank";f.removeAttribute("src")}
+ window.openSlides=open;
+ $("svbtn").onclick=()=>open();$("svx").onclick=close;
+ $("svmin").onclick=()=>{const m=sv.classList.toggle("mini");$("svmin").innerHTML=m?"&#9633;":"&#8211;";$("svmin").title=m?"Make bigger":"Shrink";if(!m)keepIn()};
+ su.onchange=()=>load(+su.value,1);sl.onchange=()=>load(+su.value,+sl.value);
+ /* drag by the top bar */
+ function place(x,y){sv.classList.add("placed");sv.style.left=x+"px";sv.style.top=y+"px"}
+ function keepIn(){if(!sv.classList.contains("placed"))return;const r=sv.getBoundingClientRect();place(Math.max(0,Math.min(r.left,innerWidth-80)),Math.max(0,Math.min(r.top,innerHeight-44)))}
+ let d=null;
+ $("svtop").addEventListener("pointerdown",e=>{if(e.target.closest("select,button,a"))return;const r=sv.getBoundingClientRect();d={dx:e.clientX-r.left,dy:e.clientY-r.top};$("svtop").setPointerCapture(e.pointerId);f.style.pointerEvents="none"});
+ $("svtop").addEventListener("pointermove",e=>{if(!d)return;place(Math.max(0,Math.min(e.clientX-d.dx,innerWidth-80)),Math.max(0,Math.min(e.clientY-d.dy,innerHeight-44)))});
+ const end=()=>{if(!d)return;d=null;f.style.pointerEvents="";const r=sv.getBoundingClientRect();st.x=r.left;st.y=r.top;ST.set(st)};
+ $("svtop").addEventListener("pointerup",end);$("svtop").addEventListener("pointercancel",end);
+ /* remember size after a resize */
+ new ResizeObserver(()=>{if(!sv.classList.contains("on")||sv.classList.contains("mini"))return;st.w=sv.offsetWidth;st.h=sv.offsetHeight;ST.set(st)}).observe(sv);
+ if(st.w){sv.style.width=Math.min(st.w,innerWidth-16)+"px";sv.style.height=Math.min(st.h,innerHeight-16)+"px"}
+ if(st.x!=null){place(st.x,st.y);keepIn()}
+ addEventListener("resize",keepIn);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sv.classList.contains("on")&&sv.contains(document.activeElement))close()});
+ /* any button with data-watch="unit:slide" opens the pop-up there */
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-watch]");if(!b)return;e.preventDefault();e.stopPropagation();const [u,s]=b.dataset.watch.split(":").map(Number);open(u,s)},true);
+})();
 </script>
 </body>
 </html>
